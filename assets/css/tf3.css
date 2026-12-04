@@ -1267,46 +1267,167 @@ a.av__who:hover b{text-decoration:underline;text-underline-offset:3px}
     -webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
   .cta3__copy{order:1}
 }
-
-/* ===== I. Thème saisonnier ===== */
-.ssn-rib{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 26px;padding:14px 20px;border-radius:16px;background:var(--ssn-bg,#0b1f3d);color:#fff;font-size:15px;line-height:1.45;box-shadow:0 18px 40px -22px var(--ssn-sh,rgba(11,31,61,.6))}
-.ssn-rib b{font-weight:800;margin-right:4px}.ssn-rib__ic{font-size:22px}.ssn-rib__d{margin-left:auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
-.ssn-badge{position:absolute;top:-12px;right:20px;z-index:3;padding:6px 12px;border-radius:999px;background:var(--ssn-acc,#1677ff);color:#fff;font:800 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 10px 22px -10px var(--ssn-acc,#1677ff);rotate:4deg}
-.offer__price s{opacity:.5;font-weight:600;font-size:.62em;margin-right:4px;text-decoration-thickness:2px}
-.ssn-card{position:fixed;left:18px;bottom:18px;z-index:60;width:min(320px,calc(100vw - 120px));padding:18px 18px 16px;border-radius:20px;background:var(--ssn-bg,#0b1f3d);color:#fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(20px) scale(.97);transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
-.ssn-card.in{opacity:1;transform:none}.ssn-card b{display:block;font-size:17px;font-weight:800;margin:6px 0 4px}.ssn-card p{margin:0 0 12px;font-size:14px;line-height:1.45;opacity:.85}
-.ssn-card__ic{font-size:26px}.ssn-card__go{display:inline-flex;font-weight:800;font-size:14px;color:#fff;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16)}.ssn-card__go:hover{background:rgba(255,255,255,.26)}
-.ssn-card__x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
-.ssn-snow{position:fixed;inset:0;z-index:49;pointer-events:none}
-/* Noël : grille rouge + guirlande */
-html.season-noel{--ssn-bg:linear-gradient(120deg,#8f0f1e,#c8102e 55%,#e23a3a);--ssn-acc:#d11a2a;--ssn-sh:rgba(200,16,46,.7)}
-html.season-noel #formules{background:radial-gradient(900px 400px at 50% 0%,rgba(209,26,42,.09),transparent 70%),linear-gradient(#fff7f6,#fff)}
-html.season-noel #formules .offer{border-color:rgba(209,26,42,.28)}
-html.season-noel #formules .offer:hover{border-color:#d11a2a;box-shadow:0 30px 60px -30px rgba(209,26,42,.45)}
-html.season-noel #formules .offer .icon{color:#d11a2a}
-html.season-noel #formules .offer .btn--ink{background:#b3131f;border-color:#b3131f}
-html.season-noel #formules .offer--feat{background:linear-gradient(170deg,#a3101f,#6e0a16 75%);border-color:#c8102e}
-html.season-noel #formules .offer--feat .icon{color:#ffd56b}
-html.season-noel #formules .offer--feat::after{background:linear-gradient(150deg,#ffd56b,transparent 35%,transparent 65%,#ff6b6b)}
-html.season-noel #formules .offer--feat .btn{background:#fff;color:#a3101f}
-.ssn-garland{position:relative;height:34px;margin:-6px 0 18px;display:flex;justify-content:space-between;padding:0 6px}
-.ssn-garland::before{content:"";position:absolute;left:0;right:0;top:4px;height:22px;border-bottom:2px solid #1d5c3a;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.55}
-.ssn-garland i{position:relative;width:10px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;top:calc(10px + 14px * sin(calc(var(--i) / 33 * 3.1416)));background:hsl(calc(var(--i) * 70) 90% 55%);box-shadow:0 0 12px hsl(calc(var(--i) * 70) 90% 60%);animation:ssn-blink 1.6s calc(var(--i) * -.17s) infinite ease-in-out}
-.ssn-garland i::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;border-radius:2px;background:#2b3a2f}
-@keyframes ssn-blink{50%{opacity:.35;box-shadow:none}}
-@media (max-width:700px){.ssn-garland i:nth-child(2n){display:none}.ssn-rib__d{margin-left:0}}
-html.season-nouvel-an{--ssn-bg:linear-gradient(120deg,#0b1220,#1b2a4a 60%,#3b2f10);--ssn-acc:#d4a017}
-html.season-nouvel-an #formules .offer--feat{background:linear-gradient(170deg,#1b2440,#0b1220);border-color:#d4a017}
-html.season-vodun{--ssn-bg:linear-gradient(120deg,#3b1f0f,#7a3e12 60%,#c27a1a);--ssn-acc:#c27a1a}
-html.season-valentin{--ssn-bg:linear-gradient(120deg,#7a0f3d,#d6336c);--ssn-acc:#e64980}
-html.season-valentin #formules .offer--feat{background:linear-gradient(170deg,#8c1446,#4a0a26)}
-html.season-paques{--ssn-bg:linear-gradient(120deg,#2f6f5e,#6bbf9a 60%,#f2c14e);--ssn-acc:#2f9e7a}
-html.season-tabaski{--ssn-bg:linear-gradient(120deg,#0e3b2e,#14694f 60%,#c9a227);--ssn-acc:#14694f}
-html.season-independance{--ssn-bg:linear-gradient(90deg,#008751 0 34%,#fcd116 34% 67%,#e8112d 67%);--ssn-acc:#008751}
-html.season-independance .ssn-rib,html.season-independance .ssn-card{text-shadow:0 1px 3px rgba(0,0,0,.55)}
-html.season-black-friday{--ssn-bg:linear-gradient(120deg,#000,#1a1a1a);--ssn-acc:#111}
-html.season-black-friday #formules .offer--feat{background:linear-gradient(170deg,#1a1a1a,#000);border-color:#444}
 .qd__st{margin:10px 0 0;font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:10px;background:#e8f7ee;color:#11603a}.qd__st[data-ok="0"]{background:#fff4e5;color:#7a4a00}
 .qd__wa{border-color:#25d366!important;color:#128c4a!important}
-.ssn-card__ic,.ssn-rib__ic{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);font-size:24px}
-@media (max-width:700px){.ssn-card{top:84px;bottom:auto;left:12px;right:12px;width:auto;padding:14px 46px 14px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.ssn-card__ic{grid-row:span 2}.ssn-card b{margin:0;font-size:15.5px}.ssn-card p{display:none}.ssn-card__go{grid-column:2;justify-self:start;margin-top:6px;padding:6px 12px;font-size:13px}}
+/* Réalisations : voir plus */
+.work3.is-more{display:none!important}
+.more3{display:flex;justify-content:center;margin-top:34px}
+.more3__btn{gap:10px}.more3__n{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 8px;border-radius:999px;background:rgba(255,255,255,.2);font-size:13px;font-weight:800}
+/* CTA final : statue bien cadrée sur mobile */
+@media (max-width:760px){
+  .cta3__mascot{height:auto!important;width:min(70%,280px)!important;margin:22px auto -1px!important;aspect-ratio:452/560;object-fit:contain}
+  .cta3__card{padding-bottom:0!important}
+}
+/* ===== Track 12 : têtes « avis clients » (hero) ===== */
+.hero3__proof{gap:14px}
+.faces--avis{text-decoration:none}
+.faces--avis img{box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.hero3__avis{display:flex;flex-direction:column;gap:3px;color:#fff;text-decoration:none;line-height:1.2}
+.hero3__stars{display:flex;gap:2px}.hero3__stars svg{width:15px;height:15px;fill:#ffc94a}
+.hero3__avis b{font-size:15px;font-weight:700}
+.hero3__avis>span:last-child{font-size:12.5px;color:#9db4d2;letter-spacing:.02em}
+.hero3__avis:hover b{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.hero3__proof{flex-direction:row;justify-content:center;text-align:left}.faces--avis img,.faces--avis .faces__more{width:38px;height:38px;margin-left:-10px}.faces--avis img:first-child{margin-left:0}.hero3__avis>span:last-child{font-size:11.5px}}
+/* ===== Track 12 : mur d'avis (style ghostdesign) ===== */
+.tst3 .tst__mq + .tst__mq{margin-top:16px}
+.tst3 .tst__mq:nth-of-type(3) .tst__track{animation-duration:95s}
+.tst__faces{display:flex}.tst__faces img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #0a1a30;margin-left:-10px}.tst__faces img:first-child{margin-left:0}
+.av--q{gap:16px}
+.av--q p{font-size:15.5px;line-height:1.62}
+.av__stars svg{fill:#ffc94a}
+.av__foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.av--q .av__who{flex-wrap:nowrap;min-width:0}
+.av--q .av__who>span:last-child{display:flex;flex-direction:column;min-width:0}
+.av--q .av__who small{flex-basis:auto;margin:2px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.av--q .av__ini{width:40px;height:40px;flex-basis:40px;font-size:14px;letter-spacing:.02em}
+.av__svc{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:999px;color:#bfe0ff;background:rgba(85,184,255,.1);border:1px solid rgba(85,184,255,.25);white-space:nowrap}
+@media (max-width:860px){.av__foot{flex-direction:column;align-items:flex-start}}
+.av__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.av__top .av__stars svg{width:17px;height:17px}
+.av__foot{display:block}
+
+/* ===== Tarifs : plus compacts + carrousel sur mobile ===== */
+.offers{gap:16px}
+.offer{padding:26px 22px 22px}
+.offer__price{margin:16px 0 2px}
+.offer__for{min-height:64px;margin-top:10px}
+.offer ul{padding-top:16px;margin:16px 0 20px;gap:8px}
+.offer li{font-size:14px}
+.offers-note{margin-top:22px}
+.of-dots{display:none}
+@media (max-width:640px){
+  #formules .wrap{overflow:visible}
+  .offers{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:30px 20px 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .offers::-webkit-scrollbar{display:none}
+  .offers>.offer{flex:0 0 86%;scroll-snap-align:center;padding:24px 20px 20px}
+  .offers>.ssn-year{display:none}
+  .offer__for{min-height:0}
+  .offer ul{margin:14px 0 18px}
+  .offer--feat{transform:none!important}
+  .of-dots{display:flex;justify-content:center;gap:8px;margin:4px 0 0}
+  .of-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(11,31,61,.2);transition:width .3s,background .3s}
+  .of-dots button[aria-current=true]{width:24px;background:var(--electric,#1677ff)}
+  .offers-note{margin-top:16px;padding:16px 18px}
+}
+
+/* ===== Saison : éléments communs ===== */
+.ssn-bar{position:relative;display:flex;align-items:center;gap:16px;margin:0 0 26px;padding:16px 18px 16px 16px;border-radius:20px;background:var(--ssn-bg,#0b1f3d);color:#fff;box-shadow:0 24px 50px -28px var(--ssn-sh,rgba(11,31,61,.7));overflow:hidden;isolation:isolate}
+.ssn-bar::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 140% at 100% 0%,rgba(255,255,255,.18),transparent 60%)}
+.ssn-bar__ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.14);font-size:26px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.ssn-bar__txt{min-width:0;flex:1}
+.ssn-bar__txt b{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.ssn-bar__txt>span{display:block;font-size:14px;opacity:.86;margin-top:3px;line-height:1.4}
+.ssn-bar__pct{display:inline-flex;padding:4px 10px;border-radius:999px;background:#fff;color:var(--ssn-ink,#b3131f);font-size:14px;font-weight:800}
+.ssn-cd{flex:none;display:flex;gap:6px}
+.ssn-cd span{display:grid;place-items:center;min-width:52px;padding:7px 6px 6px;border-radius:12px;background:rgba(0,0,0,.22);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.ssn-cd b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ssn-cd small{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:3px}
+@media (max-width:760px){.ssn-bar{flex-wrap:wrap;gap:12px;padding:14px}.ssn-bar__ic{width:42px;height:42px;font-size:22px}.ssn-bar__txt b{font-size:16px}.ssn-cd{width:100%}.ssn-cd span{flex:1;min-width:0}}
+/* étiquette cadeau suspendue */
+.ssn-tag{position:absolute;top:-10px;right:16px;z-index:4;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:ssn-swing 3.2s ease-in-out infinite;pointer-events:none}
+.ssn-tag i{width:1.5px;height:12px;background:var(--ssn-string,#c8932a)}
+.ssn-tag b{position:relative;display:block;padding:15px 9px 9px;background:var(--ssn-acc,#d11a2a);color:#fff;font:800 13.5px/1 Manrope,system-ui,sans-serif;letter-spacing:-.01em;clip-path:polygon(50% 0,100% 10px,100% 100%,0 100%,0 10px);border-radius:0 0 7px 7px;box-shadow:0 10px 20px -8px rgba(0,0,0,.4)}
+.ssn-tag b::before{content:"";position:absolute;left:50%;top:6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#fff}
+@keyframes ssn-swing{0%,100%{rotate:-5deg}50%{rotate:6deg}}
+.ssn-save{display:inline-block;align-self:flex-start;margin:6px 0 0;padding:4px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--ssn-soft,rgba(209,26,42,.08));color:var(--ssn-ink,#b3131f)}
+.ssn-save b{font-weight:800}
+.offer--feat .ssn-save{background:rgba(255,255,255,.14);color:#fff}
+.offer__price s{opacity:.55;font-weight:600;font-size:.6em;margin-right:6px;text-decoration-thickness:2px;text-decoration-color:var(--ssn-acc,#d11a2a)}
+.ssn-card{position:fixed;left:50%;bottom:20px;z-index:60;display:flex;align-items:center;gap:12px;padding:10px 46px 10px 10px;border-radius:999px;background:var(--ssn-bg,#0b1f3d);color:#fff;box-shadow:0 24px 50px -20px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,20px);transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
+.ssn-card.in{opacity:1;transform:translate(-50%,0)}
+.ssn-card__ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.15);font-size:20px}
+.ssn-card b{font-size:14.5px;font-weight:800;white-space:nowrap}
+.ssn-card__go{font-weight:800;font-size:13px;color:#fff;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.18);white-space:nowrap}
+.ssn-card__x{position:absolute;top:50%;right:8px;translate:0 -50%;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.ssn-snow,.ssn-confetti{position:fixed;inset:0;z-index:49;pointer-events:none}
+.ssn-confetti{z-index:70}
+
+/* ===== Noël ===== */
+html.season-noel{--ssn-bg:linear-gradient(115deg,#7d0b18,#c8102e 55%,#e5383b);--ssn-acc:#c8102e;--ssn-ink:#a10e22;--ssn-soft:rgba(200,16,46,.08);--ssn-sh:rgba(200,16,46,.75);--ssn-string:#c8932a}
+html.season-noel #formules{background:
+  radial-gradient(1000px 420px at 50% -6%,rgba(200,16,46,.10),transparent 70%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23c8102e' stroke-opacity='.07' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M30 20v20M20 30h20M23 23l14 14M37 23 23 37'/%3E%3Cpath d='M90 76v16M82 84h16M84.5 78.5l11 11M95.5 78.5l-11 11'/%3E%3C/g%3E%3C/svg%3E"),
+  linear-gradient(#fff8f7,#fff)}
+.ssn-lightwrap{position:relative;height:0;z-index:5}
+.ssn-lights{position:absolute;left:0;top:-14px;overflow:visible;pointer-events:none}
+.ssn-lights .b{filter:drop-shadow(0 0 5px currentColor);animation:ssn-twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--k) * -.34s)}
+@keyframes ssn-twinkle{50%{opacity:.45;filter:none}}
+html.season-noel .ssn-offers{padding-top:22px}
+html.season-noel #formules .offer{border-color:rgba(200,16,46,.22);overflow:visible;background:linear-gradient(180deg,#c8102e 0 12px,#fff 12px)}
+html.season-noel #formules .offer--feat{padding-top:30px}
+html.season-noel #formules .offer:hover{border-color:#c8102e;box-shadow:0 30px 60px -32px rgba(200,16,46,.5)}
+html.season-noel #formules .offer .icon{color:#c8102e}
+html.season-noel #formules .offer__price b{color:#a10e22}
+html.season-noel #formules .offer .btn--ink{background:#a10e22;border-color:#a10e22}
+html.season-noel #formules .offer .btn--ink:hover{background:#7d0b18}
+.ssn-cap{position:absolute;left:-1px;right:-1px;top:-8px;width:calc(100% + 2px);height:26px;z-index:3;filter:drop-shadow(0 2px 1.5px rgba(40,60,90,.28));pointer-events:none;border-radius:26px 26px 0 0}
+html.season-noel #formules .offer--feat{background:
+  radial-gradient(120% 60% at 50% 0%,rgba(255,213,107,.18),transparent 60%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M22 12v20M12 22h20M15 15l14 14M29 15 15 29'/%3E%3Cpath d='M68 58v14M61 65h14M63 60l10 10M73 60 63 70'/%3E%3C/g%3E%3C/svg%3E"),
+  linear-gradient(170deg,#b3121f,#7a0a17 70%);border-color:#d72638}
+html.season-noel #formules .offer--feat::after{background:linear-gradient(150deg,#ffd56b,transparent 35%,transparent 65%,#ff8a8a)}
+html.season-noel #formules .offer--feat .icon{color:#ffd56b}
+html.season-noel #formules .offer--feat .offer__price b{color:#fff}
+html.season-noel #formules .offer--feat .btn{background:#fff;color:#a10e22;border-color:#fff}
+html.season-noel #formules .offer--feat::before{z-index:6;background:#ffd56b;color:#5a0a12}
+html.season-noel #formules .offer--feat .ssn-tag b{background:#ffd56b;color:#5a0a12}
+html.season-noel #formules .offer--feat .ssn-tag b::before{background:#7a0a17}
+.ssn-bow{display:none;position:absolute;left:14px;top:-26px;width:76px;z-index:5;filter:drop-shadow(0 6px 8px rgba(60,0,10,.35));pointer-events:none}
+
+/* ===== Nouvel An : or, feuille métallique, millésime ===== */
+html.season-nouvel-an{--ssn-bg:linear-gradient(115deg,#0b0f1c,#1b2236 55%,#3a2c0c);--ssn-acc:#c9971f;--ssn-ink:#8a6410;--ssn-soft:rgba(201,151,31,.12);--ssn-string:#c9971f}
+html.season-nouvel-an .ssn-bar__pct{background:linear-gradient(180deg,#fff3c4,#e9b949);color:#3a2a05}
+html.season-nouvel-an #formules{background:radial-gradient(900px 420px at 50% 0%,rgba(233,185,73,.14),transparent 70%),linear-gradient(#fffcf3,#fff)}
+.ssn-offers{position:relative}
+.ssn-year{position:absolute;left:50%;top:50%;translate:-50% -52%;z-index:-1;font:800 clamp(140px,22vw,340px)/1 Manrope,system-ui,sans-serif;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.5px rgba(201,151,31,.22);pointer-events:none;white-space:nowrap}
+@property --ssn-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.ssn-foil{position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;z-index:2;pointer-events:none;background:conic-gradient(from var(--ssn-a),#e9b949,#fff3c4 12%,#a8761c 25%,#e9b949 40%,#fff3c4 55%,#a8761c 70%,#e9b949);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:ssn-spin 6s linear infinite;opacity:.9}
+@keyframes ssn-spin{to{--ssn-a:360deg}}
+html.season-nouvel-an #formules .offer .icon{color:#b8860b}
+html.season-nouvel-an #formules .offer .btn--ink{background:#141a2b;border-color:#141a2b}
+html.season-nouvel-an #formules .offer--feat{background:radial-gradient(120% 60% at 50% 0%,rgba(233,185,73,.22),transparent 60%),linear-gradient(170deg,#1b2236,#0b0f1c);border-color:#a8761c}
+html.season-nouvel-an #formules .offer--feat .icon{color:#e9b949}
+html.season-nouvel-an #formules .offer--feat .btn{background:linear-gradient(180deg,#fff3c4,#e9b949);color:#2a1e03;border-color:transparent}
+html.season-nouvel-an #formules .offer--feat::before{background:linear-gradient(180deg,#fff3c4,#e9b949);color:#2a1e03;z-index:6}
+html.season-nouvel-an .ssn-tag b{background:linear-gradient(180deg,#f5d77a,#c9971f);color:#2a1e03}
+
+/* ===== Autres fêtes ===== */
+html.season-vodun{--ssn-bg:linear-gradient(115deg,#3b1f0f,#7a3e12 60%,#c27a1a);--ssn-acc:#b5651d;--ssn-ink:#8a4a12;--ssn-soft:rgba(181,101,29,.1)}
+html.season-vodun #formules .offer--feat{background:linear-gradient(170deg,#7a3e12,#3b1f0f)}
+html.season-valentin{--ssn-bg:linear-gradient(115deg,#7a0f3d,#d6336c 60%,#ff6b9a);--ssn-acc:#d6336c;--ssn-ink:#a61e4d;--ssn-soft:rgba(214,51,108,.1)}
+html.season-valentin #formules .offer--feat{background:linear-gradient(170deg,#a61e4d,#5c0a2c)}
+html.season-paques{--ssn-bg:linear-gradient(115deg,#1f6f5c,#38a37f 60%,#f2c14e);--ssn-acc:#2f9e7a;--ssn-ink:#1f6f5c;--ssn-soft:rgba(47,158,122,.1)}
+html.season-paques #formules .offer--feat{background:linear-gradient(170deg,#1f6f5c,#0f3d33)}
+html.season-tabaski{--ssn-bg:linear-gradient(115deg,#0e3b2e,#14694f 60%,#c9a227);--ssn-acc:#14694f;--ssn-ink:#0e5a43;--ssn-soft:rgba(20,105,79,.1)}
+html.season-tabaski #formules .offer--feat{background:linear-gradient(170deg,#14694f,#0a2e24)}
+html.season-independance{--ssn-bg:linear-gradient(115deg,#006b40,#008751 45%,#c99a0a 70%,#c8102e);--ssn-acc:#008751;--ssn-ink:#006b40;--ssn-soft:rgba(0,135,81,.1)}
+html.season-independance .ssn-bar{text-shadow:0 1px 2px rgba(0,0,0,.35)}
+html.season-black-friday{--ssn-bg:linear-gradient(115deg,#000,#151515 60%,#222);--ssn-acc:#111;--ssn-ink:#111;--ssn-soft:rgba(0,0,0,.07)}
+html.season-black-friday .ssn-bar__pct{background:#ffe14d;color:#000}
+html.season-black-friday .ssn-tag b{background:#ffe14d;color:#000}
+html.season-black-friday #formules .offer--feat{background:linear-gradient(170deg,#1c1c1c,#000);border-color:#333}
+html.season-black-friday #formules .offer--feat .btn{background:#ffe14d;color:#000;border-color:#ffe14d}
+@media (prefers-reduced-motion:reduce){.ssn-tag,.ssn-foil,.ssn-lights .b{animation:none}}
+html.season-noel #formules .offer:not(.offer--feat):hover{border-color:rgba(200,16,46,.5)}
+html.season-nouvel-an #formules .offer:not(.offer--feat):hover{border-color:#e9b949}
+.ssn-cd[hidden]{display:none!important}

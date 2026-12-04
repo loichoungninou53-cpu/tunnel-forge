@@ -969,7 +969,7 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
     window.open(`https://wa.me/${w}?text=${encodeURIComponent('Bonjour Loïc, voici ma demande de devis depuis le site Tunnel Forge :\n\n' + qText(q))}`, '_blank', 'noopener'); };
   dlg.addEventListener('click', e => { const a = e.target.closest('[data-qa]'); if (a) { e.preventDefault(); ({ pdf: doPDF, html: doHTML, mail: doMail, wa: doWA })[a.dataset.qa](); } else if (e.target === dlg) dlg.close(); });
   $$('.offer [data-service]', sec).forEach(b => b.addEventListener('click', e => { if (typeof dlg.showModal !== 'function') return; e.preventDefault(); const s = document.getElementById('f-service'); if (s) s.value = b.dataset.service; open(b.closest('.offer')); }));
-  document.addEventListener('tf:currency', () => { if (dlg.open && offer) $('[data-q=price]', dlg).textContent = fmt(offer.xof, cur); });
+  document.addEventListener('tf:currency', () => { if (dlg.open && offer) $('[data-q=price]', dlg).textContent = fmt(net(), cur); });
 })();
 
 /* ===== H. Témoignages vidéo + échange direct ===== */
@@ -1040,79 +1040,181 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
   void rig;
 })();
 
-/* ===== I. Thème saisonnier automatique (date du visiteur) — ?season=noel|nouvel-an|vodun|valentin|paques|tabaski|independance|black-friday|none ===== */
+/* ===== Tarifs : points du carrousel mobile ===== */
 (() => {
-  const d = document, root = d.documentElement, q = new URLSearchParams(location.search).get('season');
-  const now = new Date(), Y = now.getFullYear();
+  const off = document.querySelector('#formules .offers'); if (!off) return;
+  const cards = [...off.querySelectorAll('.offer')]; if (cards.length < 2) return;
+  const dots = document.createElement('div'); dots.className = 'of-dots'; dots.setAttribute('role', 'tablist'); dots.setAttribute('aria-label', 'Choisir une formule');
+  dots.innerHTML = cards.map((c, i) => `<button type="button" aria-label="Formule ${i + 1}" aria-current="${i === 0}"></button>`).join('');
+  off.after(dots);
+  const bs = [...dots.children];
+  bs.forEach((b, i) => b.addEventListener('click', () => off.scrollTo({ left: cards[i].offsetLeft - (off.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' })));
+  let t; off.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(() => { const mid = off.scrollLeft + off.clientWidth / 2; let k = 0, best = 1e9; cards.forEach((c, i) => { const dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < best) { best = dd; k = i; } }); bs.forEach((b, i) => b.setAttribute('aria-current', String(i === k))); }); }, { passive: true });
+})();
+
+/* ===== Réalisations : moitié visible + « Voir plus » ===== */
+(() => {
+  const grid = document.querySelector('#projets .works3'); if (!grid) return;
+  const LIMIT = 8; let open = false;
+  const works = [...grid.querySelectorAll('.work3')];
+  const wrap = document.createElement('div'); wrap.className = 'more3';
+  wrap.innerHTML = '<button type="button" class="btn btn--primary more3__btn" aria-expanded="false"></button>';
+  grid.after(wrap);
+  const btn = wrap.firstElementChild;
+  const apply = () => {
+    const vis = works.filter(w => !w.hidden);
+    vis.forEach((w, i) => w.classList.toggle('is-more', !open && i >= LIMIT));
+    const rest = vis.length - LIMIT;
+    wrap.hidden = rest <= 0 && !open;
+    btn.innerHTML = open ? 'Voir moins <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>' : `Voir plus de réalisations <span class="more3__n">+${rest}</span> <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+    btn.setAttribute('aria-expanded', String(open));
+    window.ScrollTrigger && ScrollTrigger.refresh();
+  };
+  btn.addEventListener('click', () => {
+    open = !open; apply();
+    if (open) { const f = works.filter(w => !w.hidden)[LIMIT]; f && f.classList.add('is-in'); }
+    else { const top = grid.getBoundingClientRect().top + scrollY - 120; window.TFL ? TFL.scrollTo(top) : scrollTo({ top, behavior: 'smooth' }); }
+  });
+  document.querySelectorAll('.chip[data-filter]').forEach(c => c.addEventListener('click', () => setTimeout(() => { open = false; apply(); }, 0)));
+  apply();
+})();
+
+/* ===== Thème saisonnier 100 % automatique (date du visiteur, aucune intervention) =====
+   Test : ?season=noel|nouvel-an|vodun|valentin|paques|tabaski|independance|black-friday|none   ou   ?date=2026-12-30 */
+(() => {
+  const d = document, root = d.documentElement, P = new URLSearchParams(location.search);
+  const q = P.get('season'), qd = P.get('date');
+  const now = qd && /^\d{4}-\d{2}-\d{2}$/.test(qd) ? new Date(qd + 'T10:00:00') : new Date();
+  const Y = now.getFullYear();
   const D = (y, m, dd) => new Date(y, m - 1, dd);
-  const easter = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, e = Math.floor(b / 4), f = b % 4, g = Math.floor((b + 8) / 25), h = Math.floor((b - g + 1) / 3), i = (19 * a + b - e - h + 15) % 30, k = Math.floor(c / 4), l = c % 4, L = (32 + 2 * f + 2 * k - i - l) % 7, m = Math.floor((a + 11 * i + 22 * L) / 451), mo = Math.floor((i + L - 7 * m + 114) / 31), da = ((i + L - 7 * m + 114) % 31) + 1; return D(y, mo, da); };
   const add = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
-  const TABASKI = { 2026: D(2026, 5, 27), 2027: D(2027, 5, 17), 2028: D(2028, 5, 5), 2029: D(2029, 4, 24), 2030: D(2030, 4, 14) };
+  const easter = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, e = Math.floor(b / 4), f = b % 4, g = Math.floor((b + 8) / 25), h = Math.floor((b - g + 1) / 3), i = (19 * a + b - e - h + 15) % 30, k = Math.floor(c / 4), l = c % 4, L = (32 + 2 * f + 2 * k - i - l) % 7, m = Math.floor((a + 11 * i + 22 * L) / 451), mo = Math.floor((i + L - 7 * m + 114) / 31), da = ((i + L - 7 * m + 114) % 31) + 1; return D(y, mo, da); };
+  /* Tabaski (Aïd el-Kébir) : dates officielles estimées, ajustées d'un jour selon l'observation de la lune */
+  const TABASKI = { 2026: D(2026, 5, 27), 2027: D(2027, 5, 17), 2028: D(2028, 5, 5), 2029: D(2029, 4, 24), 2030: D(2030, 4, 13), 2031: D(2031, 4, 2), 2032: D(2032, 3, 22), 2033: D(2033, 3, 11), 2034: D(2034, 3, 1), 2035: D(2035, 2, 18) };
   const blackFriday = y => { const n1 = D(y, 11, 1), th = add(n1, (4 - n1.getDay() + 7) % 7 + 21); return add(th, 1); };
-  const sv = (b, f = 'currentColor') => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="${f}" aria-hidden="true">${b}</svg>`;
-  const SVG = { tree: sv('<path d="M12 2l3.2 5H13.6l3.9 5.5h-2.3L19 18H5l3.8-5.5H6.5L10.4 7H8.8z" fill="#3ddc84"/><rect x="10.6" y="18" width="2.8" height="4" rx=".6" fill="#b5653f"/><circle cx="12" cy="2.6" r="1.6" fill="#ffd56b"/>'),
+  const NY = now.getMonth() === 11 ? Y + 1 : Y; /* année qui commence */
+  const sv = b => `<svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true">${b}</svg>`;
+  const IC = {
+    tree: sv('<path d="M12 2l3.2 5H13.6l3.9 5.5h-2.3L19 18H5l3.8-5.5H6.5L10.4 7H8.8z" fill="#3ddc84"/><rect x="10.6" y="18" width="2.8" height="4" rx=".6" fill="#c07a4a"/><circle cx="12" cy="2.6" r="1.7" fill="#ffd56b"/>'),
     star: sv('<path d="M12 2l2.6 6.6L21.5 9l-5.3 4.5L18 21l-6-3.8L6 21l1.8-7.5L2.5 9l6.9-.4z" fill="#ffd56b"/>'),
     heart: sv('<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#ff8fb1"/>'),
     moon: sv('<path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="#ffd56b"/>'),
     flag: sv('<rect x="2" y="5" width="7" height="14" fill="#008751"/><rect x="9" y="5" width="13" height="7" fill="#fcd116"/><rect x="9" y="12" width="13" height="7" fill="#e8112d"/>'),
-    bolt: sv('<path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#ffd56b"/>') };
-  /* pct : remise affichée sur les formules (à ajuster librement) */
+    bolt: sv('<path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#ffe14d"/>'),
+    egg: sv('<path d="M12 2c4 0 7 6.5 7 11a7 7 0 01-14 0C5 8.5 8 2 12 2z" fill="#9be7c4"/><path d="M5.6 12.5l2.4-1.6 2 1.6 2-1.6 2 1.6 2-1.6 2.4 1.6" fill="none" stroke="#fff" stroke-width="1.4"/>'),
+    drum: sv('<ellipse cx="12" cy="6.5" rx="7" ry="2.8" fill="#f2c14e"/><path d="M5 6.5v9c0 1.6 3.1 2.9 7 2.9s7-1.3 7-2.9v-9" fill="#b5653f"/><path d="M5.5 9l13 6M18.5 9l-13 6" stroke="#f2c14e" stroke-width="1.2"/>'),
+  };
+  /* Remises : minimum 20 % */
   const S = [
-    { id: 'noel', from: D(Y, 12, 1), to: D(Y, 12, 26), pct: 10, t: 'Offre de Noël', s: '−10 % sur toutes les formules pour tout projet confirmé avant le 26 décembre.', ic: SVG.tree },
-    { id: 'nouvel-an', from: D(Y, 12, 27), to: D(Y, 12, 31), pct: 10, t: 'Offre Nouvel An', s: '−10 % pour lancer votre projet dès janvier.', ic: SVG.star },
-    { id: 'nouvel-an', from: D(Y, 1, 1), to: D(Y, 1, 6), pct: 10, t: 'Bonne année !', s: '−10 % sur les formules jusqu’au 6 janvier.', ic: SVG.star },
-    { id: 'vodun', from: D(Y, 1, 7), to: D(Y, 1, 11), pct: 0, t: 'Bonne fête du Vodun', s: 'Joyeuses fêtes du 10 janvier à tout le Bénin.', ic: SVG.star },
-    { id: 'valentin', from: D(Y, 2, 7), to: D(Y, 2, 14), pct: 14, t: 'Offre Saint-Valentin', s: '−14 % pour les marques qui veulent se faire aimer de leurs clients.', ic: SVG.heart },
-    { id: 'paques', from: add(easter(Y), -6), to: add(easter(Y), 1), pct: 10, t: 'Offre de Pâques', s: '−10 % sur toutes les formules cette semaine.', ic: SVG.star },
-    ...(TABASKI[Y] ? [{ id: 'tabaski', from: add(TABASKI[Y], -5), to: add(TABASKI[Y], 2), pct: 10, t: 'Bonne fête de Tabaski', s: '−10 % sur les formules pendant la fête.', ic: SVG.moon }] : []),
-    { id: 'independance', from: D(Y, 7, 25), to: D(Y, 8, 1), pct: 10, t: 'Fête nationale du Bénin', s: '−10 % jusqu’au 1er août pour les projets béninois et africains.', ic: SVG.flag },
-    { id: 'black-friday', from: add(blackFriday(Y), -4), to: add(blackFriday(Y), 3), pct: 20, t: 'Black Friday', s: '−20 % sur toutes les formules jusqu’au Cyber Monday.', ic: SVG.bolt },
+    { id: 'noel', from: D(Y, 12, 1), to: D(Y, 12, 26), pct: 20, t: 'Offre de Noël', s: 'Sur toutes les formules, pour tout projet confirmé avant le 26 décembre.', ic: IC.tree },
+    { id: 'nouvel-an', from: D(Y, 12, 27), to: D(Y + 1, 1, 6), pct: 20, t: `Offre Nouvel An ${NY}`, s: `Lancez ${NY} avec un site ou un tunnel qui vend.`, ic: IC.star },
+    { id: 'nouvel-an', from: D(Y - 1, 12, 27), to: D(Y, 1, 6), pct: 20, t: `Offre Nouvel An ${Y}`, s: `Lancez ${Y} avec un site ou un tunnel qui vend.`, ic: IC.star },
+    { id: 'vodun', from: D(Y, 1, 7), to: D(Y, 1, 12), pct: 20, t: 'Fête du Vodun', s: 'Pour célébrer le 10 janvier, une remise sur toutes les formules.', ic: IC.drum },
+    { id: 'valentin', from: D(Y, 2, 7), to: D(Y, 2, 15), pct: 20, t: 'Offre Saint-Valentin', s: 'Pour les marques qui veulent se faire aimer de leurs clients.', ic: IC.heart },
+    { id: 'paques', from: add(easter(Y), -6), to: add(easter(Y), 1), pct: 20, t: 'Offre de Pâques', s: 'Une semaine de remise sur toutes les formules.', ic: IC.egg },
+    ...(TABASKI[Y] ? [{ id: 'tabaski', from: add(TABASKI[Y], -5), to: add(TABASKI[Y], 2), pct: 20, t: 'Offre Tabaski', s: 'Bonne fête ! Une remise sur toutes les formules pendant la fête.', ic: IC.moon }] : []),
+    { id: 'independance', from: D(Y, 7, 25), to: D(Y, 8, 2), pct: 20, t: 'Fête de l’Indépendance', s: 'Pour le 1er août, une remise pour les projets béninois et africains.', ic: IC.flag },
+    { id: 'black-friday', from: add(blackFriday(Y), -4), to: add(blackFriday(Y), 3), pct: 30, t: 'Black Friday', s: 'La plus forte remise de l’année, jusqu’au Cyber Monday.', ic: IC.bolt },
   ];
-  const today = D(Y, now.getMonth() + 1, now.getDate());
-  let cur = q === 'none' ? null : (q ? S.find(x => x.id === q) : S.find(x => today >= x.from && today <= x.to));
+  const today = D(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  const cur = q === 'none' ? null : (q ? S.find(x => x.id === q && (x.id !== 'nouvel-an' || x.to >= today)) || S.find(x => x.id === q) : S.find(x => today >= x.from && today <= x.to));
   if (!cur) return;
+  const end = new Date(cur.to.getFullYear(), cur.to.getMonth(), cur.to.getDate(), 23, 59, 59);
   root.classList.add('season', 'season-' + cur.id);
-  if (cur.pct) window.TF_PROMO = { pct: cur.pct, t: cur.t };
+  window.TF_PROMO = { pct: cur.pct, t: cur.t, id: cur.id, to: end };
   const fmtD = dt => dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
-  const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+  const NS = 'http://www.w3.org/2000/svg';
+
+  /* guirlande lumineuse en festons (SVG), recalculée à la largeur */
+  const lights = (host, sag) => {
+    const svg = d.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ssn-lights'); svg.setAttribute('aria-hidden', 'true'); host.appendChild(svg);
+    const draw = () => {
+      const W = Math.round(host.getBoundingClientRect().width); if (!W) return;
+      const n = Math.max(1, Math.round(W / 300)), seg = W / n, H = sag + 34;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
+      let p = ''; for (let i = 0; i < n; i++) p += `M${i * seg} 4 Q${i * seg + seg / 2} ${sag * 2} ${(i + 1) * seg} 4 `;
+      const cols = ['#ff4d4d', '#ffd56b', '#3ddc84', '#5aa9ff', '#ff7ac8'];
+      let out = `<path d="${p}" fill="none" stroke="#1f5a3a" stroke-width="2.2" stroke-linecap="round"/>`;
+      svg.innerHTML = out;
+      const path = svg.querySelector('path'); const LL = path.getTotalLength();
+      for (let s = 14, k = 0; s < LL; s += 34, k++) {
+        const pt = path.getPointAtLength(s), c = cols[k % cols.length];
+        out += `<g transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})" style="--k:${k % 7}"><rect x="-2.6" y="-1" width="5.2" height="4.6" rx="1.2" fill="#24372b"/><ellipse class="b" cx="0" cy="9" rx="4.6" ry="7" fill="${c}" style="color:${c}"/><ellipse cx="-1.5" cy="6.6" rx="1.3" ry="2.2" fill="#fff" opacity=".75"/></g>`;
+      }
+      svg.innerHTML = out;
+    };
+    draw(); let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
+  };
+  /* capuchon de neige (SVG) */
+  const snowCap = (seed) => {
+    let s = seed; const r = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+    let p = 'M0 0H400V7'; let x = 400;
+    while (x > 0) { const w = 18 + r() * 34, h = 6 + r() * 12; const nx = Math.max(0, x - w); p += `C${(x - w * .2).toFixed(1)} 7 ${(x - w * .25).toFixed(1)} ${(7 + h).toFixed(1)} ${(x - w / 2).toFixed(1)} ${(7 + h).toFixed(1)}S${(nx + w * .2).toFixed(1)} 7 ${nx.toFixed(1)} 7`; x = nx; }
+    p += 'Z';
+    return `<svg class="ssn-cap" viewBox="0 0 400 26" preserveAspectRatio="none" aria-hidden="true"><path d="${p}" fill="#fff"/><path d="${p}" fill="url(#ssnCapG)"/></svg>`;
+  };
+  const BOW = `<svg class="ssn-bow" viewBox="0 0 120 80" aria-hidden="true"><defs><linearGradient id="ssnBowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset=".5" stop-color="#e9b949"/><stop offset="1" stop-color="#a8761c"/></linearGradient></defs><path d="M60 38C44 14 14 8 12 26s28 20 48 12z" fill="url(#ssnBowG)"/><path d="M60 38C76 14 106 8 108 26S80 46 60 38z" fill="url(#ssnBowG)"/><path d="M56 40l-16 36 10-4 6 8 6-38zM64 40l16 36-10-4-6 8-6-38z" fill="#c8932a"/><circle cx="60" cy="38" r="9" fill="#f5cf6a" stroke="#a8761c" stroke-width="1.5"/></svg>`;
+
   const go = () => {
-    /* bandeau dans la section formules */
-    const off = d.querySelector('#formules .offers');
+    const sec = d.getElementById('formules'), off = sec && sec.querySelector('.offers');
     if (off) {
-      const rib = d.createElement('div'); rib.className = 'ssn-rib rv in';
-      rib.innerHTML = `<span class="ssn-rib__ic" aria-hidden="true">${cur.ic}</span><span><b>${cur.t}</b> ${cur.s}</span>${cur.pct ? `<span class="ssn-rib__d">jusqu’au ${fmtD(cur.to)}</span>` : ''}`;
-      off.parentNode.insertBefore(rib, off);
-      if (cur.id === 'noel') off.insertAdjacentHTML('beforebegin', '<div class="ssn-garland" aria-hidden="true">' + Array.from({ length: 34 }, (_, i) => `<i style="--i:${i}"></i>`).join('') + '</div>');
-      window.TFCur && TFCur.refresh();
-      d.querySelectorAll('#formules .offer').forEach(o => {
-        if (cur.pct) o.insertAdjacentHTML('afterbegin', `<span class="ssn-badge">−${cur.pct} %</span>`);
-        const a = o.querySelector('a.btn'); if (a && cur.pct) a.dataset.promo = `${cur.t} (−${cur.pct} %)`;
+      /* barre promo + compte à rebours */
+      const bar = d.createElement('div'); bar.className = 'ssn-bar';
+      bar.innerHTML = `<span class="ssn-bar__ic">${cur.ic}</span><div class="ssn-bar__txt"><b>${cur.t} <span class="ssn-bar__pct">−${cur.pct} %</span></b><span>${cur.s}</span></div><div class="ssn-cd" role="timer" aria-label="Fin de l’offre le ${fmtD(cur.to)}"><span><b data-u="d">0</b><small>jours</small></span><span><b data-u="h">0</b><small>h</small></span><span><b data-u="m">0</b><small>min</small></span><span><b data-u="s">0</b><small>s</small></span></div>`;
+      off.parentNode.insertBefore(bar, off);
+      const U = k => bar.querySelector(`[data-u=${k}]`);
+      const tick = () => { let t = Math.max(0, end - Date.now()) / 1000; const dd = Math.floor(t / 86400); t -= dd * 86400; const hh = Math.floor(t / 3600); t -= hh * 3600; const mm = Math.floor(t / 60), ss = Math.floor(t - mm * 60); U('d').textContent = dd; U('h').textContent = String(hh).padStart(2, '0'); U('m').textContent = String(mm).padStart(2, '0'); U('s').textContent = String(ss).padStart(2, '0'); };
+      if (end <= Date.now()) { const c = bar.querySelector('.ssn-cd'); c && (c.hidden = true); }
+      tick(); setInterval(() => { if (!d.hidden) tick(); }, 1000);
+      off.classList.add('ssn-offers');
+      if (cur.id === 'noel') { const lw = d.createElement('div'); lw.className = 'ssn-lightwrap'; off.parentNode.insertBefore(lw, off); lights(lw, 26); }
+      if (cur.id === 'nouvel-an') off.insertAdjacentHTML('afterbegin', `<span class="ssn-year" aria-hidden="true">${cur.t.match(/\d{4}/)[0]}</span>`);
+      const cards = [...off.querySelectorAll('.offer')];
+      cards.forEach((o, i) => {
+        o.insertAdjacentHTML('afterbegin', `<span class="ssn-tag" aria-hidden="true"><i></i><b>−${cur.pct}%</b></span>`);
+        if (cur.id === 'noel') { o.insertAdjacentHTML('afterbegin', snowCap(7 + i * 13)); if (o.classList.contains('offer--feat')) o.insertAdjacentHTML('afterbegin', BOW); }
+        if (cur.id === 'nouvel-an') o.insertAdjacentHTML('afterbegin', '<span class="ssn-foil" aria-hidden="true"></span>');
+        const pr = o.querySelector('.offer__price'); if (pr) pr.insertAdjacentHTML('afterend', '<p class="ssn-save"></p>');
       });
+      if (!d.getElementById('ssnCapDefs')) d.body.insertAdjacentHTML('beforeend', '<svg id="ssnCapDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ssnCapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#d6e4f5"/></linearGradient></defs></svg>');
+      const saves = () => cards.forEach(o => { const b = o.querySelector('.offer__price b'), sv = o.querySelector('.ssn-save'); if (!b || !sv || !window.TFCur) return; const x = +b.dataset.xof, v = Math.round(x * (1 - cur.pct / 100) / 1000) * 1000; sv.innerHTML = `Vous économisez <b>${TFCur.fmt(x - v, TFCur.get())}</b>`; });
+      window.TFCur && TFCur.refresh(); saves(); d.addEventListener('tf:currency', () => setTimeout(saves, 0));
+      /* confettis dorés à l'arrivée sur les tarifs (Nouvel An) */
+      if (cur.id === 'nouvel-an' && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); burst(off); } }, { threshold: .35 }); io.observe(off);
+      }
     }
-    /* message du devis / contact : on mentionne l'offre */
-    d.querySelectorAll('#contact textarea').forEach(t => { if (cur.pct && !t.value) t.placeholder = (t.placeholder || '') + ` — ${cur.t} : −${cur.pct} % appliqués à votre devis.`; });
-    /* carte flottante une fois par session */
+    /* message du formulaire */
+    d.querySelectorAll('#contact textarea').forEach(t => { if (!t.value) t.placeholder = (t.placeholder || '') + ` — ${cur.t} : −${cur.pct} % appliqués à votre devis.`; });
+    /* Forge annonce l'offre (sinon petite carte) */
     let seen = false; try { seen = sessionStorage.getItem('tf-ssn-' + cur.id); } catch (e) {}
-    if (!seen && cur.pct && !(window.TFMochi && !TFMochi.store.mini)) setTimeout(() => {
+    setTimeout(() => {
+      if (seen) return; try { sessionStorage.setItem('tf-ssn-' + cur.id, 1); } catch (e) {}
+      const M = window.TFMochi;
+      if (M && !M.store.mini) { M.say(`<b>${cur.t}</b> : −${cur.pct} % sur toutes les formules jusqu’au ${fmtD(cur.to)}.`, ['formules'], 8000); return; }
       const c = d.createElement('aside'); c.className = 'ssn-card'; c.setAttribute('aria-label', cur.t);
-      c.innerHTML = `<button class="ssn-card__x" type="button" aria-label="Fermer">×</button><span class="ssn-card__ic" aria-hidden="true">${cur.ic}</span><b>${cur.t}</b><p>${cur.s}</p><a href="#formules" class="ssn-card__go">Voir les formules →</a>`;
+      c.innerHTML = `<button class="ssn-card__x" type="button" aria-label="Fermer">×</button><span class="ssn-card__ic">${cur.ic}</span><b>${cur.t} · −${cur.pct} %</b><a href="#formules" class="ssn-card__go">Voir les formules →</a>`;
       d.body.appendChild(c); requestAnimationFrame(() => c.classList.add('in'));
-      const close = () => { c.classList.remove('in'); setTimeout(() => c.remove(), 400); try { sessionStorage.setItem('tf-ssn-' + cur.id, 1); } catch (e) {} };
-      c.querySelector('.ssn-card__x').onclick = close; c.querySelector('.ssn-card__go').onclick = close;
-      setTimeout(close, 14000);
-    }, 3500);
-    /* neige légère (Noël) */
+      const close = () => { c.classList.remove('in'); setTimeout(() => c.remove(), 400); };
+      c.querySelector('.ssn-card__x').onclick = close; c.querySelector('.ssn-card__go').onclick = close; setTimeout(close, 12000);
+    }, 4500);
+    /* neige légère (Noël) / paillettes dorées (Nouvel An) */
     if (cur.id === 'noel' || cur.id === 'nouvel-an') {
       const cv = d.createElement('canvas'); cv.className = 'ssn-snow'; cv.setAttribute('aria-hidden', 'true'); d.body.appendChild(cv);
-      const x = cv.getContext('2d'); let W, H, P = [];
-      const rs = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; const n = Math.round(Math.min(70, W / 22)); P = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, v: Math.random() * .5 + .25, w: Math.random() * 6.28 })); };
+      const x = cv.getContext('2d'); let W, H, Pp = [];
+      const rs = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; const n = Math.round(Math.min(60, W / 24)); Pp = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + .6, v: Math.random() * .45 + .2, w: Math.random() * 6.28 })); };
       rs(); addEventListener('resize', rs);
       const col = cur.id === 'noel' ? '255,255,255' : '255,214,107';
-      const tick = () => { if (!d.hidden) { x.clearRect(0, 0, W, H); P.forEach(p => { p.y += p.v; p.w += .01; p.x += Math.sin(p.w) * .35; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } x.beginPath(); x.fillStyle = `rgba(${col},${.35 + p.r / 6})`; x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }); } requestAnimationFrame(tick); };
-      tick();
+      const loop = () => { if (!d.hidden) { x.clearRect(0, 0, W, H); Pp.forEach(p => { p.y += p.v; p.w += .01; p.x += Math.sin(p.w) * .3; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } x.beginPath(); x.fillStyle = `rgba(${col},${.3 + p.r / 6})`; x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }); } requestAnimationFrame(loop); };
+      loop();
     }
-    /* Forge en parle une fois */
-    setTimeout(() => { const M = window.TFMochi; if (M && !M.store.mini && cur.pct && !sessionStorage.getItem('tf-ssn-m-' + cur.id)) { try { sessionStorage.setItem('tf-ssn-m-' + cur.id, 1); } catch (e) {} M.say(`<b>${cur.t}</b> : −${cur.pct} % sur toutes les formules jusqu’au ${fmtD(cur.to)}.`, ['formules'], 8000); } }, 4500);
   };
+  function burst(el) {
+    const r = el.getBoundingClientRect(), cv = d.createElement('canvas'); cv.className = 'ssn-confetti'; cv.setAttribute('aria-hidden', 'true'); d.body.appendChild(cv);
+    const W = cv.width = innerWidth, H = cv.height = innerHeight, x = cv.getContext('2d'), cols = ['#ffd56b', '#fff3c4', '#e9b949', '#ffffff', '#5aa9ff'];
+    const Pp = Array.from({ length: 140 }, () => ({ x: r.left + r.width / 2, y: Math.max(40, r.top), vx: (Math.random() - .5) * 14, vy: -Math.random() * 12 - 4, s: Math.random() * 6 + 3, a: Math.random() * 6.28, va: (Math.random() - .5) * .3, c: cols[Math.floor(Math.random() * cols.length)] }));
+    let f = 0; const loop = () => { x.clearRect(0, 0, W, H); Pp.forEach(p => { p.vy += .32; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); }); if (++f < 150) requestAnimationFrame(loop); else cv.remove(); };
+    loop();
+  }
   d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', go) : go();
 })();
