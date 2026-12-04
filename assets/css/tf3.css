@@ -959,7 +959,7 @@ html,body{overflow-x:clip}
 @keyframes mo-cta{0%{box-shadow:0 0 0 0 rgba(77,150,255,.7)}100%{box-shadow:0 0 0 18px rgba(77,150,255,0)}}
 .menu-open .mochi{opacity:0;visibility:hidden}
 @media (max-width:760px){.mochi{width:78px;left:8px;bottom:6px}.mochi__bubble{bottom:72%;width:min(270px,calc(100vw - 104px))}.mochi__txt{font-size:13.5px}.mochi.mini{width:52px;bottom:-26px}}
-@media (prefers-reduced-motion:reduce){.mochi__body,.mochi__bob,.mochi__glow,.mochi__shadow{animation:none}.mochi__glow{opacity:.7}}
+
 
 /* ===== Réalisations v4 : vitrine interactive + grille enrichie ===== */
 .pf4 .sec-head{align-items:end}
@@ -1218,3 +1218,95 @@ html,body{overflow-x:clip}
 /* Nav : lien « Avis » ajouté -> on libère de la place entre 1024 et 1400 px */
 @media (max-width: 1400px) { .nav3 a[href="#accueil"] { display: none; } }
 @media (max-width: 1200px) { .nav3 a { padding-inline: .7rem; } }
+
+/* ===== I. Avis / preuves : cartes texte qui défilent (style Oskool) ===== */
+.tst2 .tst__mq{margin-top:clamp(30px,4vw,48px)}
+.tst2 .tst__mq + .tst__mq{margin-top:18px}
+.tst2 .tst__track{gap:20px;align-items:stretch;animation-duration:85s}
+.tst2 .tst__track--rev{animation-duration:95s}
+.av{flex:0 0 auto;width:clamp(280px,30vw,380px);display:flex;flex-direction:column;gap:18px;padding:26px 26px 22px;border-radius:26px;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid rgba(160,200,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,background .35s}
+.av:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc,#55b8ff) 55%,transparent);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03))}
+.av p{margin:0;flex:1;font-size:16px;line-height:1.65;color:rgba(232,240,255,.84);letter-spacing:-.003em}
+.av__tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(200,222,255,.7)}
+.av__tag i{width:8px;height:8px;border-radius:50%;background:var(--acc,#55b8ff);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc,#55b8ff) 22%,transparent)}
+.av--pl{--acc:#55b8ff}
+.av__stars{display:flex;gap:4px}.av__stars svg{width:20px;height:20px;fill:url(#none);fill:#c8f56b;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.av__who{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex-wrap:wrap}
+.av__who b{font-size:15.5px;font-weight:700}
+.av__who small{flex-basis:100%;margin:-10px 0 0 56px;font-size:12.5px;color:rgba(200,222,255,.6)}
+.av__ini{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;
+  color:var(--acc,#55b8ff);background:color-mix(in srgb,var(--acc,#55b8ff) 14%,#0a1a33);border:1px solid color-mix(in srgb,var(--acc,#55b8ff) 40%,transparent)}
+.av__ini .hi{width:20px;height:20px}
+.av__flag{font-size:20px;line-height:1}
+a.av__who:hover b{text-decoration:underline;text-underline-offset:3px}
+.tst__btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tst__btns .btn .icon{width:20px;height:20px}
+@media (max-width:860px){.av{width:min(82vw,330px);padding:22px 22px 20px}.av p{font-size:15px}}
+/* animation conservée même en « réduire les animations » (à la demande), mais plus lente */
+@media (prefers-reduced-motion:reduce){.tst2 .tst__track{animation:tstL 160s linear infinite}.tst2 .tst__track--rev{animation:tstR 170s linear infinite}.tst2 .tst__mq{overflow:hidden}}
+
+/* hero : vignettes de réalisations à la place des têtes */
+.faces--works{text-decoration:none}
+.faces--works img{object-fit:cover;object-position:top center;background:#0b1730;box-shadow:0 0 0 1.5px var(--acc,#1677ff)}
+
+/* Forge : actions d'attente (aussi sur mobile) */
+.mochi__rig{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mochi.mo-scroll .mochi__rig{transform:rotate(var(--lean,0deg)) translateY(-3px)}
+.mochi.mo-wave .mochi__rig{animation:mo-wave 1.4s cubic-bezier(.3,.7,.3,1)}
+.mochi.mo-spin .mochi__rig{animation:mo-spin 1.3s cubic-bezier(.3,.7,.3,1)}
+@keyframes mo-wave{0%,100%{transform:rotate(0)}15%{transform:rotate(-9deg) translateY(-6px)}30%{transform:rotate(7deg) translateY(-6px)}45%{transform:rotate(-7deg) translateY(-4px)}60%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}}
+@keyframes mo-spin{0%{transform:translateY(0) scaleX(1)}25%{transform:translateY(-18px) scaleX(-1)}50%{transform:translateY(-22px) scaleX(1)}80%{transform:translateY(0) scaleX(1) scaleY(.94)}100%{transform:none}}
+
+/* CTA final : statue recadrée (plus de têtes) */
+.cta3__mascot{object-fit:contain;object-position:bottom}
+@media (max-width:760px){
+  .cta3__card{padding-bottom:0}
+  .cta3__mascot{position:relative;right:auto;bottom:auto;display:block;order:2;width:min(78%,320px);margin:34px auto -2px;opacity:1;z-index:0;
+    -webkit-mask:linear-gradient(180deg,#000 70%,transparent);mask:linear-gradient(180deg,#000 70%,transparent)}
+  .cta3__copy{order:1}
+}
+
+/* ===== I. Thème saisonnier ===== */
+.ssn-rib{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 26px;padding:14px 20px;border-radius:16px;background:var(--ssn-bg,#0b1f3d);color:#fff;font-size:15px;line-height:1.45;box-shadow:0 18px 40px -22px var(--ssn-sh,rgba(11,31,61,.6))}
+.ssn-rib b{font-weight:800;margin-right:4px}.ssn-rib__ic{font-size:22px}.ssn-rib__d{margin-left:auto;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.14)}
+.ssn-badge{position:absolute;top:-12px;right:20px;z-index:3;padding:6px 12px;border-radius:999px;background:var(--ssn-acc,#1677ff);color:#fff;font:800 13px/1 Manrope,system-ui,sans-serif;letter-spacing:.02em;box-shadow:0 10px 22px -10px var(--ssn-acc,#1677ff);rotate:4deg}
+.offer__price s{opacity:.5;font-weight:600;font-size:.62em;margin-right:4px;text-decoration-thickness:2px}
+.ssn-card{position:fixed;left:18px;bottom:18px;z-index:60;width:min(320px,calc(100vw - 120px));padding:18px 18px 16px;border-radius:20px;background:var(--ssn-bg,#0b1f3d);color:#fff;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);opacity:0;transform:translateY(20px) scale(.97);transition:opacity .4s cubic-bezier(.2,.8,.2,1),transform .4s cubic-bezier(.2,.8,.2,1)}
+.ssn-card.in{opacity:1;transform:none}.ssn-card b{display:block;font-size:17px;font-weight:800;margin:6px 0 4px}.ssn-card p{margin:0 0 12px;font-size:14px;line-height:1.45;opacity:.85}
+.ssn-card__ic{font-size:26px}.ssn-card__go{display:inline-flex;font-weight:800;font-size:14px;color:#fff;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16)}.ssn-card__go:hover{background:rgba(255,255,255,.26)}
+.ssn-card__x{position:absolute;top:8px;right:10px;width:30px;height:30px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.ssn-snow{position:fixed;inset:0;z-index:49;pointer-events:none}
+/* Noël : grille rouge + guirlande */
+html.season-noel{--ssn-bg:linear-gradient(120deg,#8f0f1e,#c8102e 55%,#e23a3a);--ssn-acc:#d11a2a;--ssn-sh:rgba(200,16,46,.7)}
+html.season-noel #formules{background:radial-gradient(900px 400px at 50% 0%,rgba(209,26,42,.09),transparent 70%),linear-gradient(#fff7f6,#fff)}
+html.season-noel #formules .offer{border-color:rgba(209,26,42,.28)}
+html.season-noel #formules .offer:hover{border-color:#d11a2a;box-shadow:0 30px 60px -30px rgba(209,26,42,.45)}
+html.season-noel #formules .offer .icon{color:#d11a2a}
+html.season-noel #formules .offer .btn--ink{background:#b3131f;border-color:#b3131f}
+html.season-noel #formules .offer--feat{background:linear-gradient(170deg,#a3101f,#6e0a16 75%);border-color:#c8102e}
+html.season-noel #formules .offer--feat .icon{color:#ffd56b}
+html.season-noel #formules .offer--feat::after{background:linear-gradient(150deg,#ffd56b,transparent 35%,transparent 65%,#ff6b6b)}
+html.season-noel #formules .offer--feat .btn{background:#fff;color:#a3101f}
+.ssn-garland{position:relative;height:34px;margin:-6px 0 18px;display:flex;justify-content:space-between;padding:0 6px}
+.ssn-garland::before{content:"";position:absolute;left:0;right:0;top:4px;height:22px;border-bottom:2px solid #1d5c3a;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.55}
+.ssn-garland i{position:relative;width:10px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;top:calc(10px + 14px * sin(calc(var(--i) / 33 * 3.1416)));background:hsl(calc(var(--i) * 70) 90% 55%);box-shadow:0 0 12px hsl(calc(var(--i) * 70) 90% 60%);animation:ssn-blink 1.6s calc(var(--i) * -.17s) infinite ease-in-out}
+.ssn-garland i::before{content:"";position:absolute;left:2px;top:-4px;width:6px;height:5px;border-radius:2px;background:#2b3a2f}
+@keyframes ssn-blink{50%{opacity:.35;box-shadow:none}}
+@media (max-width:700px){.ssn-garland i:nth-child(2n){display:none}.ssn-rib__d{margin-left:0}}
+html.season-nouvel-an{--ssn-bg:linear-gradient(120deg,#0b1220,#1b2a4a 60%,#3b2f10);--ssn-acc:#d4a017}
+html.season-nouvel-an #formules .offer--feat{background:linear-gradient(170deg,#1b2440,#0b1220);border-color:#d4a017}
+html.season-vodun{--ssn-bg:linear-gradient(120deg,#3b1f0f,#7a3e12 60%,#c27a1a);--ssn-acc:#c27a1a}
+html.season-valentin{--ssn-bg:linear-gradient(120deg,#7a0f3d,#d6336c);--ssn-acc:#e64980}
+html.season-valentin #formules .offer--feat{background:linear-gradient(170deg,#8c1446,#4a0a26)}
+html.season-paques{--ssn-bg:linear-gradient(120deg,#2f6f5e,#6bbf9a 60%,#f2c14e);--ssn-acc:#2f9e7a}
+html.season-tabaski{--ssn-bg:linear-gradient(120deg,#0e3b2e,#14694f 60%,#c9a227);--ssn-acc:#14694f}
+html.season-independance{--ssn-bg:linear-gradient(90deg,#008751 0 34%,#fcd116 34% 67%,#e8112d 67%);--ssn-acc:#008751}
+html.season-independance .ssn-rib,html.season-independance .ssn-card{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+html.season-black-friday{--ssn-bg:linear-gradient(120deg,#000,#1a1a1a);--ssn-acc:#111}
+html.season-black-friday #formules .offer--feat{background:linear-gradient(170deg,#1a1a1a,#000);border-color:#444}
+.qd__st{margin:10px 0 0;font-size:13.5px;font-weight:600;padding:10px 12px;border-radius:10px;background:#e8f7ee;color:#11603a}.qd__st[data-ok="0"]{background:#fff4e5;color:#7a4a00}
+.qd__wa{border-color:#25d366!important;color:#128c4a!important}
+.ssn-card__ic,.ssn-rib__ic{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);font-size:24px}
+@media (max-width:700px){.ssn-card{top:84px;bottom:auto;left:12px;right:12px;width:auto;padding:14px 46px 14px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.ssn-card__ic{grid-row:span 2}.ssn-card b{margin:0;font-size:15.5px}.ssn-card p{display:none}.ssn-card__go{grid-column:2;justify-self:start;margin-top:6px;padding:6px 12px;font-size:13px}}

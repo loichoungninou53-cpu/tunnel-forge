@@ -63,7 +63,7 @@
   let vy = px;
   let burst = px;                        // a fixed random direction per dot
   // px/py: each dot's mouse offset from its scroll position (vx/vy its speed)
-  let dotColor = '#1fae55';
+  let dotColor = '#ff4d5a';
   const dotSize = DOT;
   const pointer = { x: -9999, y: -9999 };
 

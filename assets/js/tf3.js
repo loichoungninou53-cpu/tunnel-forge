@@ -290,7 +290,7 @@
         cur.classList.remove('is-on'); cur.classList.add('is-out');
         nxt.classList.remove('is-out'); nxt.classList.add('is-on');
         setTimeout(() => cur.classList.remove('is-out'), 520);
-        if (label) label.textContent = nxt.dataset.name;
+        if (label) setTimeout(() => { label.textContent = nxt.dataset.name; }, 260);
       }, 1900);
     }
   }
@@ -327,7 +327,6 @@
     tl.from('.hero3__title .ln', { y: 40, opacity: 0, filter: 'blur(8px)', duration: 1, stagger: .1 })
       .from(['.hero3__txt', '.hero3__cta', '.hero3__proof'], { y: 22, opacity: 0, duration: .8, stagger: .08 }, '-=.6')
       .from('.hero3__stage', { y: 60, opacity: 0, duration: 1.3, clearProps: 'transform' }, '-=.7')
-      .from('.hero3__show .gcard', { y: 24, opacity: 0, scale: .96, duration: .8, stagger: .12 }, '-=.6')
       .from('.ribbon', { yPercent: 140, opacity: 0, duration: 1, stagger: .1 }, '-=1');
     if (window.ScrollTrigger) {
       gsap.fromTo(show, { '--tilt': innerWidth < 760 ? '5deg' : '9deg', '--sc': .97 }, { '--tilt': '0deg', '--sc': 1, ease: 'none',
@@ -458,7 +457,7 @@
 /* ---------------- compagnon « Forge » ---------------- */
 (() => {
   const m = document.getElementById('mochi'); if (!m) return;
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = false; /* Forge reste animé partout (ordinateur, mobile, mode économie) : demande explicite */
   const btn = m.querySelector('.mochi__btn'), bub = m.querySelector('.mochi__bubble'), txt = m.querySelector('.mochi__txt'), acts = m.querySelector('.mochi__acts');
   const rig = m.querySelector('.mochi__rig'), head = m.querySelector('.mochi__head');
   const KEY = 'tf-forge'; let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
@@ -614,10 +613,10 @@
 /* ===== Track 10 B : Forge, guide volant (se pose sur les cartes, montre où cliquer) ===== */
 (() => {
   const M = window.TFMochi; if (!M) return;
-  const m = M.m, RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const m = M.m, RM = false;
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const C = window.TF_CONTACT = Object.assign({ li: 'https://www.linkedin.com/in/lo%C3%AFc-houngninou-596573392', wa: '', mail: 'loichoungninou53@gmail.com' }, window.TF_CONTACT || {});
-  const canFly = () => innerWidth >= 900 && !RM;
+  const C = window.TF_CONTACT = Object.assign({ li: 'https://www.linkedin.com/in/lo%C3%AFc-houngninou-596573392', wa: '2290144704154', mail: 'loichoungninou53@gmail.com' }, window.TF_CONTACT || {});
+  const canFly = () => innerWidth >= 300; const MOB = () => innerWidth < 900;
   const ICON = {
     li: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>',
     wa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.5 9.5 0 0 1-4.84-1.33l-.35-.21-3.6.94.96-3.5-.23-.36a9.45 9.45 0 0 1-1.45-5.04c0-5.23 4.26-9.49 9.5-9.49a9.43 9.43 0 0 1 9.49 9.5c0 5.23-4.26 9.49-9.47 9.49zm8.08-17.57A11.35 11.35 0 0 0 12.04.5C5.74.5.62 5.62.62 11.92c0 2.01.53 3.98 1.53 5.71L.5 23.5l6.02-1.58a11.4 11.4 0 0 0 5.46 1.39h.01c6.29 0 11.42-5.12 11.42-11.42 0-3.05-1.19-5.92-3.29-8.07z"/></svg>',
@@ -639,7 +638,7 @@
   let pos = { x: 0, y: 0, s: 1 }, from = null, t0 = 0, dur = 0, target = null, raf = 0, lastSpark = 0, tilt = 0;
   const goalOf = tg => {
     if (!tg || !tg.el || !canFly()) return { x: 0, y: 0, s: 1 };
-    const r = tg.el.getBoundingClientRect(), s = tg.s || .78;
+    const r = tg.el.getBoundingClientRect(), s = MOB() ? Math.min(tg.s || .78, .66) : (tg.s || .78);
     let ax = r.left + r.width * (tg.fx ?? .9), ay = r.top + (tg.dy ?? 10);
     ax = Math.max(dock.w * s / 2 + 10, Math.min(innerWidth - dock.w * s / 2 - 10, ax));
     ay = Math.max(dock.h * s + 76, Math.min(innerHeight - 8, ay));
@@ -866,7 +865,12 @@
   const RANGES = [[0, 200000], [200000, 350000], [350000, 650000], [650000, 0]];
   const apply = (c, user) => {
     cur = c; if (user) { try { localStorage.setItem('tf-cur', c); } catch (e) {} }
-    prices.forEach(b => { b.textContent = fmt(+b.dataset.xof, c); b.classList.remove('cur-flip'); void b.offsetWidth; b.classList.add('cur-flip'); });
+    const P = window.TF_PROMO;
+    prices.forEach(b => {
+      const x = +b.dataset.xof;
+      if (P && P.pct) { const v = Math.round(x * (1 - P.pct / 100) / 1000) * 1000; b.innerHTML = `<s>${fmt(x, c)}</s> ${fmt(v, c)}`; b.setAttribute('aria-label', `${fmt(v, c)} au lieu de ${fmt(x, c)}`); }
+      else b.textContent = fmt(x, c);
+      b.classList.remove('cur-flip'); void b.offsetWidth; b.classList.add('cur-flip'); });
     const btns = $$('[data-cur]', sw); btns.forEach(b => { const on = b.dataset.cur === c; b.setAttribute('aria-checked', String(on)); b.tabIndex = on ? 0 : -1; });
     const i = Object.keys(CUR).indexOf(c); sw.style.setProperty('--i', i);
     $('.cur__auto', sw).textContent = c === auto ? 'Détecté selon votre région' : '';
@@ -877,7 +881,7 @@
   sw.addEventListener('click', e => { const b = e.target.closest('[data-cur]'); b && apply(b.dataset.cur, true); });
   sw.addEventListener('keydown', e => { if (!/Arrow(Left|Right)/.test(e.key)) return; const k = Object.keys(CUR); const n = k[(k.indexOf(cur) + (e.key === 'ArrowRight' ? 1 : k.length - 1)) % k.length]; apply(n, true); $(`[data-cur="${n}"]`, sw).focus(); e.preventDefault(); });
   apply(cur);
-  window.TFCur = { get: () => cur, fmt };
+  window.TFCur = { get: () => cur, fmt, refresh: () => apply(cur) };
 
   /* ---------- devis ---------- */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -896,14 +900,14 @@
 <label class="qd__full">Précisions (facultatif)<textarea name="msg" rows="3" placeholder="Délais, pages, outils (systeme.io, WordPress…)"></textarea></label>
 </div>
 <p class="qd__err" role="alert" hidden>Indiquez au moins votre nom et une adresse e-mail valide.</p>
-<div class="qd__acts"><button type="button" class="btn btn--primary" data-qa="pdf">Télécharger le devis (PDF)</button><button type="button" class="btn btn--line" data-qa="mail">Envoyer à Loïc</button><button type="button" class="qd__lnk" data-qa="html">ou télécharger en .html</button></div>
-<p class="qd__fine">Devis indicatif, valable 30 jours, sans engagement. Le montant final est confirmé après un échange sur votre projet. L’envoi ouvre votre messagerie vers ${EMAIL} : joignez-y le fichier téléchargé.</p>
+<div class="qd__acts"><button type="button" class="btn btn--primary" data-qa="pdf">Télécharger le devis (PDF)</button><button type="button" class="btn btn--line" data-qa="mail">Envoyer à Loïc</button><button type="button" class="btn btn--line qd__wa" data-qa="wa">WhatsApp</button><button type="button" class="qd__lnk" data-qa="html">ou télécharger en .html</button></div>
+<p class="qd__fine">Devis indicatif, valable 30 jours, sans engagement. Le montant final est confirmé après un échange sur votre projet. Votre demande est transmise directement à Loïc (${EMAIL}) ; vous gardez votre exemplaire en PDF.</p>
 </form>`;
   document.body.appendChild(dlg);
   const F = $('form', dlg); let offer = null, qn = '';
   const open = card => {
     offer = { no: $('.offer__no', card).textContent.trim(), name: $('h3', card).textContent.trim(), xof: +$('.offer__price b', card).dataset.xof, items: $$('li span', card).map(s => s.textContent.trim().replace(/\.$/, '')), svc: $('[data-service]', card)?.dataset.service || '' };
-    $('[data-q=no]', dlg).textContent = offer.no; $('[data-q=name]', dlg).textContent = offer.name; $('[data-q=price]', dlg).textContent = fmt(offer.xof, cur);
+    $('[data-q=no]', dlg).textContent = offer.no; $('[data-q=name]', dlg).textContent = offer.name; $('[data-q=price]', dlg).textContent = fmt(net(), cur);
     $('.qd__opts', dlg).innerHTML = offer.items.map((t, i) => `<label class="qd__opt"><input type="checkbox" name="opt" value="${esc(t)}" checked><span>${esc(t)}</span></label>`).join('');
     const cf = id => ($('#' + id) || {}).value || '';
     F.nom.value ||= cf('f-nom'); F.email.value ||= cf('f-email'); F.ent.value ||= cf('f-ent');
@@ -934,18 +938,36 @@ ul{margin:6px 0 0;padding-left:18px;color:#33445f}.t{display:flex;justify-conten
 <div class="g"><div><small>ÉMIS PAR</small><b>Tunnel Forge — Loïc Houngninou</b><br>Cotonou, Bénin<br>${EMAIL}</div><div><small>POUR</small><b>${esc(q.nom)}</b>${q.ent ? '<br>' + esc(q.ent) : ''}<br>${esc(q.email)}${q.pays ? '<br>' + esc(q.pays) : ''}</div>
 <div><small>DATE</small>${df(d)}</div><div><small>VALIDITÉ</small>Jusqu’au ${df(v)}</div></div>
 <table><thead><tr><th>PRESTATION</th><th>MONTANT</th></tr></thead><tbody><tr><td><b>${esc(offer.no)} · ${esc(offer.name)}</b>${q.opts.length ? '<ul>' + q.opts.map(o => '<li>' + esc(o) + '</li>').join('') + '</ul>' : ''}</td><td>à partir de<br><b>${fmt(offer.xof, cur)}</b></td></tr></tbody></table>
-<div class="t"><div><small>TOTAL INDICATIF (À PARTIR DE)</small><b>${fmt(offer.xof, cur)}</b></div></div>${alt}
+${promoRow()}<div class="t"><div><small>TOTAL INDICATIF (À PARTIR DE)</small><b>${fmt(net(), cur)}</b></div></div>${alt}
 ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace(/\n/g, '<br>')}</div>` : ''}
 <div class="n">Ce devis est une base de travail : le montant final dépend du périmètre (nombre de pages, contenus, intégrations). L’hébergement, le nom de domaine, les abonnements logiciels et les dépenses publicitaires sont précisés séparément. Aucun engagement avant validation écrite des deux parties.</div>
 <div class="f"><span>Tunnel Forge · ${EMAIL}</span><span>Devis généré depuis le site le ${df(d)}</span></div></div></body></html>`;
   };
   window.TFQuote = { preview: () => quoteHTML(data()) };
-  const doPDF = () => { if (!valid()) return; const html = quoteHTML(data()); const ifr = document.createElement('iframe'); ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(ifr); ifr.srcdoc = html; ifr.onload = () => { try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { doHTML(); } setTimeout(() => ifr.remove(), 60000); }; };
+  const net = () => { const P = window.TF_PROMO; return P && P.pct ? Math.round(offer.xof * (1 - P.pct / 100) / 1000) * 1000 : offer.xof; };
+  const promoRow = () => { const P = window.TF_PROMO; return P && P.pct ? `<table><tbody><tr><td>${esc(P.t)} (−${P.pct} %)</td><td>− ${fmt(offer.xof - net(), cur)}</td></tr></tbody></table>` : ''; };
+  const sent = new Set();
+  const qText = q => `Référence : ${qn}\nOffre : ${offer.no} · ${offer.name}\nÀ partir de : ${fmt(net(), cur)}${window.TF_PROMO ? ' (' + window.TF_PROMO.t + ' −' + window.TF_PROMO.pct + ' % déduits, au lieu de ' + fmt(offer.xof, cur) + ')' : ''}${cur === 'XOF' ? '' : ' — soit ' + fmt(net(), 'XOF')}\nOptions : ${q.opts.join(', ') || '—'}\nNom : ${q.nom}\nE-mail : ${q.email}\nEntreprise : ${q.ent || '—'}\nPays : ${q.pays || '—'}\nPrécisions : ${q.msg || '—'}`;
+  /* envoi automatique à Loïc (FormSubmit) — une fois par devis */
+  const sendLoic = async q => {
+    if (sent.has(qn)) return true;
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/' + EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ _subject: `Devis ${qn} — ${offer.name} — ${q.nom}`, _template: 'table', _replyto: q.email, _captcha: 'false', reference: qn, offre: `${offer.no} · ${offer.name}`, montant: fmt(net(), cur), promo: window.TF_PROMO ? `${window.TF_PROMO.t} −${window.TF_PROMO.pct} %` : '—', options: q.opts.join(', ') || '—', nom: q.nom, email: q.email, entreprise: q.ent || '—', pays: q.pays || '—', precisions: q.msg || '—' }) });
+      const j = await r.json().catch(() => ({})); const ok = r.ok && String(j.success) !== 'false'; if (ok) sent.add(qn); return ok;
+    } catch (e) { return false; }
+  };
+  const status = (t, ok) => { let n = $('.qd__st', dlg); if (!n) { n = document.createElement('p'); n.className = 'qd__st'; n.setAttribute('role', 'status'); $('.qd__acts', dlg).after(n); } n.textContent = t; n.dataset.ok = ok ? '1' : '0'; };
+  const doPDF = () => { if (!valid()) return; const q0 = data(); sendLoic(q0).then(ok => status(ok ? 'Votre devis a aussi été transmis à Loïc. Il vous répond sous 24 h ouvrées.' : 'Devis prêt. Pensez à l’envoyer à Loïc (bouton « Envoyer à Loïc » ou WhatsApp).', ok)); const html = quoteHTML(q0); const ifr = document.createElement('iframe'); ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(ifr); ifr.srcdoc = html; ifr.onload = () => { try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { doHTML(); } setTimeout(() => ifr.remove(), 60000); }; };
   const doHTML = () => { if (!valid()) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([quoteHTML(data())], { type: 'text/html' })); a.download = `Devis-${qn}-Tunnel-Forge.html`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
-  const doMail = () => { if (!valid()) return; const q = data();
-    const body = `Bonjour Loïc,\n\nVoici ma demande de devis (réf. ${qn}).\n\nOffre : ${offer.no} · ${offer.name}\nÀ partir de : ${fmt(offer.xof, cur)}${cur === 'XOF' ? '' : ' (' + fmt(offer.xof, 'XOF') + ')'}\nOptions : ${q.opts.join(', ') || '—'}\n\nNom : ${q.nom}\nE-mail : ${q.email}\nEntreprise : ${q.ent || '—'}\nPays : ${q.pays || '—'}\n\nPrécisions : ${q.msg || '—'}\n\n(Je joins le devis téléchargé depuis le site.)`;
-    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Demande de devis ' + qn + ' — ' + offer.name + ' — ' + q.nom)}&body=${encodeURIComponent(body)}`; };
-  dlg.addEventListener('click', e => { const a = e.target.closest('[data-qa]'); if (a) { e.preventDefault(); ({ pdf: doPDF, html: doHTML, mail: doMail })[a.dataset.qa](); } else if (e.target === dlg) dlg.close(); });
+  const doMail = async () => { if (!valid()) return; const q = data();
+    status('Envoi en cours…', true);
+    if (await sendLoic(q)) { status('C’est envoyé ! Loïc a reçu votre devis ' + qn + ' et vous répond sous 24 h ouvrées.', true); return; }
+    status('Envoi direct impossible : votre messagerie s’ouvre avec le devis prérempli.', false);
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Demande de devis ' + qn + ' — ' + offer.name + ' — ' + q.nom)}&body=${encodeURIComponent('Bonjour Loïc,\n\nVoici ma demande de devis.\n\n' + qText(q))}`; };
+  const doWA = () => { if (!valid()) return; const q = data(); sendLoic(q); const w = (window.TF_CONTACT && TF_CONTACT.wa) || '2290144704154';
+    window.open(`https://wa.me/${w}?text=${encodeURIComponent('Bonjour Loïc, voici ma demande de devis depuis le site Tunnel Forge :\n\n' + qText(q))}`, '_blank', 'noopener'); };
+  dlg.addEventListener('click', e => { const a = e.target.closest('[data-qa]'); if (a) { e.preventDefault(); ({ pdf: doPDF, html: doHTML, mail: doMail, wa: doWA })[a.dataset.qa](); } else if (e.target === dlg) dlg.close(); });
   $$('.offer [data-service]', sec).forEach(b => b.addEventListener('click', e => { if (typeof dlg.showModal !== 'function') return; e.preventDefault(); const s = document.getElementById('f-service'); if (s) s.value = b.dataset.service; open(b.closest('.offer')); }));
   document.addEventListener('tf:currency', () => { if (dlg.open && offer) $('[data-q=price]', dlg).textContent = fmt(offer.xof, cur); });
 })();
@@ -972,7 +994,7 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
 
   /* mascotte : attire l'attention sur les témoignages et sur l'échange direct */
   const M = window.TFMochi, G = window.TFG; if (!M || !G) return;
-  M.A.avis = ['Voir les témoignages', () => { const s = $('#temoignages'); s && s.scrollIntoView({ behavior: 'smooth' }); }];
+  M.A.avis = ['Voir les projets & engagements', () => { const s = $('#temoignages'); s && s.scrollIntoView({ behavior: 'smooth' }); }];
   const done = new Set(); let busy = 0;
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting || done.has(e.target.id)) return;
@@ -980,9 +1002,9 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
     done.add(e.target.id); clearTimeout(busy);
     if (e.target.id === 'temoignages') {
       busy = setTimeout(() => {
-        const vis = $$('#temoignages .tv:not([tabindex])').find(v => { const r = v.getBoundingClientRect(); return r.left > 40 && r.right < innerWidth - 40; });
-        $$('#temoignages .tv').forEach((v, i) => i < 8 && setTimeout(() => G.sheen(v), 90 * i));
-        M.say('Ici, ce sont <b>de vrais clients</b> qui parlent, filmés après la livraison. Cliquez sur une vidéo ▶ pour les écouter.', ['contact'], 8000);
+        const vis = $$('#temoignages .av:not([aria-hidden])').find(v => { const r = v.getBoundingClientRect(); return r.left > 40 && r.right < innerWidth - 40; });
+        $$('#temoignages .av').forEach((v, i) => i < 8 && setTimeout(() => G.sheen(v), 90 * i));
+        M.say('Chaque carte = <b>un projet en ligne</b> ou un engagement concret. Touchez un nom pour ouvrir la page.', ['contact'], 8000);
         vis && G.pointAt(vis);
       }, 500);
     } else if (e.target.id === 'discuter') {
@@ -990,4 +1012,107 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
     }
   }), { threshold: .4 });
   ['temoignages', 'discuter'].forEach(id => { const s = document.getElementById(id); s && io.observe(s); });
+})();
+
+
+/* ===== I. Forge vivant sur mobile : petites actions quand il attend + réagit au défilement ===== */
+(() => {
+  const M = window.TFMochi; if (!M || !M.m) return;
+  const m = M.m, rig = m.querySelector('.mochi__rig');
+  const acts = ['wave', 'hop', 'look', 'spin', 'wave'];
+  let last = Date.now(), i = 0;
+  const busy = () => m.classList.contains('is-flying') || !M.bub.hidden || (M.store && M.store.mini) || document.hidden;
+  setInterval(() => {
+    if (busy() || Date.now() - last < 6500) return;
+    last = Date.now(); const a = acts[i++ % acts.length];
+    if (a === 'hop') M.hop();
+    else if (a === 'look') { M.look(-10); setTimeout(() => M.look(10), 600); setTimeout(() => M.look(0), 1300); }
+    else { m.classList.remove('mo-wave', 'mo-spin'); void m.offsetWidth; m.classList.add(a === 'wave' ? 'mo-wave' : 'mo-spin'); setTimeout(() => m.classList.remove('mo-wave', 'mo-spin'), 1500); }
+  }, 1200);
+  /* inclinaison selon la vitesse de défilement (tactile) */
+  let ly = scrollY, lt = performance.now(), tm = 0;
+  addEventListener('scroll', () => {
+    const now = performance.now(), v = (scrollY - ly) / Math.max(16, now - lt); ly = scrollY; lt = now;
+    m.style.setProperty('--lean', Math.max(-9, Math.min(9, -v * 6)).toFixed(2) + 'deg'); m.classList.add('mo-scroll');
+    clearTimeout(tm); tm = setTimeout(() => { m.style.setProperty('--lean', '0deg'); m.classList.remove('mo-scroll'); }, 180);
+    last = Date.now() - 3000;
+  }, { passive: true });
+  void rig;
+})();
+
+/* ===== I. Thème saisonnier automatique (date du visiteur) — ?season=noel|nouvel-an|vodun|valentin|paques|tabaski|independance|black-friday|none ===== */
+(() => {
+  const d = document, root = d.documentElement, q = new URLSearchParams(location.search).get('season');
+  const now = new Date(), Y = now.getFullYear();
+  const D = (y, m, dd) => new Date(y, m - 1, dd);
+  const easter = y => { const a = y % 19, b = Math.floor(y / 100), c = y % 100, e = Math.floor(b / 4), f = b % 4, g = Math.floor((b + 8) / 25), h = Math.floor((b - g + 1) / 3), i = (19 * a + b - e - h + 15) % 30, k = Math.floor(c / 4), l = c % 4, L = (32 + 2 * f + 2 * k - i - l) % 7, m = Math.floor((a + 11 * i + 22 * L) / 451), mo = Math.floor((i + L - 7 * m + 114) / 31), da = ((i + L - 7 * m + 114) % 31) + 1; return D(y, mo, da); };
+  const add = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+  const TABASKI = { 2026: D(2026, 5, 27), 2027: D(2027, 5, 17), 2028: D(2028, 5, 5), 2029: D(2029, 4, 24), 2030: D(2030, 4, 14) };
+  const blackFriday = y => { const n1 = D(y, 11, 1), th = add(n1, (4 - n1.getDay() + 7) % 7 + 21); return add(th, 1); };
+  const sv = (b, f = 'currentColor') => `<svg viewBox="0 0 24 24" width="1em" height="1em" fill="${f}" aria-hidden="true">${b}</svg>`;
+  const SVG = { tree: sv('<path d="M12 2l3.2 5H13.6l3.9 5.5h-2.3L19 18H5l3.8-5.5H6.5L10.4 7H8.8z" fill="#3ddc84"/><rect x="10.6" y="18" width="2.8" height="4" rx=".6" fill="#b5653f"/><circle cx="12" cy="2.6" r="1.6" fill="#ffd56b"/>'),
+    star: sv('<path d="M12 2l2.6 6.6L21.5 9l-5.3 4.5L18 21l-6-3.8L6 21l1.8-7.5L2.5 9l6.9-.4z" fill="#ffd56b"/>'),
+    heart: sv('<path d="M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.1 0 3.5 1.2 4.4 2.6.9-1.4 2.3-2.6 4.4-2.6 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z" fill="#ff8fb1"/>'),
+    moon: sv('<path d="M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z" fill="#ffd56b"/>'),
+    flag: sv('<rect x="2" y="5" width="7" height="14" fill="#008751"/><rect x="9" y="5" width="13" height="7" fill="#fcd116"/><rect x="9" y="12" width="13" height="7" fill="#e8112d"/>'),
+    bolt: sv('<path d="M13 2L4 14h6l-1 8 9-12h-6z" fill="#ffd56b"/>') };
+  /* pct : remise affichée sur les formules (à ajuster librement) */
+  const S = [
+    { id: 'noel', from: D(Y, 12, 1), to: D(Y, 12, 26), pct: 10, t: 'Offre de Noël', s: '−10 % sur toutes les formules pour tout projet confirmé avant le 26 décembre.', ic: SVG.tree },
+    { id: 'nouvel-an', from: D(Y, 12, 27), to: D(Y, 12, 31), pct: 10, t: 'Offre Nouvel An', s: '−10 % pour lancer votre projet dès janvier.', ic: SVG.star },
+    { id: 'nouvel-an', from: D(Y, 1, 1), to: D(Y, 1, 6), pct: 10, t: 'Bonne année !', s: '−10 % sur les formules jusqu’au 6 janvier.', ic: SVG.star },
+    { id: 'vodun', from: D(Y, 1, 7), to: D(Y, 1, 11), pct: 0, t: 'Bonne fête du Vodun', s: 'Joyeuses fêtes du 10 janvier à tout le Bénin.', ic: SVG.star },
+    { id: 'valentin', from: D(Y, 2, 7), to: D(Y, 2, 14), pct: 14, t: 'Offre Saint-Valentin', s: '−14 % pour les marques qui veulent se faire aimer de leurs clients.', ic: SVG.heart },
+    { id: 'paques', from: add(easter(Y), -6), to: add(easter(Y), 1), pct: 10, t: 'Offre de Pâques', s: '−10 % sur toutes les formules cette semaine.', ic: SVG.star },
+    ...(TABASKI[Y] ? [{ id: 'tabaski', from: add(TABASKI[Y], -5), to: add(TABASKI[Y], 2), pct: 10, t: 'Bonne fête de Tabaski', s: '−10 % sur les formules pendant la fête.', ic: SVG.moon }] : []),
+    { id: 'independance', from: D(Y, 7, 25), to: D(Y, 8, 1), pct: 10, t: 'Fête nationale du Bénin', s: '−10 % jusqu’au 1er août pour les projets béninois et africains.', ic: SVG.flag },
+    { id: 'black-friday', from: add(blackFriday(Y), -4), to: add(blackFriday(Y), 3), pct: 20, t: 'Black Friday', s: '−20 % sur toutes les formules jusqu’au Cyber Monday.', ic: SVG.bolt },
+  ];
+  const today = D(Y, now.getMonth() + 1, now.getDate());
+  let cur = q === 'none' ? null : (q ? S.find(x => x.id === q) : S.find(x => today >= x.from && today <= x.to));
+  if (!cur) return;
+  root.classList.add('season', 'season-' + cur.id);
+  if (cur.pct) window.TF_PROMO = { pct: cur.pct, t: cur.t };
+  const fmtD = dt => dt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  const fmt = n => n.toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+  const go = () => {
+    /* bandeau dans la section formules */
+    const off = d.querySelector('#formules .offers');
+    if (off) {
+      const rib = d.createElement('div'); rib.className = 'ssn-rib rv in';
+      rib.innerHTML = `<span class="ssn-rib__ic" aria-hidden="true">${cur.ic}</span><span><b>${cur.t}</b> ${cur.s}</span>${cur.pct ? `<span class="ssn-rib__d">jusqu’au ${fmtD(cur.to)}</span>` : ''}`;
+      off.parentNode.insertBefore(rib, off);
+      if (cur.id === 'noel') off.insertAdjacentHTML('beforebegin', '<div class="ssn-garland" aria-hidden="true">' + Array.from({ length: 34 }, (_, i) => `<i style="--i:${i}"></i>`).join('') + '</div>');
+      window.TFCur && TFCur.refresh();
+      d.querySelectorAll('#formules .offer').forEach(o => {
+        if (cur.pct) o.insertAdjacentHTML('afterbegin', `<span class="ssn-badge">−${cur.pct} %</span>`);
+        const a = o.querySelector('a.btn'); if (a && cur.pct) a.dataset.promo = `${cur.t} (−${cur.pct} %)`;
+      });
+    }
+    /* message du devis / contact : on mentionne l'offre */
+    d.querySelectorAll('#contact textarea').forEach(t => { if (cur.pct && !t.value) t.placeholder = (t.placeholder || '') + ` — ${cur.t} : −${cur.pct} % appliqués à votre devis.`; });
+    /* carte flottante une fois par session */
+    let seen = false; try { seen = sessionStorage.getItem('tf-ssn-' + cur.id); } catch (e) {}
+    if (!seen && cur.pct && !(window.TFMochi && !TFMochi.store.mini)) setTimeout(() => {
+      const c = d.createElement('aside'); c.className = 'ssn-card'; c.setAttribute('aria-label', cur.t);
+      c.innerHTML = `<button class="ssn-card__x" type="button" aria-label="Fermer">×</button><span class="ssn-card__ic" aria-hidden="true">${cur.ic}</span><b>${cur.t}</b><p>${cur.s}</p><a href="#formules" class="ssn-card__go">Voir les formules →</a>`;
+      d.body.appendChild(c); requestAnimationFrame(() => c.classList.add('in'));
+      const close = () => { c.classList.remove('in'); setTimeout(() => c.remove(), 400); try { sessionStorage.setItem('tf-ssn-' + cur.id, 1); } catch (e) {} };
+      c.querySelector('.ssn-card__x').onclick = close; c.querySelector('.ssn-card__go').onclick = close;
+      setTimeout(close, 14000);
+    }, 3500);
+    /* neige légère (Noël) */
+    if (cur.id === 'noel' || cur.id === 'nouvel-an') {
+      const cv = d.createElement('canvas'); cv.className = 'ssn-snow'; cv.setAttribute('aria-hidden', 'true'); d.body.appendChild(cv);
+      const x = cv.getContext('2d'); let W, H, P = [];
+      const rs = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; const n = Math.round(Math.min(70, W / 22)); P = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2.2 + .6, v: Math.random() * .5 + .25, w: Math.random() * 6.28 })); };
+      rs(); addEventListener('resize', rs);
+      const col = cur.id === 'noel' ? '255,255,255' : '255,214,107';
+      const tick = () => { if (!d.hidden) { x.clearRect(0, 0, W, H); P.forEach(p => { p.y += p.v; p.w += .01; p.x += Math.sin(p.w) * .35; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } x.beginPath(); x.fillStyle = `rgba(${col},${.35 + p.r / 6})`; x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }); } requestAnimationFrame(tick); };
+      tick();
+    }
+    /* Forge en parle une fois */
+    setTimeout(() => { const M = window.TFMochi; if (M && !M.store.mini && cur.pct && !sessionStorage.getItem('tf-ssn-m-' + cur.id)) { try { sessionStorage.setItem('tf-ssn-m-' + cur.id, 1); } catch (e) {} M.say(`<b>${cur.t}</b> : −${cur.pct} % sur toutes les formules jusqu’au ${fmtD(cur.to)}.`, ['formules'], 8000); } }, 4500);
+  };
+  d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', go) : go();
 })();
