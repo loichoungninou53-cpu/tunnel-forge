@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Streetverse — recréation par Tunnel Forge</title>
+  <meta name="description" content="STREETVERSE : 8 personnages 3D, 8 888 NFT. Entrez dans le Streetverse et mintez votre carte Genesis." />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="m/streetverse/characters/1168-sm.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="m/streetverse/assets/main-BjrnfsSc.js"></script>
+  <link rel="modulepreload" crossorigin href="m/streetverse/assets/cardTextures-DF6wnAbU.js">
+  <link rel="stylesheet" crossorigin href="m/streetverse/assets/main-By7kqW60.css">
+<meta name="robots" content="noindex"><link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml"><style id="tfx">.tfx-bar{position:fixed;left:14px;bottom:14px;z-index:2147483000;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(7,20,38,.82);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);border:1px solid rgba(85,184,255,.22);box-shadow:0 18px 40px -18px rgba(0,0,0,.65);font:600 13px/1 Manrope,system-ui,sans-serif;color:#E9EEF5;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+.tfx-bar a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 5px;border-radius:999px;color:#fff;text-decoration:none;transition:background .2s}
+.tfx-bar a:hover{background:rgba(255,255,255,.08)} .tfx-bar a:active{transform:scale(.97)}
+.tfx-bar a:focus-visible{outline:2px solid #55B8FF;outline-offset:2px}
+.tfx-bar svg{width:26px;height:26px;flex:none}
+.tfx-bar .l{display:none}
+.tfx-bar .r{color:#8fd0ff;padding:0 14px;border-left:1px solid rgba(255,255,255,.1);border-radius:0 999px 999px 0}
+@media (max-width:640px){.tfx-bar{left:10px;bottom:10px}.tfx-bar .r,.tfx-bar a span{display:none}.tfx-bar a{padding:0 5px}}
+.tfx-foot{position:relative;z-index:50;background:#071426!important;color:#9fb3cf;font:400 13.5px/1.6 Manrope,system-ui,sans-serif;padding:34px clamp(18px,6vw,80px);border-top:1px solid rgba(85,184,255,.14)}
+.tfx-foot b{color:#fff} .tfx-foot a{color:#55B8FF}
+.tfx-foot p{margin:6px 0 0;max-width:900px;font-size:12.5px;opacity:.75}
+.tfx-toast{position:fixed;left:50%;bottom:22px;z-index:2147483001;transform:translate(-50%,140%);background:#071426;color:#fff;border:1px solid rgba(85,184,255,.3);padding:13px 18px;border-radius:14px;font:600 14px Manrope,system-ui;box-shadow:0 20px 50px -20px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.23,1,.32,1)}
+.tfx-toast.on{transform:translate(-50%,0)}
+@media (max-width:640px){.tfx-bar .l span{display:none}}
+html,body{overflow-x:clip}</style></head>
+<body>
+  <!-- Le monde 3D : une seule scène fixe derrière toute la page -->
+  <canvas class="world" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="loader" aria-hidden="true">
+    <p class="loader__brand">STREETVERSE</p>
+    <svg class="loader__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" /><circle class="loader__arc" cx="60" cy="60" r="54" /></svg>
+    <p class="loader__count">0</p>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span>Voir</span></div>
+  <div class="tip" aria-hidden="true"></div>
+
+  <!-- ===================== NAVIGATION ===================== -->
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="STREETVERSE — accueil"><span class="nav__mark">SV</span><span>STREETVERSE</span></a>
+    <nav class="nav__links" aria-label="Navigation principale">
+      <a href="#collection">Collection</a>
+      <a href="#raretes">Raretés</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#mint">Mint</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav__right">
+      <a class="nav__social" href="#" aria-label="Discord"><i data-icon="discord"></i></a>
+      <a class="nav__social" href="#" aria-label="X"><i data-icon="x"></i></a>
+      <button class="btn btn--lime wallet-btn magnet" type="button"><i data-icon="wallet"></i><span>Connecter le wallet</span></button>
+      <button class="nav__burger" aria-label="Ouvrir le menu" aria-expanded="false"><i data-icon="menu"></i></button>
+    </div>
+  </header>
+  <div class="menu" aria-hidden="true">
+    <button class="menu__close" aria-label="Fermer le menu"><i data-icon="close"></i></button>
+    <nav>
+      <a href="#collection">Collection</a>
+      <a href="#raretes">Raretés</a>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#mint">Mint</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+
+  <!-- Progression du voyage -->
+  <ol class="chapters" aria-hidden="true">
+    <li class="is-active"><span>Arrivée</span></li>
+    <li><span>Collection</span></li>
+    <li><span>Raretés</span></li>
+    <li><span>Roadmap</span></li>
+    <li><span>Mint</span></li>
+    <li><span>FAQ</span></li>
+  </ol>
+
+  <main>
+    <!-- 0 · ARRIVÉE -->
+    <section class="ch ch--hero" id="top">
+      <div class="hero">
+        <p class="eyebrow"><i data-icon="sparkles"></i> Genesis Collection · Bientôt sur Ethereum</p>
+        <h1 class="hero__title"><span class="line"><span>Entrez dans</span></span><span class="line"><span>le <em>Streetverse</em></span></span></h1>
+        <p class="hero__lead">Huit personnages, huit univers, 8 888 cartes 3D. Choisissez votre crew avant que les portes se ferment.</p>
+        <div class="hero__ctas">
+          <a class="btn btn--lime magnet" href="#mint"><i data-icon="flash"></i> Minter maintenant</a>
+          <a class="btn btn--glass" href="#collection">Explorer la collection <i data-icon="arrow"></i></a>
+        </div>
+      </div>
+      <dl class="hero__stats">
+        <div><dt>Supply</dt><dd>8 888</dd></div>
+        <div><dt>Prix</dt><dd><i data-icon="eth"></i>0,08</dd></div>
+        <div><dt>Personnages</dt><dd>8</dd></div>
+      </dl>
+      <p class="hero__hint"><i data-icon="drag"></i> Glissez pour faire tourner · Cliquez sur une carte</p>
+    </section>
+
+    <!-- 1 · COLLECTION : sélection des personnages -->
+    <section class="ch ch--collection" id="collection">
+      <div class="sticky">
+        <div class="select">
+          <p class="eyebrow"><span class="select__index">01</span> / 08 · La collection</p>
+          <h2 class="select__name">Maestro</h2>
+          <p class="select__rarity"><i data-icon="crown"></i><span>Mythique</span> · <span class="select__supply">88 exemplaires</span></p>
+          <p class="select__bio">…</p>
+          <dl class="select__traits"></dl>
+          <a class="btn btn--glass select__cta" href="#mint">Tenter ma chance <i data-icon="arrow"></i></a>
+        </div>
+        <ul class="roster" aria-label="Choisir un personnage"></ul>
+      </div>
+    </section>
+
+    <!-- 2 · RARETÉS -->
+    <section class="ch ch--rarity" id="raretes">
+      <div class="sticky">
+        <div class="rarity__head">
+          <p class="eyebrow"><i data-icon="diamond"></i> Raretés</p>
+          <h2 class="title">Cinq niveaux. <span class="muted">Une seule chance.</span></h2>
+        </div>
+        <ul class="tiers"></ul>
+        <div class="card-tags" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 3 · ROADMAP -->
+    <section class="ch ch--roadmap" id="roadmap">
+      <div class="sticky">
+        <div class="road__head">
+          <p class="eyebrow"><i data-icon="rocket"></i> Roadmap</p>
+          <h2 class="title">Le voyage ne fait <br />que commencer</h2>
+        </div>
+        <div class="road-labels">
+          <article class="road-label"><span>Phase 01</span><h3>Genesis Mint</h3><p>8 888 cartes, 8 personnages. Révélation instantanée à chaque mint.</p></article>
+          <article class="road-label"><span>Phase 02</span><h3>Le Crew</h3><p>Accès au Discord privé, drops réservés aux holders et rôles par personnage.</p></article>
+          <article class="road-label"><span>Phase 03</span><h3>Streetwear</h3><p>Capsule physique : chaque NFT débloque la pièce de son personnage.</p></article>
+          <article class="road-label"><span>Phase 04</span><h3>Le Streetverse</h3><p>Un monde 3D jouable où votre personnage devient votre avatar.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · MINT -->
+    <section class="ch ch--mint" id="mint">
+      <div class="sticky">
+        <div class="mint">
+          <p class="eyebrow"><i data-icon="gem"></i> Mint public</p>
+          <h2 class="title">Révélez votre personnage</h2>
+          <div class="mint__progress">
+            <div class="mint__bar"><span></span></div>
+            <p><b class="mint__minted">4 212</b> / 8 888 mintés</p>
+          </div>
+          <div class="mint__row">
+            <div class="stepper">
+              <button type="button" class="stepper__btn" data-step="-1" aria-label="Moins"><i data-icon="minus"></i></button>
+              <output class="stepper__value">1</output>
+              <button type="button" class="stepper__btn" data-step="1" aria-label="Plus"><i data-icon="plus"></i></button>
+            </div>
+            <p class="mint__total"><i data-icon="eth"></i><span>0,08</span> ETH</p>
+          </div>
+          <button class="btn btn--lime btn--wide mint__btn magnet" type="button"><i data-icon="flash"></i> Minter</button>
+          <p class="mint__note"><i data-icon="shield"></i> Démonstration : aucune transaction n'est envoyée.</p>
+          <div class="mint__result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · FAQ + FIN -->
+    <section class="ch ch--outro" id="faq">
+      <div class="faq">
+        <p class="eyebrow"><i data-icon="star"></i> FAQ</p>
+        <h2 class="title">Questions fréquentes</h2>
+        <div class="faq__list">
+          <details open><summary>Qu'est-ce que STREETVERSE ?<i data-icon="plus"></i></summary><p>Une collection de 8 888 cartes NFT réparties entre huit personnages 3D, chacun avec sa rareté et ses traits.</p></details>
+          <details><summary>Combien coûte un mint ?<i data-icon="plus"></i></summary><p>0,08 ETH par carte, jusqu'à 5 cartes par transaction.</p></details>
+          <details><summary>Comment fonctionne la révélation ?<i data-icon="plus"></i></summary><p>La carte se retourne au moment du mint : le personnage obtenu dépend de la rareté, du plus courant au mythique.</p></details>
+          <details><summary>Quels avantages pour les holders ?<i data-icon="plus"></i></summary><p>Discord privé, drops réservés, capsule streetwear et accès anticipé au monde 3D.</p></details>
+          <details><summary>Sur quelle blockchain ?<i data-icon="plus"></i></summary><p>Ethereum. Prévoyez un wallet compatible (MetaMask, Rabby, Coinbase Wallet…).</p></details>
+        </div>
+      </div>
+      <footer class="footer">
+        <div class="footer__top">
+          <a class="nav__logo" href="#top"><span class="nav__mark">SV</span><span>STREETVERSE</span></a>
+          <p>Huit personnages. Un seul crew. Rejoignez la communauté avant la fermeture du mint.</p>
+          <div class="footer__social">
+            <a href="#" aria-label="Discord"><i data-icon="discord"></i></a>
+            <a href="#" aria-label="X"><i data-icon="x"></i></a>
+            <a href="#" aria-label="Instagram"><i data-icon="instagram"></i></a>
+            <a href="#" aria-label="Telegram"><i data-icon="telegram"></i></a>
+          </div>
+        </div>
+        <div class="footer__bottom">
+          <p>© 2026 STREETVERSE — Genesis Collection</p>
+          <nav aria-label="Liens légaux"><a href="#">Conditions</a><a href="#">Confidentialité</a><a href="#">Licence des NFT</a></nav>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+
+<div class="tfx-bar" role="navigation" aria-label="Tunnel Forge"><a href="../index.html#projets" aria-label="Retour au portfolio Tunnel Forge"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1677FF"/><g transform="translate(14 11.5) scale(1.5)" fill="#fff"><rect x="2" y="2.5" width="20" height="4.6" rx="2.3"/><rect x="5.4" y="9.3" width="13.2" height="4.6" rx="2.3"/><rect x="8.8" y="16.1" width="6.4" height="4.6" rx="2.3"/></g></svg><span>Tunnel Forge</span></a><a class="r" href="../index.html#contact">Un projet similaire ?</a></div><footer class="tfx-foot"><b>Streetverse — collection NFT de personnages 3D</b> — recréation réalisée par <a href="../index.html">Tunnel Forge</a> · <a href="../index.html#contact">Parlons de votre projet</a><p>Textes, visuels et personnages proviennent de la page d’origine et appartiennent à leur auteur. Tunnel Forge en a réalisé la recréation à l’identique, en français, avec ses huit personnages 3D. Page de démonstration : formulaires, paiements et connexions ne sont pas actifs.</p></footer><script>document.addEventListener('submit',e=>{e.preventDefault();alert('Page de démonstration : ce formulaire n’envoie rien.')},true);</script></body>
+</html>

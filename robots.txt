@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tunnelforge.studio/sitemap.xml

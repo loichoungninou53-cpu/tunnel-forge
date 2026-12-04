@@ -1,0 +1,325 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atelier gratuit Méthode ONE — MyDreamax · refonte Tunnel Forge</title><meta name="description" content="Comment devenir « totalement libre » grâce à la création de contenu, même si tu pars de 0. Atelier gratuit de Cyril (MyDreamax), nouvelle direction artistique par Tunnel Forge."><meta name="robots" content="noindex"><meta name="theme-color" content="#0f0d0b">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml"><style>@font-face{font-family:"Bricolage Grotesque";src:url(../assets/fonts/bricolage.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Plus Jakarta Sans";src:url(../assets/fonts/jakarta.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Instrument Serif";src:url(../assets/fonts/instrument-serif-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip;text-rendering:optimizeLegibility}
+img,video{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.i{width:1em;height:1em;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv{opacity:0;translate:0 28px;transition:opacity .9s cubic-bezier(.23,1,.32,1),translate 1s cubic-bezier(.23,1,.32,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;translate:0 0}
+.demo-toast{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,24px);opacity:0;padding:13px 18px;border-radius:14px;background:#111;color:#fff;font:600 14.5px/1.4 system-ui,sans-serif;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);transition:opacity .25s,transform .35s cubic-bezier(.23,1,.32,1);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.demo-toast.on{opacity:1;transform:translate(-50%,0)}
+.tfx-bar{position:fixed;left:14px;bottom:14px;z-index:150;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(7,20,38,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(85,184,255,.25);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);font:600 13px/1 system-ui,sans-serif}
+.tfx-bar a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 5px;border-radius:999px;color:#fff}
+.tfx-bar a.r{padding:0 12px;color:#9fd3ff}.tfx-bar a:hover{background:rgba(255,255,255,.08)}
+.tfx-bar svg{width:26px;height:26px}
+.tf-credit{padding:18px 20px 90px;text-align:center;font:500 12.5px/1.5 system-ui,sans-serif;opacity:.7}
+.tf-credit a{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;translate:none}}
+
+:root{--bg:#0f0d0b;--bg2:#17140f;--card:#1d1913;--line:rgba(255,236,200,.12);--cream:#f6f0e4;--ink:#f3ece0;--mut:#b4a994;--gold:#e7b53e;--gold2:#ffd56b;--slate:#3f5662;--out:cubic-bezier(.23,1,.32,1)}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;letter-spacing:-.035em;line-height:.98;margin:0}
+.it{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.gold{color:var(--gold)}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+.k{display:inline-flex;align-items:center;gap:10px;font:700 12px/1 "Plus Jakarta Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.k i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(231,181,62,.18);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(231,181,62,0)}}
+section{position:relative;padding:clamp(80px,10vw,140px) 0}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border-radius:16px;border:0;font:800 15.5px/1.1 "Plus Jakarta Sans";letter-spacing:.01em;overflow:hidden;transition:transform .25s var(--out),box-shadow .3s}
+.btn:active{transform:scale(.97)}
+.btn--gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 40px -16px rgba(231,181,62,.7)}
+.btn--gold::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s var(--out)}
+.btn--gold:hover::after{transform:translateX(120%)}
+.btn--gold:hover{box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 22px 50px -14px rgba(231,181,62,.95)}
+.btn--line{border:1.5px solid var(--line);color:var(--ink);background:rgba(255,255,255,.03)}.btn--line:hover{border-color:rgba(255,236,200,.4)}
+.btn small{display:block;font-weight:600;font-size:12px;opacity:.75;letter-spacing:0}
+.btn .i{transition:transform .25s var(--out)}.btn:hover .i{transform:translateX(3px)}
+:focus-visible{outline:2.5px solid var(--gold2);outline-offset:3px;border-radius:10px}
+/* header */
+.hd{position:fixed;inset:0 0 auto;z-index:60;padding:16px 0;transition:background-color .35s,padding .35s,box-shadow .35s}
+.hd.scrolled{background:rgba(15,13,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 0;box-shadow:0 1px 0 var(--line)}
+.hd .w{display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:34px;width:auto}
+.brand span{font:800 15px/1 "Bricolage Grotesque";letter-spacing:.16em;color:var(--gold)}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mut)}
+.pill i{width:7px;height:7px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.hd .btn{min-height:46px;padding:0 18px;font-size:14px;border-radius:12px}
+/* hero */
+.hero{min-height:100svh;padding:120px 0 40px;overflow:hidden;background:radial-gradient(70% 60% at 75% 40%,rgba(231,181,62,.16),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgba(63,86,98,.35),transparent 70%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent 75%);-webkit-mask-image:radial-gradient(70% 60% at 60% 40%,#000,transparent 75%);opacity:.5;pointer-events:none}
+.hero .w{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,84px);margin-top:22px}
+.hero h1 .it{font-size:1.08em;color:var(--gold2)}
+.hero .sub{font-size:clamp(17px,1.5vw,20px);color:var(--mut);max-width:52ch;margin:24px 0 0}
+.hero .sub b{color:var(--ink)}
+.optin{display:flex;gap:10px;margin-top:34px;max-width:560px;padding:8px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.optin input{flex:1;min-width:0;height:54px;padding:0 16px;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit}
+.optin input::placeholder{color:#8b8170}
+.optin input:focus{outline:none;background:rgba(255,255,255,.04)}
+.trust{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:14px;color:var(--mut)}
+.trust .st{display:flex;gap:2px}.trust .st span{width:20px;height:20px;display:grid;place-items:center;background:#00b67a;color:#fff;font-size:12px}
+.trust .st span:last-child{background:linear-gradient(90deg,#00b67a 70%,#4b463d 70%)}
+.trust b{color:var(--ink)}
+.stage{position:relative;aspect-ratio:.8;max-height:min(720px,82svh);justify-self:center;width:100%}
+.halo{position:absolute;left:50%;top:44%;width:86%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#f4c95a,#c48d1c 55%,#6d4a0c 100%);box-shadow:0 0 120px rgba(231,181,62,.45)}
+.ring{position:absolute;left:50%;top:44%;width:104%;aspect-ratio:1;translate:-50% -50%;animation:spin 30s linear infinite}
+.ring text{font:700 13px "Plus Jakarta Sans";letter-spacing:.32em;fill:rgba(255,236,200,.55)}
+@keyframes spin{to{rotate:360deg}}
+.cyril{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;translate:-50% 0;filter:drop-shadow(0 30px 40px rgba(0,0,0,.5));-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent);mask-image:linear-gradient(180deg,#000 82%,transparent)}
+.plat{position:absolute;right:-4%;bottom:12%;width:230px;padding:14px;border-radius:20px;background:rgba(23,20,15,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 30px 60px -30px #000}
+.plat [role=tablist]{display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.05)}
+.plat [role=tab]{flex:1;height:34px;border:0;border-radius:9px;background:none;color:var(--mut);display:grid;place-items:center;transition:background .25s,color .25s}
+.plat [role=tab] svg{width:17px;height:17px}
+.plat [role=tab][aria-selected=true]{background:var(--ink);color:#111}
+.plat [role=tabpanel]{padding:12px 4px 2px}
+.plat b{display:block;font:800 34px/1 "Bricolage Grotesque";letter-spacing:-.03em}
+.plat small{color:var(--mut);font-size:13px}
+.plat [role=tabpanel]:not([hidden]){animation:fade .4s var(--out)}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.tagc{position:absolute;left:-2%;top:18%;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--cream);color:#1a1206;font-weight:800;font-size:14px;rotate:-5deg;box-shadow:0 20px 40px -20px #000;animation:bob 5s ease-in-out infinite}
+.tagc span{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--gold)}
+@keyframes bob{50%{translate:0 -10px}}
+/* marquee */
+.mq{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:20px 0}
+.mq ul{display:flex;width:max-content;list-style:none;margin:0;padding:0;animation:mq 40s linear infinite}
+.mq li{display:flex;align-items:center;gap:28px;padding-right:28px;font:800 clamp(22px,2.4vw,34px)/1 "Bricolage Grotesque";letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.mq li:nth-child(even){font-family:"Instrument Serif";font-style:italic;font-weight:400;color:var(--gold)}
+.mq li::after{content:"";width:10px;height:10px;background:var(--gold);rotate:45deg}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* stats */
+.stats{background:var(--cream);color:#18130c}
+.stats .w{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.stat{padding:10px 30px;border-left:1px solid rgba(0,0,0,.12)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font:800 clamp(56px,7.4vw,112px)/.9 "Bricolage Grotesque";letter-spacing:-.05em}
+.stat span{display:block;margin-top:14px;font-size:17px;color:#5b5243;max-width:22ch}
+.stat:nth-child(2) b{color:#b9860f}
+/* inside */
+.inside .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:start}
+.inside .lft{position:sticky;top:120px}
+.inside h2{font-size:clamp(40px,5vw,72px)}
+.inside .lft p{color:var(--mut);margin:22px 0 30px;max-width:40ch}
+.cards{display:grid;gap:22px}
+.pt{position:sticky;top:110px;display:grid;grid-template-columns:auto 1fr;gap:24px;padding:34px;border-radius:28px;background:linear-gradient(160deg,#241f17,#17140f);border:1px solid var(--line);box-shadow:0 -20px 40px -30px #000;transform-origin:50% 0}
+.pt:nth-child(2){top:130px}.pt:nth-child(3){top:150px}
+.pt .n{font:800 88px/.8 "Bricolage Grotesque";color:transparent;-webkit-text-stroke:1.5px var(--gold);letter-spacing:-.05em}
+.pt h3{font:600 clamp(20px,1.8vw,25px)/1.35 "Plus Jakarta Sans";letter-spacing:-.01em}
+.pt h3 b{color:var(--gold2);font-weight:800}
+.pt p{display:inline-flex;align-items:center;gap:8px;margin:18px 0 0;padding:8px 12px;border-radius:999px;background:rgba(231,181,62,.1);color:var(--gold2);font-size:14px;font-weight:700}
+.pt p .i{font-size:16px}
+/* reviews */
+.rev{background:var(--bg2);overflow:hidden}
+.rev .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.rev h2{font-size:clamp(40px,5.4vw,80px);max-width:12ch}
+.tp{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.tp b{font:800 40px/1 "Bricolage Grotesque"}
+.tp small{display:block;color:var(--mut);font-size:13px}
+.tp .st{display:flex;gap:3px;margin-bottom:6px}.tp .st span{width:22px;height:22px;display:grid;place-items:center;background:#00b67a;color:#fff;font-size:13px}
+.tp .st span:last-child{background:linear-gradient(90deg,#00b67a 70%,#4b463d 70%)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.note{position:relative;padding:32px 28px 26px;border-radius:6px;background:var(--cream);color:#1d170e;rotate:var(--r);box-shadow:0 30px 50px -30px #000,0 0 0 8px rgba(231,181,62,.9);transition:rotate .5s var(--out),transform .5s var(--out)}
+@media (hover:hover){.note:hover{rotate:0deg;transform:translateY(-8px)}}
+.note .st{color:#e7b53e;letter-spacing:3px;font-size:20px}
+.note h3{font-size:24px;letter-spacing:-.02em;margin:12px 0 12px;line-height:1.1}
+.note p{margin:0;color:#4a4136;font-size:15.5px}
+.note footer{margin-top:20px;padding-top:14px;border-top:2px solid rgba(0,0,0,.08);font-weight:800}
+/* gallery */
+.gal .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.gal h2{font-size:clamp(36px,4.6vw,64px)}
+.gal .head p{max-width:40ch;color:var(--mut);margin:14px 0 0}
+.ctrl{display:flex;gap:10px}
+.ctrl button{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--ink);display:grid;place-items:center;font-size:20px;transition:border-color .2s,background .2s,opacity .2s}
+.ctrl button:hover:not(:disabled){border-color:var(--gold);background:rgba(231,181,62,.08)}
+.ctrl button:disabled{opacity:.3}
+.track{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(240px,26vw,340px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 24px 10px max(24px,calc((100vw - 1240px)/2));cursor:grab}
+.track::-webkit-scrollbar{display:none}.track.drag{cursor:grabbing;scroll-snap-type:none}
+.ph{scroll-snap-align:start;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:4/5;position:relative;user-select:none}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out);pointer-events:none}
+.ph:hover img{transform:scale(1.05)}
+.ph:nth-child(3n+2){margin-top:40px}
+/* final */
+.final .box{position:relative;overflow:hidden;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:clamp(34px,6vw,80px);border-radius:36px;background:linear-gradient(140deg,#ffd56b,#e7b53e 50%,#b8840f);color:#1a1206}
+.final .box::before{content:"ONE";position:absolute;right:-2%;bottom:-18%;font:800 clamp(160px,24vw,360px)/1 "Bricolage Grotesque";letter-spacing:-.06em;color:rgba(26,18,6,.08);pointer-events:none}
+.final h2{font-size:clamp(38px,4.8vw,70px)}
+.final h2 .it{color:#5a3c05}
+.final p{margin:18px 0 0;font-size:18px;color:#3d2c0c;max-width:44ch}
+.ff{position:relative;display:grid;gap:12px;padding:24px;border-radius:24px;background:#16120c;color:var(--ink);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.ff label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mut)}
+.ff input{height:54px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.04);padding:0 16px;color:var(--ink);font:inherit}
+.ff input:focus{outline:none;border-color:var(--gold)}
+.ff .ok{display:none;text-align:center;padding:20px 6px}
+.ff.done>*:not(.ok){display:none}.ff.done .ok{display:block;animation:fade .5s var(--out)}
+.ok .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#1a1206;font-size:30px}
+.ok h3{font-size:26px}.ok p{color:var(--mut);font-size:15px;margin:10px 0 0}
+.ff .fine{font-size:12.5px;color:#8b8170;margin:0}
+/* modal */
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:rgba(8,6,4,.72);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.mbox{position:relative;width:min(560px,100%);max-height:calc(100svh - 36px);overflow:auto;padding:34px;border-radius:28px;background:#17140f;border:1px solid var(--line);transform:translateY(16px) scale(.98);transition:transform .4s var(--out)}
+.modal.open .mbox{transform:none}
+.mbox .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--ink);display:grid;place-items:center;font-size:20px}
+.steps{display:flex;gap:6px;margin-bottom:22px}.steps i{flex:1;height:5px;border-radius:5px;background:rgba(255,255,255,.1);transition:background .3s}.steps i.on{background:var(--gold)}
+.mbox h3{font-size:30px;margin:10px 40px 8px 0}
+.mbox>p,.st-p{color:var(--mut);margin:0 0 20px}
+.chs{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);text-align:left;font-weight:700;transition:border-color .2s,background .2s}
+.ch:hover{border-color:var(--gold);background:rgba(231,181,62,.06)}
+.ch span{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:rgba(231,181,62,.14);color:var(--gold2);font-size:19px}
+.step[hidden]{display:none}
+/* footer */
+.ft{padding:60px 0 30px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+.ft .w{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:start}
+.ft nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-weight:600;color:var(--ink)}
+.ft .legal{grid-column:1/-1;font-size:12.5px;line-height:1.6;color:#8b8170;border-top:1px solid var(--line);padding-top:22px}
+.ft .legal p{margin:0 0 8px;max-width:110ch}
+@media (max-width:1000px){.hero .w,.inside .w,.final .box{grid-template-columns:1fr}.stage{max-width:460px;margin-top:20px}.inside .lft{position:static}
+ .notes{grid-template-columns:1fr;max-width:520px;margin:0 auto}.pill{display:none}.hd .btn{margin-left:auto}}
+@media (max-width:640px){.w{width:min(1240px,100% - 32px)}.hero{padding-top:100px}.hero h1{font-size:clamp(36px,10.6vw,52px)}
+ .optin{flex-direction:column}.optin .btn{width:100%}.stats .w{grid-template-columns:1fr;gap:30px}.stat{border-left:0;padding:0;border-top:1px solid rgba(0,0,0,.12);padding-top:22px}.stat:first-child{border-top:0;padding-top:0}
+ .pt{grid-template-columns:1fr;padding:26px;gap:14px}.pt .n{font-size:64px}.plat{right:0;width:200px}.tagc{left:0}.hd .btn{padding:0 14px;font-size:13px}.brand span{display:none}
+ .ph:nth-child(3n+2){margin-top:0}.mbox{padding:26px 20px}.ft .w{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.ring,.tagc,.mq ul{animation:none}}
+</style></head>
+<body>
+<header class="hd" data-header><div class="w">
+ <a class="brand" href="#top" aria-label="MyDreamax, accueil"><img src="../assets/img/p/atelier-one/logo.png" alt="" width="1000" height="586"><span>MYDREAMAX</span></a>
+ <span class="pill"><i></i>Atelier gratuit · accès immédiat</span>
+ <button class="btn btn--gold" type="button" data-open="optin">Accès gratuit <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="w">
+ <div>
+  <p class="k anim"><i></i>Atelier gratuit · Méthode ONE™</p>
+  <h1 class="anim">Comment devenir <span class="it">« totalement libre »</span> grâce à la création de contenu <span class="gold">en 2026</span></h1>
+  <p class="sub anim">Même si tu pars de 0, <b>sans quitter tes études ou ton job</b>. L'atelier où Cyril partage ce qui lui a vraiment permis de gagner en indépendance et en confiance en lui.</p>
+  <form class="optin inline-optin anim" novalidate><label class="sr" for="h-mail">Ton adresse e-mail</label><input id="h-mail" type="email" placeholder="Ton adresse e-mail" autocomplete="email"><button class="btn btn--gold" type="submit">Oui, je veux l'accès <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></form>
+  <div class="trust anim"><span class="st" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span><span>Noté <b>4,7/5</b> sur Trustpilot · par 203 avis</span></div>
+ </div>
+ <div class="stage" aria-label="Cyril, créateur de contenu">
+  <div class="halo" aria-hidden="true"></div>
+  <svg class="ring" viewBox="0 0 400 400" aria-hidden="true"><defs><path id="rg" d="M200 200m-184 0a184 184 0 1 1 368 0a184 184 0 1 1-368 0"/></defs><text><textPath href="#rg">ATELIER GRATUIT · MÉTHODE ONE™ · DEVIENS CRÉATEUR · ATELIER GRATUIT · MÉTHODE ONE™ ·</textPath></text></svg>
+  <img class="cyril" src="../assets/img/p/atelier-one/cyril.webp" alt="Cyril, fondateur de MyDreamax" width="538" height="1017">
+  <div class="tagc"><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></span>10M+ vues / mois</div>
+  <div class="plat" data-tabs data-auto="3200"><div role="tablist" aria-label="Plateformes"><button role="tab" type="button" id="pt0" aria-controls="pp0" aria-selected="true" tabindex="0" aria-label="YouTube" style="color:"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg></button><button role="tab" type="button" id="pt1" aria-controls="pp1" aria-selected="false" tabindex="-1" aria-label="Instagram" style="color:"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3c1.2-.1 1.6-.1 4.8-.1Zm0 4.8a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm5.2-9.6a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4Z"/></svg></button><button role="tab" type="button" id="pt2" aria-controls="pp2" aria-selected="false" tabindex="-1" aria-label="TikTok" style="color:"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2-2.8V9.3a6.4 6.4 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.7 1.5V6.8a4.7 4.7 0 0 1-4.7-4.8Z"/></svg></button></div><div role="tabpanel" id="pp0" aria-labelledby="pt0"><b style="color:#ff3b30">750K+</b><small>abonnés sur YouTube</small></div><div role="tabpanel" id="pp1" aria-labelledby="pt1" hidden><b style="color:#e1306c">630K+</b><small>abonnés sur Instagram</small></div><div role="tabpanel" id="pp2" aria-labelledby="pt2" hidden><b style="color:#fff">2,1M+</b><small>abonnés sur TikTok</small></div></div>
+ </div>
+</div></section>
+<div class="mq" aria-hidden="true"><ul><li>Même si tu pars de 0</li><li>sans quitter tes études</li><li>Méthode ONE™</li><li>à ton rythme</li><li>Sans attendre d’être prêt</li><li>sans forcément montrer ton visage</li><li>Même si tu pars de 0</li><li>sans quitter tes études</li><li>Méthode ONE™</li><li>à ton rythme</li><li>Sans attendre d’être prêt</li><li>sans forcément montrer ton visage</li></ul></div>
+<section class="stats"><div class="w">
+ <div class="stat rv"><b data-count="850">850</b><span>élèves devenus créateurs</span></div>
+ <div class="stat rv" style="--d:.08s"><b data-count="10" data-suf="M+">10M+</b><span>de vues par mois</span></div>
+ <div class="stat rv" style="--d:.16s"><b>3,5M+</b><span>d'abonnés, dont 750K sur YouTube</span></div>
+</div></section>
+<section class="inside"><div class="w">
+ <div class="lft"><p class="k"><i></i>Dans cet atelier</p><h2 style="margin-top:18px">Trois choses que tu vas <span class="it gold">enfin</span> comprendre.</h2><p>J'ai passé 3 ans dans l'ombre à douter, mentir à ma famille et enchaîner les « jobs alimentaires ». 3 millions d'abonnés plus tard, je partage ici ce qui a vraiment marché.</p><button class="btn btn--gold" type="button" data-open="optin">Je veux découvrir la méthode <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div>
+ <div class="cards"><article class="pt"><span class="n">01</span><div><h3>Comment je suis passé de 100 vues par vidéo (et la honte totale) à <b>3 millions d'abonnés</b> et 10M+ de vues par mois grâce à la Méthode ONE™</h3><p><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 7h6v6" /> <path d="m22 7-8.5 8.5-5-5L2 17" /></svg>3 étapes simples à suivre</p></div></article><article class="pt"><span class="n">02</span><div><h3>La méthode <b>anti-procrastination</b> pour passer de « je regarde les autres » à « je crée du contenu et construis ma vie sur-mesure »</h3><p><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z" /></svg>Sans attendre d'être « prêt » ou d'avoir « la bonne idée »</p></div></article><article class="pt"><span class="n">03</span><div><h3>Comment gagner tes <b>premiers euros</b> en créant du contenu aligné avec qui tu es vraiment, à ton rythme</h3><p><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></svg>Sans même forcément montrer ton visage</p></div></article></div>
+</div></section>
+<section class="rev"><div class="w">
+ <div class="head"><div><p class="k"><i></i>Avis d'élèves</p><h2 style="margin-top:18px">Nos 850 élèves vivent <span class="it gold">leur transformation</span></h2></div>
+ <div class="tp"><b>4,7</b><div><span class="st" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span><small>Noté 4,7/5 sur Trustpilot · par 203 avis</small></div></div></div>
+ <div class="notes"><article class="note" style="--r:-2.2deg"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><h3>Je suis fan !</h3><p>Hormis le côté technique / algorithme qui est vraiment poussé, j&#x27;ai adoré que Cyril nous partage tout l&#x27;aspect mindset, productivité, trouver sa passion, exploiter ses compétences… merci pour cette claque !</p><footer>Mathis L.</footer></article><article class="note" style="--r:1.6deg"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><h3>J'ai pu quitter mon boulot grâce à la monétisation YouTube !</h3><p>Ça faisait des années que je ne m&#x27;étais pas sentie aussi bien ! Ça paraît peut-être bête mais se lever le matin et se dire « aujourd&#x27;hui je fais ce que je veux »… ça change TOUT ! Merci Cyril</p><footer>Audrey G.</footer></article><article class="note" style="--r:-1.2deg"><div class="st" aria-label="5 étoiles sur 5">★★★★★</div><h3>Mon premier réel viral !!!</h3><p>Après 3 semaines j&#x27;ai une de mes vidéos qui a fait 180 000 vues ! J&#x27;ai gagné 450 abonnés et reçu des dizaines de DMs ! IN-CRO-YABLE, ça me donne confiance de fouuuu</p><footer>Ulysse A.</footer></article></div>
+</div></section>
+<section class="gal"><div class="w head"><div><p class="k"><i></i>Sur le terrain</p><h2 style="margin-top:18px">La communauté, <span class="it gold">en vrai.</span></h2><p>Rencontres, événements et moments partagés avec les créateurs qui suivent la méthode.</p></div>
+ <div class="ctrl" id="galctrl"><button type="button" data-prev aria-label="Photos précédentes"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><button type="button" data-next aria-label="Photos suivantes"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div></div>
+ <div data-carousel data-auto="3800"><div class="track" data-track><figure class="ph"><img src="../assets/clone/atelier-one/e78674d7b85a.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/3be74b42188e.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/45b92d2bc7d2.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/50d1e27f94d9.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/6826c029eb4a.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/7038e38f92d1.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/d8971f11e795.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/e0934d1aea0d.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/4428e653bc9d.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure><figure class="ph"><img src="../assets/clone/atelier-one/1047561623ed.webp" alt="Cyril avec un membre de la communauté" width="1500" height="1500" loading="lazy"></figure></div></div>
+</section>
+<section class="final"><div class="w"><div class="box rv">
+ <div><p class="k" style="color:#3d2c0c"><i style="background:#3d2c0c"></i>Accès gratuit</p><h2 style="margin-top:18px">Ta vie sur-mesure commence par <span class="it">une vidéo.</span></h2><p>Rejoins l'atelier gratuit et découvre la Méthode ONE™, les 3 étapes simples que Cyril a suivies pour passer de 100 vues à des millions.</p></div>
+ <form class="ff inline-optin" novalidate>
+  <label>Ton prénom<input name="prenom" autocomplete="given-name" placeholder="Prénom"></label>
+  <label>Ton adresse e-mail<input type="email" autocomplete="email" placeholder="ton@email.com"></label>
+  <button class="btn btn--gold" type="submit">Obtenir l'accès gratuit <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button>
+  <p class="fine">Page de démonstration : aucune donnée n'est envoyée.</p>
+  <div class="ok" role="status"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></div><h3>Ton accès est prêt !</h3><p>Sur le vrai site, le lien de l'atelier arrive par e-mail. Ici, rien n'est envoyé.</p></div>
+ </form>
+</div></div></section>
+</main>
+<footer class="ft"><div class="w">
+ <div><a class="brand" href="#top"><img src="../assets/img/p/atelier-one/logo.png" alt="" width="1000" height="586"><span>MYDREAMAX</span></a><p style="margin:16px 0 0">Besoin d'aide ? Contacte-nous via : <a href="#" data-demo="Lien désactivé sur la page de démonstration." style="color:var(--gold)">cyril@mydreamax.com</a></p></div>
+ <nav aria-label="Liens légaux"><a href="#" data-demo="Page non incluse dans la démonstration.">CGV</a><a href="#" data-demo="Page non incluse dans la démonstration.">Politique de confidentialité</a><a href="#" data-demo="Page non incluse dans la démonstration.">Mentions légales</a></nav>
+ <div class="legal"><p>Ce site ne fait pas partie du site Web de Facebook ou de META Inc. De plus, ce site n'est en aucun cas approuvé par Facebook. META est une marque commerciale de META, Inc.</p><p>Vos résultats peuvent varier. Les témoignages et exemples utilisés sont des résultats exceptionnels et ne sont pas destinés à garantir, promettre, représenter et/ou assurer que quiconque obtiendra des résultats identiques.</p></div>
+</div></footer>
+<div class="modal" id="optin" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Accès à l'atelier gratuit"><div class="mbox">
+ <button class="x" type="button" data-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+ <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+ <div class="step"><p class="k"><i></i>Étape 1 sur 3</p><h3>Où t'envoie-t-on l'accès ?</h3><p class="st-p">L'atelier est gratuit et accessible immédiatement.</p>
+  <form id="o-form" class="ff" style="padding:0;background:none;box-shadow:none" novalidate><label>Ton prénom<input id="o-name" autocomplete="given-name" placeholder="Prénom"></label><label>Ton adresse e-mail<input id="o-mail" type="email" autocomplete="email" placeholder="ton@email.com"></label><button class="btn btn--gold" type="submit">Continuer <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></form></div>
+ <div class="step" hidden><p class="k"><i></i>Étape 2 sur 3</p><h3>Où en es-tu aujourd'hui ?</h3><p class="st-p">Pour savoir sur quelle partie de l'atelier insister.</p>
+  <div class="chs"><button class="ch" type="button" data-lvl="Commence par l'étape anti-procrastination : publier avant d'être prêt."><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3" /> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4" /> <path d="M5 21h14" /></svg></span>Je pars de 0</button><button class="ch" type="button" data-lvl="Concentre-toi sur la partie algorithme : passer de quelques vues à des milliers."><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></svg></span>J'ai déjà publié quelques vidéos</button><button class="ch" type="button" data-lvl="Va droit à la partie monétisation : gagner tes premiers euros, à ton rythme."><span><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48" /> <path d="M15 6h1v4" /> <path d="m6.134 14.768.866-.5 2 3.464" /> <circle cx="16" cy="8" r="6" /></svg></span>Je veux monétiser mon contenu</button></div></div>
+ <div class="step" hidden><div class="ff done" style="padding:10px 0 0;background:none;box-shadow:none"><div class="ok" role="status"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></div><h3 id="o-hi">C'est noté !</h3><p id="o-lvl"></p><p style="margin-top:14px">Page de démonstration : aucun e-mail n'est envoyé.</p><button class="btn btn--line" type="button" data-close style="margin-top:20px">Fermer</button></div></div></div>
+</div></div>
+<p class="tf-credit">Textes, chiffres, avis et photos : MyDreamax. Réalisé par <a href="../index.html">Tunnel Forge</a>. Page de démonstration : les formulaires n’envoient rien.</p><div class="tfx-bar" role="navigation" aria-label="Tunnel Forge"><a href="../index.html#projets" aria-label="Retour au portfolio Tunnel Forge"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1677FF"/><g transform="translate(14 11.5) scale(1.5)" fill="#fff"><rect x="2" y="2.5" width="20" height="4.6" rx="2.3"/><rect x="5.4" y="9.3" width="13.2" height="4.6" rx="2.3"/><rect x="8.8" y="16.1" width="6.4" height="4.6" rx="2.3"/></g></svg><span>Tunnel Forge</span></a><a class="r" href="../index.html#contact">Un projet similaire ?</a></div>
+<script src="../assets/vendor/gsap.min.js"></script><script src="../assets/vendor/ScrollTrigger.min.js"></script><script src="../assets/vendor/lenis.min.js"></script>
+<script>
+(()=>{const d=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=(s,c=d)=>c.querySelector(s),$$=(s,c=d)=>[...c.querySelectorAll(s)];
+window.TF={$,$$,RM};
+/* lissage du scroll */
+let lenis=null;if(!RM&&window.Lenis){lenis=new Lenis({duration:1.1,smoothWheel:true});if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}}
+TF.lenis=lenis;
+/* toast + formulaires de démonstration */
+const t=d.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');d.body.appendChild(t);
+TF.say=m=>{t.textContent=m;t.classList.add('on');clearTimeout(TF.say.k);TF.say.k=setTimeout(()=>t.classList.remove('on'),3000)};
+d.addEventListener('submit',e=>{const f=e.target;if(f.dataset.real)return;e.preventDefault();TF.say(f.dataset.msg||'Page de démonstration : ce formulaire n’envoie rien.')});
+$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();TF.say(a.dataset.demo||'Page de démonstration réalisée par Tunnel Forge.')}));
+/* menu mobile */
+const menuBtn=$('[data-menu-btn]'),menu=$('[data-menu]');
+const closeM=()=>{if(!menu)return;d.documentElement.classList.remove('menu-open');menuBtn&&menuBtn.setAttribute('aria-expanded','false');lenis&&lenis.start()};
+menuBtn&&menuBtn.addEventListener('click',()=>{const o=!d.documentElement.classList.contains('menu-open');d.documentElement.classList.toggle('menu-open',o);menuBtn.setAttribute('aria-expanded',o);lenis&&(o?lenis.stop():lenis.start())});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$$('[data-modal].open').forEach(m=>TF.closeModal(m))}});
+/* ancres */
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=d.querySelector(id);if(!el)return;e.preventDefault();closeM();lenis?lenis.scrollTo(el,{offset:-80}):el.scrollIntoView({behavior:RM?'auto':'smooth'})}));
+/* en-tête au scroll */
+const hd=$('[data-header]');if(hd){const f=()=>hd.classList.toggle('scrolled',scrollY>20);addEventListener('scroll',f,{passive:true});f()}
+/* lien actif */
+const nl=$$('[data-nav] a[href^="#"]');if(nl.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)nl.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});nl.forEach(a=>{const s=d.querySelector(a.getAttribute('href'));s&&io.observe(s)})}
+/* apparitions */
+const rv=$$('.rv');if(RM||!('IntersectionObserver' in window))rv.forEach(n=>n.classList.add('in'));else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -7% 0px',threshold:.05});rv.forEach(n=>io.observe(n))}
+/* onglets [data-tabs] > [role=tab] + [role=tabpanel] */
+$$('[data-tabs]').forEach(w=>{const tabs=$$('[role=tab]',w),ps=$$('[role=tabpanel]',w);let auto=+w.dataset.auto||0,cur=0,tm;
+ const sel=(i,f)=>{cur=(i+tabs.length)%tabs.length;tabs.forEach((x,k)=>{x.setAttribute('aria-selected',k===cur);x.tabIndex=k===cur?0:-1});ps.forEach((p,k)=>{p.hidden=k!==cur;if(k===cur){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter')}});f&&tabs[cur].focus();w.style.setProperty('--tab',cur)};
+ tabs.forEach((x,i)=>{x.addEventListener('click',()=>{sel(i);auto=0;clearInterval(tm)});x.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowRight'||k==='ArrowDown')n=cur+1;if(k==='ArrowLeft'||k==='ArrowUp')n=cur-1;if(k==='Home')n=0;if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();auto=0;clearInterval(tm);sel(n,true)}})});
+ if(auto&&!RM){tm=setInterval(()=>{if(!d.hidden&&w.getBoundingClientRect().top<innerHeight)sel(cur+1)},auto)}});
+/* accordéons [data-acc] .acc-i > button + .acc-p */
+$$('[data-acc]').forEach(w=>{$$('.acc-i',w).forEach(it=>{const b=$('button',it);b.addEventListener('click',()=>{const o=!it.classList.contains('open');if(!w.hasAttribute('data-multi'))$$('.acc-i',w).forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});it.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})})});
+/* carrousels [data-carousel] : piste défilable + boutons prev/next + points */
+$$('[data-carousel]').forEach(w=>{const tr=$('[data-track]',w),pv=$('[data-prev]',w),nx=$('[data-next]',w);if(!tr)return;const step=()=>{const c=tr.children[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||getComputedStyle(tr).gap||0):300};
+ pv&&pv.addEventListener('click',()=>tr.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));nx&&nx.addEventListener('click',()=>tr.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));
+ let down=false,sx=0,sl=0;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add('drag')});addEventListener('pointerup',()=>{down=false;tr.classList.remove('drag')});tr.addEventListener('pointermove',e=>{if(down){tr.scrollLeft=sl-(e.clientX-sx)}});
+ const upd=()=>{pv&&(pv.disabled=tr.scrollLeft<4);nx&&(nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)};tr.addEventListener('scroll',upd,{passive:true});upd();
+ if(w.dataset.auto&&!RM){setInterval(()=>{if(d.hidden||w.matches(':hover'))return;if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:step(),behavior:'smooth'})},+w.dataset.auto)}});
+/* compteurs [data-count] */
+const cs=$$('[data-count]');if(cs.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,end=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(RM){el.textContent=pre+end.toLocaleString('fr-FR').replace(/\u202f/g,' ')+suf;return}const t0=performance.now(),D=1600;const s=n=>{const p=Math.min(1,(n-t0)/D),v=Math.round(end*(1-Math.pow(1-p,4)));el.textContent=pre+v.toLocaleString('fr-FR').replace(/\u202f/g,' ')+suf;p<1&&requestAnimationFrame(s)};requestAnimationFrame(s)}),{threshold:.5});cs.forEach(n=>io.observe(n))}
+/* modales [data-modal] ouvertes par [data-open="id"] */
+TF.openModal=m=>{m.classList.add('open');m.setAttribute('aria-hidden','false');lenis&&lenis.stop();const f=m.querySelector('button,input,a');f&&setTimeout(()=>f.focus(),50)};
+TF.closeModal=m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true');lenis&&lenis.start()};
+$$('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const m=d.getElementById(b.dataset.open);m&&TF.openModal(m);b.dataset.payload&&m&&m.dispatchEvent(new CustomEvent('payload',{detail:b.dataset.payload}))}));
+$$('[data-modal]').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))TF.closeModal(m)})});
+/* spotlight [data-spot] */
+if(matchMedia('(hover:hover)').matches)$$('[data-spot]').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+/* magnétique [data-magnet] */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM)$$('[data-magnet]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+})();
+</script><script>
+(()=>{const {$, $$, RM}=TF;
+if(window.gsap&&!RM){gsap.from('.hero .anim',{y:40,opacity:0,duration:1,stagger:.09,ease:'power3.out',delay:.1});
+ gsap.from('.halo',{scale:.4,opacity:0,duration:1.4,ease:'expo.out',delay:.15});
+ gsap.from('.cyril',{yPercent:18,opacity:0,duration:1.3,ease:'expo.out',delay:.3});
+ gsap.from('.plat,.tagc',{scale:.85,opacity:0,duration:.8,stagger:.15,ease:'back.out(1.7)',delay:.9});
+ if(window.ScrollTrigger){gsap.to('.cyril',{yPercent:8,scale:.96,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.halo',{scale:1.15,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  $$('.pt').forEach((c,i,a)=>{if(i<a.length-1)gsap.to(c,{scale:.94,opacity:.55,ease:'none',scrollTrigger:{trigger:a[i+1],start:'top 85%',end:'top 20%',scrub:true}})});
+  gsap.from('.note',{y:80,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.notes',start:'top 80%'}});}}
+/* opt-in en 3 étapes */
+const m=$('#optin'),steps=$$('.step',m),bars=$$('.steps i',m);let name='';
+const show=i=>{steps.forEach((s,j)=>s.hidden=j!==i);bars.forEach((b,j)=>b.classList.toggle('on',j<=i));const f=steps[i].querySelector('input,button');f&&setTimeout(()=>f.focus(),60)};
+$$('[data-open="optin"]').forEach(b=>b.addEventListener('click',()=>{const src=b.closest('form')?.querySelector('input[type=email]');if(src&&src.value)$('#o-mail').value=src.value;show(0)}));
+$('#o-form').addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();name=$('#o-name').value.trim();show(1)},true);
+$$('.ch',m).forEach(c=>c.addEventListener('click',()=>{$('#o-hi').textContent=name?name+', c’est noté !':'C’est noté !';$('#o-lvl').textContent=c.dataset.lvl;show(2)}));
+/* formulaire de fin : état de succès sur place */
+$$('.inline-optin').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const n=f.querySelector('[name=prenom]');if(f.classList.contains('ff')){f.classList.add('done');const h=f.querySelector('.ok h3');if(n&&n.value)h.textContent=n.value.trim()+', ton accès est prêt !'}else{$('#o-mail').value=f.querySelector('input[type=email]').value;TF.openModal(m);show(0)}},true));
+})();
+</script></body></html>

@@ -1,0 +1,424 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masterclass gratuite — Yanel Dodoo · refonte Tunnel Forge</title><meta name="description" content="Génère ton premier 1 000 000 FCFA sans PC, sans diplôme et sans expérience. Masterclass live gratuite de Yanel Dodoo, nouvelle direction artistique par Tunnel Forge."><meta name="robots" content="noindex"><meta name="theme-color" content="#080908">
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml"><style>@font-face{font-family:"Unbounded";src:url(../assets/fonts/unbounded.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}@font-face{font-family:"Outfit";src:url(../assets/fonts/outfit.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;-webkit-font-smoothing:antialiased;overflow-x:clip;text-rendering:optimizeLegibility}
+img,video{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}
+.i{width:1em;height:1em;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv{opacity:0;translate:0 28px;transition:opacity .9s cubic-bezier(.23,1,.32,1),translate 1s cubic-bezier(.23,1,.32,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;translate:0 0}
+.demo-toast{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,24px);opacity:0;padding:13px 18px;border-radius:14px;background:#111;color:#fff;font:600 14.5px/1.4 system-ui,sans-serif;box-shadow:0 20px 40px -18px rgba(0,0,0,.6);transition:opacity .25s,transform .35s cubic-bezier(.23,1,.32,1);pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.demo-toast.on{opacity:1;transform:translate(-50%,0)}
+.tfx-bar{position:fixed;left:14px;bottom:14px;z-index:150;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(7,20,38,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(85,184,255,.25);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);font:600 13px/1 system-ui,sans-serif}
+.tfx-bar a{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 12px 0 5px;border-radius:999px;color:#fff}
+.tfx-bar a.r{padding:0 12px;color:#9fd3ff}.tfx-bar a:hover{background:rgba(255,255,255,.08)}
+.tfx-bar svg{width:26px;height:26px}
+.tf-credit{padding:18px 20px 90px;text-align:center;font:500 12.5px/1.5 system-ui,sans-serif;opacity:.7}
+.tf-credit a{text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;translate:none}}
+
+:root{--bk:#080908;--bk2:#101210;--card:#151815;--line:rgba(214,255,60,.16);--line2:rgba(255,255,255,.1);--lime:#d6ff3c;--lime2:#b9ec10;--txt:#f2f5ea;--mut:#a3aa98;--red:#ff4d4d;--out:cubic-bezier(.23,1,.32,1)}
+html,body{overflow-x:clip}
+body{background:var(--bk);color:var(--txt);font:400 17px/1.6 Outfit,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0}
+.w{width:min(1240px,100% - 48px);margin-inline:auto}
+.lime{color:var(--lime)}
+.k{display:inline-flex;align-items:center;gap:10px;font:600 12px/1 "Unbounded";letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.k::before{content:"";width:18px;height:2px;background:currentColor}
+section{position:relative;padding:clamp(80px,10vw,140px) 0}
+.h2{font-size:clamp(30px,4.2vw,58px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 26px;border-radius:999px;border:0;font:700 15px/1.1 Outfit;letter-spacing:.02em;text-transform:uppercase;transition:transform .25s var(--out),box-shadow .3s,background .2s}
+.btn:active{transform:scale(.97)}
+.btn--lime{background:var(--lime);color:#0b0d06;box-shadow:0 0 0 0 rgba(214,255,60,.6),0 16px 40px -14px rgba(214,255,60,.7)}
+.btn--lime:hover{background:#e4ff70;box-shadow:0 0 0 6px rgba(214,255,60,.15),0 20px 50px -14px rgba(214,255,60,.9)}
+.btn--ghost{border:1.5px solid var(--line2);color:var(--txt);background:transparent}.btn--ghost:hover{border-color:var(--lime);color:var(--lime)}
+.btn .i{transition:transform .25s var(--out)}.btn:hover .i{transform:translateX(3px)}
+:focus-visible{outline:2.5px solid var(--lime);outline-offset:3px;border-radius:10px}
+/* barre d'annonce + header */
+.ann{position:relative;z-index:61;background:var(--lime);color:#0b0d06;font:600 13.5px/1.3 Outfit;text-align:center;padding:9px 16px}
+.ann b{font-weight:800}
+.hd{position:sticky;top:0;z-index:60;padding:14px 0;background:rgba(8,9,8,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.hd.scrolled{background:rgba(8,9,8,.88);border-color:var(--line2)}
+.hd .w{display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font:800 16px/1 "Unbounded";letter-spacing:.02em}
+.logo i{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--lime);color:#0b0d06;font-style:normal;font-size:13px}
+.hd nav{display:flex;gap:4px;margin-left:auto}
+.hd nav a{padding:9px 14px;border-radius:999px;color:var(--mut);font-weight:600;font-size:15px;transition:color .2s,background .2s}
+.hd nav a:hover,.hd nav a.active{color:var(--txt);background:rgba(255,255,255,.06)}
+.hd .btn{min-height:46px;padding:0 18px;font-size:13px}
+/* hero */
+.hero{padding:70px 0 90px;overflow:hidden;background:radial-gradient(55% 60% at 80% 30%,rgba(214,255,60,.16),transparent 60%),var(--bk)}
+.hero::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cpath d='M0 80h160M80 0v160' stroke='%23d6ff3c' stroke-opacity='.06'/%3E%3C/svg%3E");mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero .w{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);gap:40px;align-items:center}
+.reg{display:inline-flex;align-items:center;gap:12px;padding:7px 14px 7px 7px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--line2);font-size:14.5px;color:var(--mut)}
+.reg .av{display:flex}.reg .av img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--bk);margin-left:-8px}.reg .av img:first-child{margin-left:0}
+.reg b{color:var(--txt)}
+.hero h1{font-size:clamp(30px,3.6vw,52px);margin:24px 0 0;line-height:1.08}
+.hero h1 mark{background:none;color:var(--lime);position:relative}
+.hero h1 mark::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;background:var(--lime);opacity:.35;transform-origin:left;animation:ul 1.2s .8s var(--out) both}
+@keyframes ul{from{transform:scaleX(0)}}
+.hero .lead{font-size:clamp(17px,1.4vw,20px);color:var(--mut);margin:22px 0 0;max-width:56ch}
+.hero .lead b{color:var(--txt)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pass{position:relative;display:grid;grid-template-columns:1fr 132px;border-radius:26px;background:var(--txt);color:#0b0d06;box-shadow:0 40px 80px -40px rgba(214,255,60,.45),0 30px 60px -30px #000;transform:rotate(2deg);transition:transform .6s var(--out)}
+.pass:hover{transform:rotate(0)}
+.pass__main{position:relative;padding:24px 24px 20px;min-height:470px;overflow:hidden;border-radius:26px 0 0 26px;background:linear-gradient(160deg,#f2f5ea,#e3eacc)}
+.pass__main img{position:absolute;right:-4%;bottom:0;height:66%;width:auto;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
+.pass__top{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 11px/1 "Unbounded";letter-spacing:.12em}
+.pass__top span:last-child{padding:5px 9px;border-radius:999px;background:#0b0d06;color:var(--lime)}
+.route{display:flex;align-items:center;gap:12px;margin-top:22px;position:relative;z-index:1}
+.route div small{display:block;font:600 10.5px/1 Outfit;letter-spacing:.14em;color:#5d6450}
+.route div b{display:block;font:800 26px/1.05 "Unbounded";letter-spacing:-.04em}
+.route .plane{flex:1;height:2px;background:repeating-linear-gradient(90deg,#0b0d06 0 6px,transparent 6px 12px);position:relative;max-width:90px}
+.route .plane .i{position:absolute;left:50%;top:50%;translate:-50% -50%;rotate:45deg;background:#e8eed4;padding:2px;font-size:18px}
+.pass__grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:14px 20px;margin-top:26px;max-width:46%}
+.pass__grid small{display:block;font:600 10px/1 Outfit;letter-spacing:.14em;color:#5d6450}
+.pass__grid b{font:700 14px/1.3 "Unbounded";letter-spacing:-.02em}
+.pass__stub{position:relative;padding:22px 16px;border-left:2px dashed rgba(0,0,0,.25);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;background:var(--lime);border-radius:0 26px 26px 0}
+.pass__stub::before,.pass__stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:var(--bk)}
+.pass__stub::before{top:-12px}.pass__stub::after{bottom:-12px}
+.pass__stub small{font:700 10px/1.3 "Unbounded";letter-spacing:.1em}
+.pass__stub b{font:800 22px/1 "Unbounded";writing-mode:vertical-rl;rotate:180deg;letter-spacing:.06em}
+.bars{width:70px;height:40px;background:repeating-linear-gradient(90deg,#0b0d06 0 2px,transparent 2px 4px,#0b0d06 4px 7px,transparent 7px 9px,#0b0d06 9px 10px,transparent 10px 13px)}
+/* histoire */
+.story .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.story figure{position:sticky;top:110px;margin:0}
+.story figure img{width:100%;border-radius:24px;filter:grayscale(.2)}
+.story figcaption{margin-top:12px;font-size:14px;color:var(--mut)}
+.story p{color:var(--mut);font-size:18px;margin:18px 0 0}
+.story p b{color:var(--txt)}
+.big3{display:flex;flex-wrap:wrap;gap:.25em .4em;margin:40px 0 10px;font:800 clamp(38px,5.6vw,84px)/1 "Unbounded";letter-spacing:-.05em}
+.big3 span{color:rgba(255,255,255,.12);transition:color .5s}
+.big3 span.on{color:var(--txt)}.big3 span.on:nth-child(2){color:var(--red)}.big3 span.on:nth-child(3){color:var(--lime)}
+.ticks{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:var(--card);border:1px solid var(--line2);font-weight:600}
+.ticks .i{flex:none;color:var(--lime);font-size:20px;margin-top:2px}
+/* tableau des départs */
+.board{background:var(--bk2);border-block:1px solid var(--line2);overflow:hidden}
+.board .head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:40px}
+.board .head p{color:var(--mut);max-width:44ch;margin:16px 0 0}
+.flap{display:grid;gap:6px;padding:18px;border-radius:22px;background:#050605;border:1px solid var(--line2);font:600 15px/1 "Unbounded"}
+.flap .row{display:grid;grid-template-columns:70px 1fr 110px 120px;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:#0d0f0d}
+.flap .row.h{background:none;color:var(--mut);font-size:11px;letter-spacing:.14em;padding-block:4px}
+.flap .ch{display:inline-flex;gap:2px}
+.flap .ch span{display:inline-grid;place-items:center;min-width:.9em;padding:4px 2px;border-radius:3px;background:#1a1d1a;color:#f3f6e8;box-shadow:inset 0 -1px 0 rgba(0,0,0,.6);text-transform:uppercase}
+.flap .ok{color:var(--lime);font-size:12px;letter-spacing:.08em}
+.flap .code{color:var(--lime)}
+.cities{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(200px,20vw,250px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-top:30px;padding-bottom:6px;cursor:grab}
+.cities::-webkit-scrollbar{display:none}.cities.drag{cursor:grabbing;scroll-snap-type:none}
+.city{scroll-snap-align:start;position:relative;margin:0;border-radius:20px;overflow:hidden;aspect-ratio:405/532;user-select:none}
+.city img{width:100%;height:100%;object-fit:cover;pointer-events:none;transition:transform .7s var(--out)}
+.city:hover img{transform:scale(1.05)}
+.board .ctl{display:flex;gap:10px}
+.ctl button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line2);background:none;color:var(--txt);display:grid;place-items:center;font-size:20px;transition:border-color .2s,color .2s,opacity .2s}
+.ctl button:hover:not(:disabled){border-color:var(--lime);color:var(--lime)}.ctl button:disabled{opacity:.3}
+/* aujourd'hui */
+.today .w{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:center}
+.today img{width:100%;border-radius:26px}
+.today ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:4px}
+.today li{font:600 clamp(19px,1.8vw,24px)/1.35 Outfit;padding:12px 0;border-bottom:1px solid var(--line2)}
+.today li b{color:var(--lime)}
+.today .free{margin:26px 0 0;font:800 clamp(28px,3.4vw,46px)/1.1 "Unbounded";letter-spacing:-.04em}
+.today .free span{color:var(--lime)}
+/* preuves */
+.proofs .head{text-align:center;max-width:760px;margin:0 auto 46px}
+.proofs .head p{color:var(--mut);margin:14px 0 0}
+.wall{columns:4 220px;column-gap:14px}
+.pf{break-inside:avoid;margin:0 0 14px;padding:0;border:0;border-radius:16px;overflow:hidden;background:var(--card);display:block;width:100%;cursor:zoom-in;position:relative;outline:1px solid var(--line2)}
+.pf img{width:100%;display:block;transition:transform .5s var(--out)}
+.pf:hover img{transform:scale(1.03)}
+.pf span{position:absolute;left:8px;bottom:8px;padding:5px 10px;border-radius:999px;background:rgba(8,9,8,.85);font-size:12px;font-weight:600;opacity:0;transition:opacity .25s}
+.pf:hover span,.pf:focus-visible span{opacity:1}
+.note{margin:24px auto 0;max-width:70ch;text-align:center;font-size:13.5px;color:var(--mut)}
+/* checklist */
+.fit{background:var(--bk2)}
+.fit .w{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:start}
+.fit .side{position:sticky;top:110px}
+.meter{margin-top:28px;padding:22px;border-radius:22px;background:var(--card);border:1px solid var(--line2)}
+.meter b{display:block;font:800 54px/1 "Unbounded";letter-spacing:-.04em}
+.meter small{color:var(--mut)}
+.meter .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);margin:16px 0;overflow:hidden}.meter .bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .45s var(--out)}
+.meter p{margin:0;font-weight:600;min-height:3.2em}
+.meter .btn{margin-top:14px;width:100%;display:none}.meter.ok .btn{display:inline-flex;animation:pop .45s var(--out)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.checks{display:grid;gap:10px}
+.cb{display:flex;gap:16px;align-items:flex-start;width:100%;padding:18px 20px;border-radius:18px;border:1.5px solid var(--line2);background:var(--card);color:var(--txt);text-align:left;font:500 16.5px/1.5 Outfit;transition:border-color .2s,background .2s,transform .15s}
+.cb:hover{border-color:rgba(214,255,60,.45)}
+.cb:active{transform:scale(.99)}
+.cb .bx{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid #4b5243;display:grid;place-items:center;color:transparent;transition:all .2s}
+.cb[aria-pressed=true]{border-color:var(--lime);background:rgba(214,255,60,.07)}
+.cb[aria-pressed=true] .bx{background:var(--lime);border-color:var(--lime);color:#0b0d06}
+/* secrets */
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.sec-tabs{display:flex;gap:8px;padding:6px;border-radius:999px;background:var(--card);border:1px solid var(--line2)}
+.sec-tabs [role=tab]{height:46px;padding:0 20px;border-radius:999px;border:0;background:none;color:var(--mut);font:700 13px/1 "Unbounded";transition:background .25s,color .25s}
+.sec-tabs [role=tab][aria-selected=true]{background:var(--lime);color:#0b0d06}
+.secret{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,60px);padding:clamp(26px,4vw,50px);border-radius:30px;background:linear-gradient(150deg,#171a14,#0e100d);border:1px solid var(--line)}
+.secret[hidden]{display:none}.secret:not([hidden]){animation:pop .5s var(--out)}
+.secret .num{font:800 clamp(80px,12vw,170px)/.8 "Unbounded";letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px var(--lime)}
+.secret h3{font-size:clamp(22px,2.4vw,34px)}
+.secret h3 small{display:block;margin-top:10px;font:500 17px/1.4 Outfit;letter-spacing:0;color:var(--mut)}
+.secret>div>p{color:var(--mut);margin:18px 0 0}
+.secret ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px}
+.secret li{display:flex;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);font-weight:600}
+.secret li .i{flex:none;color:var(--lime);margin-top:3px}
+.secret .res{margin-top:18px;padding:14px 16px;border-radius:14px;background:var(--lime);color:#0b0d06;font-weight:700}
+/* hôte */
+.host .card{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,5vw,60px);align-items:center;padding:clamp(24px,4vw,46px);border-radius:32px;background:var(--txt);color:#0b0d06}
+.host img{width:clamp(200px,24vw,320px);border-radius:24px}
+.host h2{font-size:clamp(34px,5vw,72px);letter-spacing:-.05em}
+.host p{margin:16px 0 0;font-size:17.5px;color:#3b4232}
+.host .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.host .tags span{padding:8px 14px;border-radius:999px;background:#0b0d06;color:var(--lime);font:600 13px/1 Outfit}
+/* faq */
+.faq .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.acc-i{border-bottom:1px solid var(--line2)}
+.acc-i button{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;padding:22px 0;border:0;background:none;color:var(--txt);text-align:left;font:600 18.5px/1.35 Outfit}
+.acc-i button .i{flex:none;width:38px;height:38px;padding:9px;border-radius:50%;border:1.5px solid var(--line2);transition:transform .35s var(--out),background .2s,color .2s}
+.acc-i.open button .i{transform:rotate(45deg);background:var(--lime);color:#0b0d06;border-color:var(--lime)}
+.acc-p{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s var(--out)}
+.acc-p>div{overflow:hidden}.acc-p p{margin:0 0 22px;color:var(--mut)}
+.acc-i.open .acc-p{grid-template-rows:1fr}
+/* deux options */
+.opts .head{text-align:center;margin-bottom:44px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.op{position:relative;display:grid;grid-template-columns:170px 1fr;gap:26px;align-items:center;padding:28px;border-radius:28px;border:1.5px solid var(--line2);background:var(--card);color:var(--txt);text-align:left;overflow:hidden;transition:transform .4s var(--out),border-color .3s}
+.op img{width:100%;height:auto;border-radius:18px;transition:transform .5s var(--out)}.op:hover img{transform:rotate(-3deg) scale(1.04)}.op>div{display:flex;flex-direction:column;align-items:flex-start}
+.op small{font:700 12px/1 "Unbounded";letter-spacing:.14em}
+.op h3{font-size:24px;margin:12px 0}
+.op p{margin:0;color:var(--mut)}
+.op--1 small{color:var(--red)}.op--2 small{color:var(--lime)}
+@media (hover:hover){.op--1:hover{border-color:rgba(255,77,77,.5)}.op--2:hover{border-color:var(--lime);transform:translateY(-6px)}}
+.op--2{background:linear-gradient(160deg,rgba(214,255,60,.1),var(--card) 60%)}
+.op .go{margin-top:22px;display:inline-flex;align-items:center;gap:8px;font-weight:800;text-transform:uppercase;font-size:14px}
+.op--1 .go{color:var(--red)}.op--2 .go{color:var(--lime)}
+.op1-msg{grid-column:1/-1;padding:16px 20px;border-radius:16px;border:1px dashed rgba(255,77,77,.5);color:#ffb3b3;text-align:center}
+.op1-msg[hidden]{display:none}
+/* décompte */
+.cd{text-align:center;padding-top:0}
+.cd .box{padding:clamp(34px,6vw,70px) 24px;border-radius:36px;background:radial-gradient(60% 80% at 50% 0%,rgba(214,255,60,.22),transparent 70%),var(--bk2);border:1px solid var(--line)}
+.cd h2{font-size:clamp(34px,5vw,70px)}
+.cd p{color:var(--mut);margin:14px 0 0}
+.timer{display:flex;justify-content:center;gap:12px;margin:30px 0}
+.timer div{min-width:96px;padding:16px 10px;border-radius:18px;background:#050605;border:1px solid var(--line2)}
+.timer b{display:block;font:800 44px/1 "Unbounded";letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.timer small{font-size:12px;color:var(--mut);letter-spacing:.12em}
+.ended{display:inline-block;margin:26px 0;padding:14px 20px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line2);font-weight:600}
+.ended[hidden],.timer[hidden]{display:none}
+.ft{padding:44px 0 30px;border-top:1px solid var(--line2);font-size:13px;color:#7d8573}
+.ft .w{display:grid;gap:14px}
+.ft nav{display:flex;gap:20px;font-weight:600;color:var(--txt)}
+/* modales */
+.modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.open{opacity:1;visibility:visible}
+.mb{position:relative;width:min(520px,100%);max-height:calc(100svh - 36px);overflow:auto;padding:32px;border-radius:28px;background:#121411;border:1px solid var(--line);transform:translateY(16px) scale(.98);transition:transform .4s var(--out)}
+.modal.open .mb{transform:none}
+.mb .x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.06);color:var(--txt);display:grid;place-items:center;font-size:20px}
+.mb h3{font-size:24px;margin:10px 40px 16px 0}
+.fl{display:grid;gap:12px}
+.fl label{display:grid;gap:6px;font-weight:600;font-size:14px;color:var(--mut)}
+.fl input,.fl select{min-height:52px;border-radius:14px;border:1.5px solid var(--line2);background:#0b0d0a;color:var(--txt);padding:0 16px;font:inherit}
+.fl input:focus,.fl select:focus{outline:none;border-color:var(--lime)}
+.fl .btn{margin-top:6px}
+.done{display:none;text-align:center}
+.mb.ok .fl,.mb.ok .pre{display:none}.mb.ok .done{display:block;animation:pop .45s var(--out)}
+.done .ic{width:66px;height:66px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#0b0d06;font-size:30px}
+.done p{color:var(--mut);margin:8px 0 18px}
+.lb{background:rgba(0,0,0,.88)}
+.lb .mb{width:min(760px,100%);padding:16px;background:#0b0c0b}
+.lb img{width:100%;border-radius:14px;max-height:calc(100svh - 140px);object-fit:contain}
+.lb .cap{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;font-weight:600;color:var(--mut)}
+.lb .cap div{display:flex;gap:8px}
+.lb .cap button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:none;color:var(--txt);display:grid;place-items:center}
+.lb .x{z-index:2;background:rgba(0,0,0,.6)}
+@media (max-width:1020px){.hero .w,.story .w,.today .w,.fit .w,.faq .w{grid-template-columns:1fr}.story figure,.fit .side{position:static}.hd nav{display:none}.hd .btn{margin-left:auto}
+ .pass{max-width:560px;width:100%;margin:10px auto 0}.host .card{grid-template-columns:1fr}.flap .row{grid-template-columns:56px 1fr 90px}.flap .row>*:nth-child(4){display:none}}
+@media (max-width:640px){.w{width:min(1240px,100% - 32px)}.story figure{order:2}.story figure img{max-height:360px;object-fit:cover;object-position:30% 30%}.host img{width:100%;max-height:340px;object-fit:cover;object-position:50% 20%}.today img{max-height:420px;object-fit:cover;object-position:50% 15%}.wall{columns:2;column-gap:10px}.pf{margin-bottom:10px}.hero{padding-top:44px}.hero h1{font-size:clamp(25px,7.4vw,34px)}.cta-row .btn{width:100%}
+ .pass{grid-template-columns:1fr 62px;transform:none!important;rotate:none!important}.pass:hover{transform:none}.pass__main{min-height:540px;padding:18px}.pass__main img{height:64%;right:50%;translate:50% 0}.pass__stub small{font-size:6.5px;letter-spacing:.02em;max-width:100%;overflow-wrap:anywhere}.pass__grid{max-width:100%;gap:10px 16px;grid-template-columns:repeat(3,auto)}.route div b{font-size:21px}.pass__stub{padding:18px 8px}.pass__stub small{font-size:8px}.pass__stub b{font-size:16px}.bars{width:44px}
+ .flap{font-size:12px;padding:10px}.flap .row{grid-template-columns:44px 1fr 74px;padding:8px}.choice{grid-template-columns:1fr}.op{grid-template-columns:96px 1fr;gap:16px;padding:20px;align-items:start}.secret{grid-template-columns:1fr}.secret .num{font-size:72px}
+ .sec-tabs{width:100%}.sec-tabs [role=tab]{flex:1;padding:0 8px;font-size:11.5px}.timer div{min-width:70px}.timer b{font-size:30px}.mb{padding:26px 20px}.logo span{display:none}.ann{font-size:12.5px}}
+</style></head>
+<body>
+<p class="ann">Masterclass live <b>100 % gratuite</b> · Dimanche 23 novembre 2025 à 20 h (heure du Bénin)</p>
+<header class="hd" data-header><div class="w">
+ <a class="logo" href="#top"><i>YD</i><span>YANEL DODOO</span></a>
+ <nav data-nav aria-label="Navigation"><a href="#histoire">Mon histoire</a><a href="#preuves">Résultats</a><a href="#secrets">Les 3 secrets</a><a href="#faq">FAQ</a></nav>
+ <button class="btn btn--lime" type="button" data-open="reg">Réserver ma place</button>
+</div></header>
+<main id="top">
+<section class="hero"><div class="w">
+ <div>
+  <p class="reg an"><span class="av"><img src="../assets/clone/masterclass-yanel/a5deac362095.png" alt="" width="30" height="30"><img src="../assets/clone/masterclass-yanel/16fc1a371d42.png" alt="" width="30" height="30"><img src="../assets/clone/masterclass-yanel/823a8a587eea.png" alt="" width="30" height="30"></span><span><b>+3 200 personnes</b> déjà inscrites à cette masterclass</span></p>
+  <h1 class="an">Aujourd'hui, j'aide les jeunes Africains à générer leur <mark>premier 1 000 000 FCFA</mark> sans PC, sans diplôme et sans expérience.</h1>
+  <p class="lead an">Le 23 novembre, je te révèle <b>GRATUITEMENT</b> les secrets que personne ne t'a jamais expliqués pour lancer ton business digital, même si tu pars de <b>ZÉRO</b>.</p>
+  <div class="cta-row an"><button class="btn btn--lime" type="button" data-open="reg" data-magnet>Je réserve ma place gratuitement <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button><a class="btn btn--ghost" href="#secrets">Voir les 3 secrets</a></div>
+ </div>
+ <div class="pass" aria-label="Carte d'embarquement de la masterclass">
+  <div class="pass__main"><div class="pass__top"><span>LIVE · 2025</span><span>100 % GRATUITE</span></div>
+   <div class="route"><div><small>DÉPART</small><b>ZÉRO</b></div><span class="plane"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2" /></svg></span><div><small>ARRIVÉE</small><b>1M FCFA</b></div></div>
+   <div class="pass__grid"><div><small>DATE</small><b>23 NOV.</b></div><div><small>HEURE</small><b>20:00</b></div><div><small>FUSEAU</small><b>Bénin</b></div><div><small>PORTE</small><b>Zoom</b></div><div><small>PASSAGER</small><b>Toi</b></div><div><small>PRIX</small><b>0 FCFA</b></div></div>
+   <img src="../assets/img/p/masterclass-yanel/yanel.webp" alt="Yanel Dodoo" width="370" height="462"></div>
+  <div class="pass__stub"><small>EMBARQUEMENT</small><b>YANEL DODOO</b><span class="bars" aria-hidden="true"></span></div>
+ </div>
+</div></section>
+<section class="story" id="histoire"><div class="w">
+ <figure class="rv"><img src="../assets/clone/masterclass-yanel/e453851f0bd1.webp" alt="Yanel avant ses débuts" width="614" height="488" loading="lazy"><figcaption>Avant : un bac à 15 ans… et un compte bancaire vide.</figcaption></figure>
+ <div><p class="k rv">Mon histoire</p><h2 class="h2 rv" style="margin-top:16px">De l'étudiant sans le sou… <span class="lime">à l'entrepreneur libre.</span></h2>
+  <p class="rv">Il y a quelques années… j'étais comme toi. Un jeune Africain avec des rêves <b>IMMENSES</b>… mais un compte bancaire vide. Un bac en poche à 15 ans, oui, mais aucune idée de comment transformer mon potentiel en argent réel. Je regardais mes parents galérer. Je voyais mes potes diplômés chercher du travail pendant des MOIS sans rien trouver. Et je me suis dit : « Il DOIT exister un autre chemin. »</p>
+  <div class="big3" aria-label="16 ans. Banni. 10 000 euros."><span>16 ans.</span><span>Banni.</span><span>10 000 €.</span></div>
+  <p class="rv">Voilà les 3 mots qui résument mon début dans le game. À 16 ans, j'ai généré <b>10 000 € sur Internet</b>. Depuis le Bénin. Avec un ordinateur RAM 4 et du WiFi. Sans diplôme, sans expérience, sans réseau. Et tu sais ce qui s'est passé ? La plateforme m'a <b>BANNI</b>, parce que j'étais mineur. J'ai tout perdu : mon compte, mes clients, mes avis. Tout.</p>
+  <p class="rv">La plupart des gens auraient abandonné. Pas moi. Parce que j'avais compris quelque chose que 99 % des Africains ne comprennent pas. Ce secret m'a permis de :</p>
+  <ul class="ticks"><li class='rv'><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Reconstruire mon business (mieux qu'avant)</li><li class='rv'><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Voyager dans le monde entier</li><li class='rv'><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Gagner ma liberté financière avant 20 ans</li><li class='rv'><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>Former des centaines d'Africains qui réussissent aujourd'hui</li></ul>
+ </div>
+</div></section>
+<section class="board" data-carousel data-auto="3000"><div class="w">
+ <div class="head"><div><p class="k">Tableau des départs</p><h2 class="h2" style="margin-top:16px">17 pays visités. <span class="lime">Depuis un téléphone.</span></h2><p>Je voyage dans le monde entier et je travaille depuis mon téléphone. Voici quelques escales.</p></div>
+ <div class="ctl"><button type="button" data-prev aria-label="Villes précédentes"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><button type="button" data-next aria-label="Villes suivantes"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div></div>
+ <div class="flap" aria-hidden="true"><div class="row h"><span>CODE</span><span>DESTINATION</span><span>STATUT</span><span>VOYAGEUR</span></div><div class="row"><span class="code">CDG</span><span class="ch" data-word="Paris">Paris</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div><div class="row"><span class="code">PEK</span><span class="ch" data-word="Chine">Chine</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div><div class="row"><span class="code">GVA</span><span class="ch" data-word="Suisse">Suisse</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div><div class="row"><span class="code">CMN</span><span class="ch" data-word="Maroc">Maroc</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div><div class="row"><span class="code">BRU</span><span class="ch" data-word="Bruxelles">Bruxelles</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div><div class="row"><span class="code">ACC</span><span class="ch" data-word="Accra">Accra</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div><div class="row"><span class="code">BUD</span><span class="ch" data-word="Budapest">Budapest</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div><div class="row"><span class="code">TIA</span><span class="ch" data-word="Albanie">Albanie</span><span class="ok">VISITÉ</span><span style="color:var(--mut);font-size:12px">YANEL D.</span></div></div>
+</div>
+<div class="w"><div class="cities" data-track><figure class="city"><img src="../assets/clone/masterclass-yanel/a5deac362095.png" alt="Yanel à Paris" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/16fc1a371d42.png" alt="Yanel à Chine" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/d441a916cba5.png" alt="Yanel à Suisse" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/dd5eb6a342cb.png" alt="Yanel à Maroc" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/823a8a587eea.png" alt="Yanel à Bruxelles" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/7931ce178b18.png" alt="Yanel à Accra" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/3a7390eabc86.png" alt="Yanel à Budapest" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/4c33a4215956.png" alt="Yanel à Albanie" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/8d5d4c978303.png" alt="Yanel à Chypre" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/21eadec77324.png" alt="Yanel à Pologne" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/aa06434aa4db.png" alt="Yanel à Bulgarie" width="405" height="532" loading="lazy"></figure><figure class="city"><img src="../assets/clone/masterclass-yanel/fc11e5f69fbe.png" alt="Yanel à Slovénie" width="405" height="532" loading="lazy"></figure></div></div>
+</section>
+<section class="today"><div class="w">
+ <div><p class="k rv">Aujourd'hui…</p>
+  <ul><li class="rv">Je voyage dans le <b>monde entier</b>.</li><li class="rv">Je travaille depuis mon <b>téléphone</b>.</li><li class="rv">Je génère <b>plusieurs milliers d'euros</b> par mois.</li><li class="rv">Libre de choisir mes horaires, de bosser d'où je veux, de dire <b>NON</b>.</li></ul>
+  <p class="free rv">Et surtout… je suis <span>LIBRE.</span></p>
+  <div class="cta-row rv"><button class="btn btn--lime" type="button" data-open="reg">Tu veux cette vie ? Je te montre comment <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div></div>
+ <img class="rv" src="../assets/clone/masterclass-yanel/237c8b46be11.png" alt="Yanel Dodoo : 17 pays visités, plus de 100 000 € générés" width="654" height="675" loading="lazy">
+</div></section>
+<section class="proofs" id="preuves"><div class="w">
+ <div class="head"><p class="k rv">Résultats</p><h2 class="h2 rv" style="margin-top:16px">Des résultats, <span class="lime">j'en ai à foison.</span></h2><p class="rv">Captures de paiements et de tableaux de bord. Clique sur une image pour l'agrandir.</p></div>
+ <div class="wall"><button class="pf" type="button" data-cap="Tableau de revenus" aria-label="Agrandir : Tableau de revenus"><img src="../assets/clone/masterclass-yanel/b301188acd30.png" alt="Tableau de revenus" loading="lazy"><span>Tableau de revenus</span></button><button class="pf" type="button" data-cap="Compte bancaire" aria-label="Agrandir : Compte bancaire"><img src="../assets/clone/masterclass-yanel/420a8a9b9ad5.png" alt="Compte bancaire" loading="lazy"><span>Compte bancaire</span></button><button class="pf" type="button" data-cap="Total des ventes en FCFA" aria-label="Agrandir : Total des ventes en FCFA"><img src="../assets/clone/masterclass-yanel/ba916c93b070.png" alt="Total des ventes en FCFA" loading="lazy"><span>Total des ventes en FCFA</span></button><button class="pf" type="button" data-cap="Paiement reçu de 5 970 EUR" aria-label="Agrandir : Paiement reçu de 5 970 EUR"><img src="../assets/clone/masterclass-yanel/3907a40cc17a.png" alt="Paiement reçu de 5 970 EUR" loading="lazy"><span>Paiement reçu de 5 970 EUR</span></button><button class="pf" type="button" data-cap="Retrait PayPal" aria-label="Agrandir : Retrait PayPal"><img src="../assets/clone/masterclass-yanel/5a6ee5de48dd.png" alt="Retrait PayPal" loading="lazy"><span>Retrait PayPal</span></button><button class="pf" type="button" data-cap="Virement reçu" aria-label="Agrandir : Virement reçu"><img src="../assets/clone/masterclass-yanel/a2bd8900f63a.png" alt="Virement reçu" loading="lazy"><span>Virement reçu</span></button><button class="pf" type="button" data-cap="Avis de virement bancaire" aria-label="Agrandir : Avis de virement bancaire"><img src="../assets/clone/masterclass-yanel/96d7dcc42f9c.png" alt="Avis de virement bancaire" loading="lazy"><span>Avis de virement bancaire</span></button><button class="pf" type="button" data-cap="Paiement ACH" aria-label="Agrandir : Paiement ACH"><img src="../assets/clone/masterclass-yanel/213749780cf0.png" alt="Paiement ACH" loading="lazy"><span>Paiement ACH</span></button><button class="pf" type="button" data-cap="Notification de commande" aria-label="Agrandir : Notification de commande"><img src="../assets/clone/masterclass-yanel/1b4fb84ecbf7.png" alt="Notification de commande" loading="lazy"><span>Notification de commande</span></button><button class="pf" type="button" data-cap="Revenus en cours sur la plateforme" aria-label="Agrandir : Revenus en cours sur la plateforme"><img src="../assets/clone/masterclass-yanel/7faf9d605334.png" alt="Revenus en cours sur la plateforme" loading="lazy"><span>Revenus en cours sur la plateforme</span></button><button class="pf" type="button" data-cap="Historique du portefeuille" aria-label="Agrandir : Historique du portefeuille"><img src="../assets/clone/masterclass-yanel/08610c9edeef.png" alt="Historique du portefeuille" loading="lazy"><span>Historique du portefeuille</span></button></div>
+ <p class="note">Ces captures illustrent des résultats personnels. Elles ne constituent ni une moyenne, ni une promesse de gains.</p>
+</div></section>
+<section class="fit"><div class="w">
+ <div class="side"><p class="k">Pour qui ?</p><h2 class="h2" style="margin-top:16px">Tu te reconnais dans <span class="lime">au moins 2</span> de ces situations ?</h2>
+  <div class="meter" role="status" aria-live="polite"><b>0 / 8</b><small>situations cochées</small><div class="bar"><i></i></div><p></p><button class="btn btn--lime" type="button" data-open="reg">Réserver ma place <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div></div>
+ <div class="checks"><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu en as MARRE de galérer financièrement alors que tu sais pertinemment que tu vaux mieux que ça.</span></button><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu as un DIPLÔME… mais aucune offre d&#x27;emploi décente en vue (ou pire, tu cherches depuis des MOIS).</span></button><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu veux ARRÊTER de dépendre de tes parents, de ton conjoint, ou d&#x27;un salaire de misère.</span></button><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu rêves de VOYAGER, de découvrir le monde, mais ton compte bancaire te rappelle à la réalité.</span></button><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu vois des gens de ton âge réussir en ligne et tu te demandes : « Pourquoi pas moi ? »</span></button><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu as peur que la situation politique, économique ou les restrictions de ton pays te BLOQUENT à vie.</span></button><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu veux PROUVER à tout le monde (et à toi-même) que tu es capable de grandes choses.</span></button><button class="cb" type="button" aria-pressed="false"><span class="bx"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></span><span>Tu as déjà essayé de te lancer… mais tu ne savais pas PAR OÙ COMMENCER ni COMMENT faire.</span></button></div>
+</div></section>
+<section id="secrets"><div class="w" data-tabs>
+ <div class="sec-head"><div><p class="k rv">Masterclass live 100 % gratuite</p><h2 class="h2 rv" style="margin-top:16px">Je vais te révéler <span class="lime">trois secrets.</span></h2></div><div class="sec-tabs" role="tablist" aria-label="Les trois secrets"><button role="tab" type="button" id="st0" aria-controls="sp0" aria-selected="true" tabindex="0">Secret #1</button><button role="tab" type="button" id="st1" aria-controls="sp1" aria-selected="false" tabindex="-1">Secret #2</button><button role="tab" type="button" id="st2" aria-controls="sp2" aria-selected="false" tabindex="-1">Secret #3</button></div></div>
+ <article class="secret" role="tabpanel" id="sp0" aria-labelledby="st0"><span class="num">01</span><div><h3>L&#x27;erreur fatale que font 90 % des débutants africains<small>(et qui les condamne à l&#x27;échec avant même de commencer)</small></h3><p>La plupart des Africains qui se lancent dans le freelancing échouent en moins de 3 mois. Pas parce qu&#x27;ils manquent de talent, mais parce qu&#x27;ils commettent UNE SEULE ERREUR dès le premier jour.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>L&#x27;erreur exacte qui tue ton business avant qu&#x27;il décolle</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>Le mindset toxique que 99 % des débutants ont (et comment l&#x27;inverser)</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>Ma méthode pour bâtir un business rentable sans argent, sans diplôme, sans réseau</li></ul><p class="res">Résultat : Tu sauras exactement comment éviter les pièges et rejoindre l&#x27;élite des 10 % qui réussissent.</p></div></article><article class="secret" role="tabpanel" id="sp1" aria-labelledby="st1" hidden><span class="num">02</span><div><h3>Le système caché qui transforme tes « limites africaines » en superpouvoirs<small>(et que seuls 1 % connaissent)</small></h3><p>On te dit qu&#x27;en Afrique, c&#x27;est difficile d&#x27;entreprendre. C&#x27;est faux. Il existe un positionnement qui fait que tes « handicaps » deviennent des AVANTAGES MASSIFS.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>L&#x27;avantage caché que tu as en tant qu&#x27;entrepreneur africain</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>Comment attirer des clients internationaux qui te CHERCHENT au lieu de les supplier</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>Les 3 outils gratuits pour automatiser ton business depuis ton téléphone</li></ul><p class="res">Résultat : Tu vas arrêter de te plaindre et commencer à DOMINER.</p></div></article><article class="secret" role="tabpanel" id="sp2" aria-labelledby="st2" hidden><span class="num">03</span><div><h3>Mon blueprint exact de 0 à plusieurs millions de FCFA par mois<small>(le plan que tu peux copier-coller dès demain)</small></h3><p>C&#x27;est le secret le plus ACTIONNABLE. Je te donne mon plan ÉTAPE PAR ÉTAPE pour lancer ton business en moins de 7 jours.</p><ul><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>Ma stratégie pour trouver tes premiers clients en moins de 30 jours</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>Le script de prospection que j&#x27;utilise encore (taux de réponse : +60 %)</li><li><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>Les 3 niches les PLUS rentables pour un débutant</li></ul><p class="res">Résultat : Dans 30 jours max, tu pourras faire ta première vente. Plus d&#x27;excuses.</p></div></article>
+</div></section>
+<section class="host"><div class="w"><div class="card rv">
+ <img src="../assets/clone/masterclass-yanel/f63d20f5475a.webp" alt="Yanel Dodoo" width="614" height="447" loading="lazy">
+ <div><p class="k" style="color:#3b4232">Une masterclass animée par</p><h2 style="margin-top:14px">YANEL DODOO</h2>
+  <p>Banni de ComeUp pour avoir fait 10 000 € à 16 ans, j'ai décidé de combattre le système et d'aider les nouveaux jeunes à se lancer avec TOUTES les clés en main pour réussir. Dans cette masterclass, je vais te révéler absolument tout ce qui m'a permis de faire +50 000 € de CA en trois ans de carrière, sans rétention d'informations.</p>
+  <div class="tags"><span>Béninois · Cotonou</span><span>17 pays visités</span><span>3 ans de freelancing</span></div></div>
+</div></div></section>
+<section class="faq" id="faq"><div class="w">
+ <div><p class="k">Questions fréquentes</p><h2 class="h2" style="margin-top:16px">Parce que tu dois <span class="lime">avoir des doutes.</span></h2><p style="color:var(--mut);margin-top:18px">Plus de questions ? Inscris-toi et viens les poser en LIVE le 23 novembre.</p></div>
+ <div data-acc><div class="acc-i open"><button type="button" aria-expanded="true" aria-controls="fq0">C&#x27;est vraiment 100 % gratuit ?<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="acc-p" id="fq0"><div><p>OUI. 0 frais. 0 carte bancaire demandée. 0 arnaque. Tu t&#x27;inscris, tu reçois le lien Zoom, tu participes. « Mais alors pourquoi tu fais ça gratuitement Yanel ? » Parce que j&#x27;ai des offres payantes que je proposerai UNIQUEMENT à ceux qui veulent aller plus loin après la masterclass. Mais AUCUNE obligation d&#x27;acheter quoi que ce soit.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false" aria-controls="fq1">J&#x27;ai besoin d&#x27;un PC ou d&#x27;un MacBook pour réussir ?<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="acc-p" id="fq1"><div><p>NON. Point final. Moi-même, j&#x27;ai commencé avec un ordinateur RAM 4 que mon père m&#x27;avait donné. Aujourd&#x27;hui, tu peux TOUT faire avec un simple smartphone. Montage vidéo ? Il y a des apps. Gestion de clients ? WhatsApp + e-mail. Prospection ? Réseaux sociaux. L&#x27;outil ne fait PAS l&#x27;entrepreneur : c&#x27;est le mindset qui fait la différence.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false" aria-controls="fq2">Ça marche vraiment depuis mon pays (Bénin, Togo, Côte d&#x27;Ivoire, Sénégal…) ?<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="acc-p" id="fq2"><div><p>ABSOLUMENT. Je suis BÉNINOIS, j&#x27;ai lancé mon business depuis Cotonou. Mes élèves viennent du Bénin, du Togo, du Burkina, du Cameroun, du Congo, du Sénégal, de Côte d&#x27;Ivoire… Le freelancing n&#x27;a PAS de frontières. Les clients sur Internet ne se soucient pas de savoir d&#x27;où tu viens : ils veulent savoir si tu peux RÉSOUDRE LEUR PROBLÈME.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false" aria-controls="fq3">Je suis DÉBUTANT, sans AUCUNE expérience. C&#x27;est pour moi ?<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="acc-p" id="fq3"><div><p>OUI, C&#x27;EST EXACTEMENT POUR TOI. Cette masterclass est conçue pour les gens qui partent de ZÉRO : zéro expérience, zéro compétence, zéro réseau. Je te montrerai exactement comment bosser avec ce que tu as DÉJÀ. Tout ce dont tu as besoin, c&#x27;est de la VOLONTÉ.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false" aria-controls="fq4">C&#x27;est pas une arnaque ? Pourquoi je devrais te faire confiance ?<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="acc-p" id="fq4"><div><p>Je comprends ta méfiance, Internet est rempli d&#x27;arnaques. Mais regarde : je montre mon VISAGE, je partage mes RÉSULTATS RÉELS (captures, témoignages), je suis ACTIF sur mes réseaux depuis des années et des centaines d&#x27;élèves témoignent de mes formations. Tu ne risques RIEN à t&#x27;inscrire : inscris-toi, participe, et JUGE par toi-même.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false" aria-controls="fq5">Combien de temps pour voir des résultats ?<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="acc-p" id="fq5"><div><p>Ça dépend de toi. Si tu appliques ce que je te montre IMMÉDIATEMENT après la masterclass, tu peux faire ta première vente en 7 à 30 jours. Certains de mes élèves l&#x27;ont fait en 1 semaine, d&#x27;autres en 1 mois. Tout dépend de ton NIVEAU D&#x27;ACTION. Je te donne la carte au trésor, à toi de creuser.</p></div></div></div><div class="acc-i"><button type="button" aria-expanded="false" aria-controls="fq6">Je suis trop vieux / trop jeune. C&#x27;est pour moi ?<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="M12 5v14" /></svg></button><div class="acc-p" id="fq6"><div><p>Si tu as entre 18 et 50 ans, tu es au bon endroit. J&#x27;ai formé des étudiants de 20 ans et des salariés de 40 ans en reconversion. L&#x27;âge n&#x27;est PAS une excuse : la seule chose qui compte, c&#x27;est ta VOLONTÉ DE RÉUSSIR.</p></div></div></div></div>
+</div></section>
+<section class="opts"><div class="w">
+ <div class="head"><p class="k">Deux options</p><h2 class="h2" style="margin-top:16px">Tu n'as que deux options <span class="lime">devant toi.</span></h2></div>
+ <div class="choice">
+  <button class="op op--1" type="button"><img src="../assets/clone/masterclass-yanel/061423c239e4.png" alt="" width="342" height="261"><div><small>OPTION 1</small><h3>Tu fermes cette page.</h3><p>Tu retournes sur Instagram scroller pendant 2 h. Tu continues ta vie comme avant. Dans 6 mois, tu seras au même endroit. Même galère. Mêmes frustrations.</p><span class="go">Je ferme la page</span></div></button>
+  <button class="op op--2" type="button" data-open="reg"><img src="../assets/clone/masterclass-yanel/1fd91f63f8c0.png" alt="" width="345" height="274"><div><small>OPTION 2</small><h3>Tu réserves ta place.</h3><p>Tu te présentes le 23 novembre. Tu obtiens tous mes secrets accumulés en trois ans dans le freelancing. Tu appliques. Et tu commences ENFIN à construire la vie que tu mérites.</p><span class="go">Je choisis l'option 2 <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></span></div></button>
+  <p class="op1-msg" hidden>Dommage… Dans 6 mois, tu seras au même endroit. Tu peux encore changer d'avis : l'option 2 est juste à côté.</p>
+ </div>
+</div></section>
+<section class="cd"><div class="w"><div class="box rv">
+ <h2>Décide-toi <span class="lime">vite !</span></h2><p class="sub">Les inscriptions se terminent dans exactement :</p>
+ <div class="timer" role="timer"><div><b>00</b><small>JOURS</small></div><div><b>00</b><small>HEURES</small></div><div><b>00</b><small>MIN</small></div><div><b>00</b><small>SEC</small></div></div>
+ <p class="ended" hidden>La session du 23 novembre 2025 a eu lieu. Inscris-toi pour être prévenu(e) de la prochaine.</p>
+ <div><button class="btn btn--lime" type="button" data-open="reg" data-magnet>Je sécurise ma place <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div>
+</div></div></section>
+</main>
+<footer class="ft"><div class="w"><nav><a href="#" data-demo="Page non incluse dans la démonstration.">Politique de confidentialité</a><a href="#" data-demo="Page non incluse dans la démonstration.">Conditions générales d'utilisation</a></nav>
+ <p style="margin:0">Ce site ne fait pas partie du site web de Facebook ou de Facebook Inc. En outre, ce site n'est PAS approuvé par Facebook de quelque manière que ce soit. FACEBOOK est une marque déposée de FACEBOOK, Inc.</p></div></footer>
+<div class="modal" id="reg" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="r-t"><div class="mb">
+ <button class="x" type="button" data-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button>
+ <div class="pre"><p class="k">Masterclass gratuite</p><h3 id="r-t">Réserve ta place pour le 23 novembre</h3></div>
+ <form class="fl" novalidate><label>Ton prénom<input id="r-name" autocomplete="given-name" placeholder="Prénom"></label><label>Ton adresse e-mail<input type="email" autocomplete="email" placeholder="ton@email.com"></label>
+  <label>Ton pays<select><option>Bénin</option><option>Togo</option><option>Côte d'Ivoire</option><option>Sénégal</option><option>Burkina Faso</option><option>Cameroun</option><option>Congo</option><option>Autre</option></select></label>
+  <button class="btn btn--lime" type="submit">Je réserve gratuitement <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button><small style="color:var(--mut)">Page de démonstration : aucune donnée n'est envoyée.</small></form>
+ <div class="done" role="status"><div class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg></div><h3 id="r-hi" style="margin:0 0 6px">Ta place est réservée !</h3><p>Sur le vrai site, le lien Zoom arrive par e-mail. Ajoute la date à ton calendrier pour ne pas l'oublier.</p><button class="btn btn--lime" type="button" id="ics"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18h6" /> <path d="M16 2v3" /> <path d="M19 15v6" /> <path d="M21 11.5V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h8.3" /> <path d="M3 9h18" /> <path d="M8 2v3" /></svg> Ajouter au calendrier</button></div>
+</div></div>
+<div class="modal lb" id="lb" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visionneuse des résultats"><div class="mb">
+ <button class="x" type="button" data-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button><img src="" alt=""><div class="cap"><span></span><div><button type="button" data-lp aria-label="Image précédente"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></svg></button><button type="button" data-ln aria-label="Image suivante"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></button></div></div>
+</div></div>
+<p class="tf-credit">Textes, preuves et photos : Yanel Dodoo. Réalisé par <a href="../index.html">Tunnel Forge</a>. Page de démonstration : les formulaires n’envoient rien.</p><div class="tfx-bar" role="navigation" aria-label="Tunnel Forge"><a href="../index.html#projets" aria-label="Retour au portfolio Tunnel Forge"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#1677FF"/><g transform="translate(14 11.5) scale(1.5)" fill="#fff"><rect x="2" y="2.5" width="20" height="4.6" rx="2.3"/><rect x="5.4" y="9.3" width="13.2" height="4.6" rx="2.3"/><rect x="8.8" y="16.1" width="6.4" height="4.6" rx="2.3"/></g></svg><span>Tunnel Forge</span></a><a class="r" href="../index.html#contact">Un projet similaire ?</a></div>
+<script src="../assets/vendor/gsap.min.js"></script><script src="../assets/vendor/ScrollTrigger.min.js"></script><script src="../assets/vendor/lenis.min.js"></script>
+<script>
+(()=>{const d=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,$=(s,c=d)=>c.querySelector(s),$$=(s,c=d)=>[...c.querySelectorAll(s)];
+window.TF={$,$$,RM};
+/* lissage du scroll */
+let lenis=null;if(!RM&&window.Lenis){lenis=new Lenis({duration:1.1,smoothWheel:true});if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}}
+TF.lenis=lenis;
+/* toast + formulaires de démonstration */
+const t=d.createElement('div');t.className='demo-toast';t.setAttribute('role','status');t.setAttribute('aria-live','polite');d.body.appendChild(t);
+TF.say=m=>{t.textContent=m;t.classList.add('on');clearTimeout(TF.say.k);TF.say.k=setTimeout(()=>t.classList.remove('on'),3000)};
+d.addEventListener('submit',e=>{const f=e.target;if(f.dataset.real)return;e.preventDefault();TF.say(f.dataset.msg||'Page de démonstration : ce formulaire n’envoie rien.')});
+$$('[data-demo]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();TF.say(a.dataset.demo||'Page de démonstration réalisée par Tunnel Forge.')}));
+/* menu mobile */
+const menuBtn=$('[data-menu-btn]'),menu=$('[data-menu]');
+const closeM=()=>{if(!menu)return;d.documentElement.classList.remove('menu-open');menuBtn&&menuBtn.setAttribute('aria-expanded','false');lenis&&lenis.start()};
+menuBtn&&menuBtn.addEventListener('click',()=>{const o=!d.documentElement.classList.contains('menu-open');d.documentElement.classList.toggle('menu-open',o);menuBtn.setAttribute('aria-expanded',o);lenis&&(o?lenis.stop():lenis.start())});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeM();$$('[data-modal].open').forEach(m=>TF.closeModal(m))}});
+/* ancres */
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length<2)return;const el=d.querySelector(id);if(!el)return;e.preventDefault();closeM();lenis?lenis.scrollTo(el,{offset:-80}):el.scrollIntoView({behavior:RM?'auto':'smooth'})}));
+/* en-tête au scroll */
+const hd=$('[data-header]');if(hd){const f=()=>hd.classList.toggle('scrolled',scrollY>20);addEventListener('scroll',f,{passive:true});f()}
+/* lien actif */
+const nl=$$('[data-nav] a[href^="#"]');if(nl.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)nl.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});nl.forEach(a=>{const s=d.querySelector(a.getAttribute('href'));s&&io.observe(s)})}
+/* apparitions */
+const rv=$$('.rv');if(RM||!('IntersectionObserver' in window))rv.forEach(n=>n.classList.add('in'));else{const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -7% 0px',threshold:.05});rv.forEach(n=>io.observe(n))}
+/* onglets [data-tabs] > [role=tab] + [role=tabpanel] */
+$$('[data-tabs]').forEach(w=>{const tabs=$$('[role=tab]',w),ps=$$('[role=tabpanel]',w);let auto=+w.dataset.auto||0,cur=0,tm;
+ const sel=(i,f)=>{cur=(i+tabs.length)%tabs.length;tabs.forEach((x,k)=>{x.setAttribute('aria-selected',k===cur);x.tabIndex=k===cur?0:-1});ps.forEach((p,k)=>{p.hidden=k!==cur;if(k===cur){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter')}});f&&tabs[cur].focus();w.style.setProperty('--tab',cur)};
+ tabs.forEach((x,i)=>{x.addEventListener('click',()=>{sel(i);auto=0;clearInterval(tm)});x.addEventListener('keydown',e=>{const k=e.key;let n=null;if(k==='ArrowRight'||k==='ArrowDown')n=cur+1;if(k==='ArrowLeft'||k==='ArrowUp')n=cur-1;if(k==='Home')n=0;if(k==='End')n=tabs.length-1;if(n!==null){e.preventDefault();auto=0;clearInterval(tm);sel(n,true)}})});
+ if(auto&&!RM){tm=setInterval(()=>{if(!d.hidden&&w.getBoundingClientRect().top<innerHeight)sel(cur+1)},auto)}});
+/* accordéons [data-acc] .acc-i > button + .acc-p */
+$$('[data-acc]').forEach(w=>{$$('.acc-i',w).forEach(it=>{const b=$('button',it);b.addEventListener('click',()=>{const o=!it.classList.contains('open');if(!w.hasAttribute('data-multi'))$$('.acc-i',w).forEach(x=>{x.classList.remove('open');$('button',x).setAttribute('aria-expanded','false')});it.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})})});
+/* carrousels [data-carousel] : piste défilable + boutons prev/next + points */
+$$('[data-carousel]').forEach(w=>{const tr=$('[data-track]',w),pv=$('[data-prev]',w),nx=$('[data-next]',w);if(!tr)return;const step=()=>{const c=tr.children[0];return c?c.getBoundingClientRect().width+parseFloat(getComputedStyle(tr).columnGap||getComputedStyle(tr).gap||0):300};
+ pv&&pv.addEventListener('click',()=>tr.scrollBy({left:-step(),behavior:RM?'auto':'smooth'}));nx&&nx.addEventListener('click',()=>tr.scrollBy({left:step(),behavior:RM?'auto':'smooth'}));
+ let down=false,sx=0,sl=0;tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=tr.scrollLeft;tr.classList.add('drag')});addEventListener('pointerup',()=>{down=false;tr.classList.remove('drag')});tr.addEventListener('pointermove',e=>{if(down){tr.scrollLeft=sl-(e.clientX-sx)}});
+ const upd=()=>{pv&&(pv.disabled=tr.scrollLeft<4);nx&&(nx.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)};tr.addEventListener('scroll',upd,{passive:true});upd();
+ if(w.dataset.auto&&!RM){setInterval(()=>{if(d.hidden||w.matches(':hover'))return;if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)tr.scrollTo({left:0,behavior:'smooth'});else tr.scrollBy({left:step(),behavior:'smooth'})},+w.dataset.auto)}});
+/* compteurs [data-count] */
+const cs=$$('[data-count]');if(cs.length&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);const el=en.target,end=+el.dataset.count,pre=el.dataset.pre||'',suf=el.dataset.suf||'';if(RM){el.textContent=pre+end.toLocaleString('fr-FR').replace(/\u202f/g,' ')+suf;return}const t0=performance.now(),D=1600;const s=n=>{const p=Math.min(1,(n-t0)/D),v=Math.round(end*(1-Math.pow(1-p,4)));el.textContent=pre+v.toLocaleString('fr-FR').replace(/\u202f/g,' ')+suf;p<1&&requestAnimationFrame(s)};requestAnimationFrame(s)}),{threshold:.5});cs.forEach(n=>io.observe(n))}
+/* modales [data-modal] ouvertes par [data-open="id"] */
+TF.openModal=m=>{m.classList.add('open');m.setAttribute('aria-hidden','false');lenis&&lenis.stop();const f=m.querySelector('button,input,a');f&&setTimeout(()=>f.focus(),50)};
+TF.closeModal=m=>{m.classList.remove('open');m.setAttribute('aria-hidden','true');lenis&&lenis.start()};
+$$('[data-open]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const m=d.getElementById(b.dataset.open);m&&TF.openModal(m);b.dataset.payload&&m&&m.dispatchEvent(new CustomEvent('payload',{detail:b.dataset.payload}))}));
+$$('[data-modal]').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-close]'))TF.closeModal(m)})});
+/* spotlight [data-spot] */
+if(matchMedia('(hover:hover)').matches)$$('[data-spot]').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+/* magnétique [data-magnet] */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM)$$('[data-magnet]').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+})();
+</script><script>
+(()=>{const {$, $$, RM}=TF;const EV=new Date('2025-11-23T20:00:00+01:00');
+if(window.gsap&&!RM){gsap.from('.hero .an',{y:36,opacity:0,duration:.9,stagger:.08,ease:'power3.out',delay:.05});
+ gsap.from('.pass',{y:60,rotate:innerWidth<640?0:8,opacity:0,duration:1.2,ease:'expo.out',delay:.25});}
+/* « 16 ans. Banni. 10 000 €. » mot par mot */
+const b3=$$('.big3 span');if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){b3.forEach((s,i)=>setTimeout(()=>s.classList.add('on'),RM?0:i*420));io.disconnect()}}),{threshold:.6});io.observe($('.big3'))}else b3.forEach(s=>s.classList.add('on'));
+/* tableau des départs : lettres qui défilent */
+const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZÉ ';
+$$('.flap [data-word]').forEach((el,ri)=>{const w=el.dataset.word.toUpperCase();el.innerHTML=[...w].map(()=>'<span>&nbsp;</span>').join('');const sp=[...el.children];
+ const run=()=>{sp.forEach((s,i)=>{let n=0;const tgt=w[i]===' '?'\u00a0':w[i];const max=RM?0:6+Math.floor(Math.random()*8)+i;const t=setInterval(()=>{if(n>=max){s.textContent=tgt;clearInterval(t)}else s.textContent=AL[Math.floor(Math.random()*AL.length)];n++},45)})};
+ const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(run,ri*140);io.disconnect()}},{threshold:.3});io.observe(el)});
+/* checklist « au moins 2 » */
+const cbs=$$('.cb'),mt=$('.meter'),out=$('b',mt),bar=$('.bar i',mt),msg=$('p',mt);
+const MSG=['Coche les situations dans lesquelles tu te reconnais.','Encore une, et tu sauras.','Cette masterclass est pour TOI. Réserve ta place.'];
+const upd=()=>{const n=cbs.filter(c=>c.getAttribute('aria-pressed')==='true').length;out.textContent=n+' / '+cbs.length;bar.style.width=n/cbs.length*100+'%';msg.textContent=MSG[Math.min(n,2)];mt.classList.toggle('ok',n>=2)};
+cbs.forEach(c=>c.addEventListener('click',()=>{c.setAttribute('aria-pressed',c.getAttribute('aria-pressed')==='true'?'false':'true');upd()}));upd();
+/* option 1 */
+$('.op--1').addEventListener('click',()=>{const m=$('.op1-msg');m.hidden=false;m.animate?.([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})});
+/* décompte jusqu'à la session (affiche honnêtement si elle est passée) */
+const tm=$('.timer'),en=$('.ended');const tick=()=>{const d=EV-Date.now();if(d<=0){tm.hidden=true;en.hidden=false;$('.cd .sub').textContent='Les inscriptions pour cette session sont closes.';return}const s=Math.floor(d/1000);[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60].forEach((v,i)=>tm.children[i].querySelector('b').textContent=String(v).padStart(2,'0'));setTimeout(tick,1000)};tick();
+/* inscription : succès + ajout au calendrier (.ics réel) */
+$$('#reg form').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();const n=$('#r-name').value.trim();$('#r-hi').textContent=(n?n+', ta':'Ta')+' place est réservée !';$('#reg .mb').classList.add('ok')},true));
+$('#ics').addEventListener('click',()=>{const z=d=>d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');const e2=new Date(EV.getTime()+2*3600e3);
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Tunnel Forge//Demo//FR','BEGIN:VEVENT','UID:yanel-masterclass@demo','DTSTAMP:'+z(new Date()),'DTSTART:'+z(EV),'DTEND:'+z(e2),'SUMMARY:Masterclass gratuite — Yanel Dodoo','DESCRIPTION:Masterclass live 100 % gratuite (page de démonstration).','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='masterclass-yanel.ics';document.body.appendChild(a);a.click();a.remove();TF.say('Fichier calendrier téléchargé.')});
+$$('[data-open="reg"]').forEach(b=>b.addEventListener('click',()=>$('#reg .mb').classList.remove('ok')));
+/* visionneuse des preuves */
+const lb=$('#lb'),pfs=$$('.pf');let cur=0;const show=i=>{cur=(i+pfs.length)%pfs.length;const p=pfs[cur];$('img',lb).src=p.querySelector('img').src;$('img',lb).alt=p.dataset.cap;$('.cap span',lb).textContent=p.dataset.cap+' · '+(cur+1)+' / '+pfs.length};
+pfs.forEach((p,i)=>p.addEventListener('click',()=>{show(i);TF.openModal(lb)}));
+$('[data-lp]',lb).addEventListener('click',()=>show(cur-1));$('[data-ln]',lb).addEventListener('click',()=>show(cur+1));
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+})();
+</script></body></html>
