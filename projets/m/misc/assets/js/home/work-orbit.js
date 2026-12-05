@@ -493,7 +493,7 @@ function init() {
     try { canvas.releasePointerCapture(e.pointerId); } catch (err) { /* already released */ }
     if (moved < 6) {
       const hit = pick();
-      if (hit) { window.location.href = items[hit.userData.index].href; return; }
+      if (hit) { (window.TFTouchNav ? window.TFTouchNav(items[hit.userData.index].href) : void 0); return; }
     }
     // carry a flick a little further, then settle on a screen
     if (performance.now() - lastT < 90) dragTarget += vel * 10;

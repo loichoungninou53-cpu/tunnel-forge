@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closera — Votre équipe commerciale, sans salaires fixes · Tunnel Forge</title>
+<meta name="description" content="Closera : recrutez et pilotez des closers rémunérés à la commission. Tunnel de vente conçu par Tunnel Forge.">
+<meta name="theme-color" content="#030712">
+<link rel="icon" href="../assets/img/p/closera/fav.svg">
+<style>
+@font-face{font-family:Jak;src:url(../assets/fonts/jakarta.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--bg:#02050d;--bg2:#050b1a;--card:rgba(120,170,255,.045);--line:rgba(140,180,255,.12);--line2:rgba(120,190,255,.28);--fg:#eef4ff;--mut:#8fa3c4;--b1:#1d6bff;--b2:#38bdf8;--b3:#0a2a6b;--glow:rgba(40,130,255,.55)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--fg);font:16px/1.6 Jak,system-ui,sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+.grad{background:linear-gradient(180deg,#fff 10%,#a9c8ff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mut{color:var(--mut)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;border:1px solid var(--line2);background:rgba(30,90,200,.12);font-size:12.5px;font-weight:600;color:#cfe0ff;backdrop-filter:blur(8px)}
+.chip{display:inline-grid;place-items:center;width:.95em;height:.95em;border-radius:.24em;background:linear-gradient(150deg,#fff,#cfe0ff);color:#0a2a6b;vertical-align:-.08em;margin:0 .12em;box-shadow:0 8px 30px -6px var(--glow);transform:rotate(-6deg)}
+.chip svg{width:.6em;height:.6em}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s;isolation:isolate;overflow:hidden;white-space:nowrap}
+.btn--w{background:#fff;color:#04112b;box-shadow:0 10px 30px -10px rgba(255,255,255,.5)}
+.btn--b{background:linear-gradient(180deg,#2f80ff,#1452d6);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.14) inset,0 12px 34px -10px var(--glow)}
+.btn--g{border:1px solid var(--line2);background:rgba(255,255,255,.03)}
+.btn:hover{transform:translateY(-2px)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s;z-index:-1}
+.btn:hover::after{transform:translateX(120%)}
+.btn i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#04112b;color:#fff}
+.btn--b i{background:#fff;color:#1452d6}
+.btn svg{width:14px;height:14px}
+/* nav */
+.nav{position:fixed;top:14px;left:0;right:0;z-index:50}
+.nav__in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 20px;border-radius:18px;border:1px solid var(--line);background:rgba(4,10,24,.55);backdrop-filter:blur(16px) saturate(1.4);transition:background .3s}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.03em}
+.logo b{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:linear-gradient(150deg,#38bdf8,#1d4ed8);box-shadow:0 6px 20px -4px var(--glow)}
+.logo svg{width:16px;height:16px}
+.nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:#b9c8e2}
+.nav ul a:hover{color:#fff}
+.nav__r{display:flex;gap:10px;align-items:center;font-size:14px}
+.nav__r .btn{padding:9px 16px;font-size:13.5px}
+.burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid var(--line2)}
+.burger span{display:block;width:16px;height:1.6px;background:#fff;margin:4px auto;transition:transform .3s}
+/* hero */
+.hero{position:relative;padding:150px 0 0;text-align:center}
+.hero__bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero__bg::before{content:"";position:absolute;left:50%;top:-30%;width:1400px;height:1100px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(29,107,255,.42),rgba(10,42,107,.25) 45%,transparent 72%)}
+.hero__bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(140,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,255,.06) 1px,transparent 1px);background-size:64px 64px;mask:radial-gradient(60% 55% at 50% 30%,#000,transparent)}
+.hero h1{font-size:clamp(40px,6.4vw,82px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:22px auto 18px;max-width:14ch}
+.hero h1 .l2{color:#9fb3d6;font-weight:600}
+.hero p.lead{max-width:540px;margin:0 auto 28px;color:var(--mut);font-size:17px}
+.hero__cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.stage{position:relative;margin:56px auto 0;width:min(1060px,100% - 40px)}
+.stage__tag{position:absolute;left:50%;top:-24px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;background:rgba(6,14,32,.85);border:1px solid var(--line2);backdrop-filter:blur(10px);font-size:13px;text-align:left;line-height:1.2;white-space:nowrap}
+.stage__tag img{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.stage__tag small{display:block;color:var(--mut);font-size:11px}
+.frame{position:relative;border-radius:26px;padding:1px;background:linear-gradient(180deg,rgba(120,190,255,.6),rgba(30,90,220,.2) 40%,rgba(120,190,255,.5));box-shadow:0 40px 120px -30px rgba(29,107,255,.6),0 0 0 8px rgba(29,107,255,.06)}
+.frame__in{position:relative;border-radius:25px;overflow:hidden;aspect-ratio:16/8.4;background:#030a1c}
+.frame__in img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.frame.is-play .frame__in img{transform:scale(1.14)}
+.frame__in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(2,5,13,.85)),radial-gradient(60% 90% at 50% 100%,rgba(29,107,255,.35),transparent)}
+.play{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);transition:transform .3s,opacity .3s}
+.play::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:1px solid rgba(255,255,255,.25);animation:ring 2.4s infinite}
+.play svg{width:26px;height:26px;margin-left:4px}
+.play:hover{transform:translate(-50%,-50%) scale(1.08)}
+.frame.is-play .play{opacity:0;pointer-events:none}
+@keyframes ring{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.subs{position:absolute;left:50%;bottom:28px;z-index:2;transform:translateX(-50%);max-width:80%;padding:10px 16px;border-radius:12px;background:rgba(0,0,0,.6);font-weight:700;font-size:clamp(14px,1.6vw,19px);opacity:0;transition:opacity .3s}
+.frame.is-play .subs{opacity:1}
+.frame__bar{position:absolute;left:24px;right:24px;bottom:14px;height:3px;border-radius:3px;background:rgba(255,255,255,.15);z-index:2;overflow:hidden}
+.frame__bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#38bdf8,#fff)}
+.stage__glow{position:absolute;left:-6%;right:-6%;bottom:-60px;height:180px;background:radial-gradient(50% 60% at 50% 0,rgba(56,189,248,.55),transparent 70%);filter:blur(10px);z-index:-1}
+.logos{padding:70px 0 30px;overflow:hidden;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.logos__t{display:flex;gap:72px;width:max-content;animation:mq 28s linear infinite;align-items:center;color:#7d8fb0;font-weight:800;font-size:22px;letter-spacing:-.02em}
+.logos__t span{display:flex;align-items:center;gap:8px;opacity:.75}
+.logos__t svg{width:22px;height:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* sections */
+.sec{position:relative;padding:120px 0}
+.sh{text-align:center;max-width:720px;margin:0 auto 56px}
+.sh h2{font-size:clamp(34px,4.8vw,58px);line-height:1.04;letter-spacing:-.04em;font-weight:700;margin:16px 0 14px}
+.sh h2 .l2{color:#9fb3d6;font-weight:600}
+.sh p{color:var(--mut);font-size:16.5px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
+.how::after{content:"";position:absolute;left:50%;bottom:-170px;width:420px;height:300px;transform:translateX(-50%);background:conic-gradient(from 180deg at 50% 0,transparent 160deg,rgba(56,189,248,.5) 180deg,transparent 200deg);filter:blur(14px);pointer-events:none;animation:beam 5s ease-in-out infinite}
+@keyframes beam{50%{opacity:.45}}
+.card{position:relative;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(40,90,190,.12),rgba(10,20,45,.4));padding:16px 16px 22px;overflow:hidden;isolation:isolate;transition:border-color .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),rgba(56,140,255,.22),transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.card:hover::before{opacity:1}
+.viz{height:210px;border-radius:16px;background:radial-gradient(80% 90% at 50% 100%,rgba(29,107,255,.32),rgba(4,12,30,.6));border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:18px}
+.card h3{font-size:17px;letter-spacing:-.02em;margin:0 6px 6px}
+.card p{font-size:14px;color:var(--mut);margin:0 6px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:9}
+.ring .bgc{stroke:rgba(120,170,255,.14)}
+.ring .fgc{stroke:url(#rg);stroke-linecap:round;stroke-dasharray:339;stroke-dashoffset:339;filter:drop-shadow(0 0 8px rgba(56,189,248,.8))}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:30px;font-weight:800;letter-spacing:-.04em}
+.srch{position:absolute;bottom:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(4,10,24,.8);border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.srch i{width:20px;height:20px;border-radius:6px;background:#1d6bff;display:grid;place-items:center}
+.srch svg{width:11px;height:11px}
+.orb{position:relative;width:170px;height:170px}
+.orb>span{position:absolute;inset:0;border:1px dashed rgba(120,190,255,.25);border-radius:50%;animation:spin 18s linear infinite}
+.orb>span:nth-child(2){inset:30px;animation-direction:reverse;animation-duration:12s}
+.orb em{position:absolute;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(10,24,56,.95);border:1px solid var(--line2);font-style:normal}
+.orb em svg{width:18px;height:18px;color:#9cc8ff}
+.orb>span>em:nth-child(1){top:-19px;left:calc(50% - 19px)}.orb>span>em:nth-child(2){bottom:-19px;left:calc(50% - 19px)}.orb>span>em:nth-child(3){left:-19px;top:calc(50% - 19px)}
+.orb__c{position:absolute;inset:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(150deg,#38bdf8,#1d4ed8);box-shadow:0 0 40px var(--glow)}
+.orb__c svg{width:24px;height:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog{width:78%}
+.prog__row{display:flex;gap:8px;margin-bottom:12px}
+.prog__row span{flex:1;height:44px;border-radius:10px;background:rgba(120,170,255,.08);border:1px solid var(--line)}
+.prog__row span:nth-child(2){background:rgba(29,107,255,.25)}
+.prog__lab{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-bottom:6px}
+.prog__bar{height:8px;border-radius:8px;background:rgba(120,170,255,.12);overflow:hidden}
+.prog__bar i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#1d6bff,#38bdf8);box-shadow:0 0 12px #38bdf8}
+/* reps */
+.reps{display:grid;gap:16px;max-width:980px;margin:0 auto}
+.rep{display:grid;grid-template-columns:150px 1fr 1.25fr;gap:24px;align-items:start;padding:16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(29,107,255,.08),rgba(4,10,24,.5));position:relative;overflow:hidden;transition:border-color .3s,transform .4s cubic-bezier(.22,1,.36,1)}
+.rep::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(140,200,255,.12),transparent);transform:skewX(-18deg);transition:left .9s}
+.rep:hover{border-color:var(--line2);transform:translateY(-3px)}
+.rep:hover::after{left:120%}
+.rep img{width:150px;height:150px;border-radius:14px;object-fit:cover}
+.rep h3{font-size:22px;letter-spacing:-.03em;margin:4px 0 4px}
+.rep__k{font-size:12.5px;color:var(--mut);margin-bottom:12px}
+.rep ul{list-style:none;display:grid;gap:7px;font-size:13.5px;color:#c6d4ee}
+.rep li{display:flex;gap:9px;align-items:center}
+.rep li svg{width:15px;height:15px;color:#5fb2ff;flex:none}
+.rep__d{font-size:14px;color:var(--mut);margin-top:4px}
+.rep__b{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.rep__b .btn{padding:9px 14px;font-size:13px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#7ff0b4;background:rgba(40,200,120,.1);border:1px solid rgba(40,200,120,.25);padding:3px 9px;border-radius:99px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
+/* pricing */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+.toggle{display:inline-flex;padding:4px;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.03);margin:0 auto 34px;position:relative}
+.toggle button{position:relative;z-index:1;padding:7px 18px;border-radius:99px;font-size:13.5px;font-weight:700;color:#b9c8e2;transition:color .3s}
+.toggle button[aria-pressed=true]{color:#04112b}
+.toggle i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:99px;background:#fff;transition:transform .4s cubic-bezier(.22,1,.36,1),width .4s}
+.toggle small{font-size:10.5px;color:#34d399;margin-left:4px}
+.toggle button[aria-pressed=true] small{color:#0a7a4a}
+.plan{border-radius:24px;padding:28px;border:1px solid var(--line2);background:radial-gradient(120% 80% at 0 0,rgba(29,107,255,.3),transparent 60%),linear-gradient(180deg,rgba(10,24,56,.9),rgba(4,10,24,.9));position:relative;overflow:hidden}
+.plan::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#38bdf8 85%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 5s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rot{to{--a:360deg}}
+.plan small{font-size:13px;color:var(--mut)}
+.plan .amt{display:flex;align-items:baseline;gap:6px;margin:6px 0 20px}
+.plan .amt b{font-size:58px;letter-spacing:-.05em;line-height:1}
+.plan ul{list-style:none;display:grid;gap:10px;font-size:14px;margin-bottom:24px}
+.plan li{display:flex;gap:10px;align-items:flex-start;color:#d4e0f5}
+.plan li svg{width:17px;height:17px;flex:none;color:#38bdf8;margin-top:2px}
+.vcard{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:340px;background:#030a1c;cursor:pointer}
+.vcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,1,.36,1)}
+.vcard:hover img{transform:scale(1.05)}
+.vcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,5,13,.1),rgba(2,5,13,.92) 75%)}
+.vcard__b{position:absolute;left:0;right:0;bottom:0;padding:22px;z-index:1}
+.vcard__b q{display:block;font-size:15px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.who{display:flex;align-items:center;gap:10px;font-size:13px}
+.who img{position:static;width:34px;height:34px;border-radius:50%;object-fit:cover}
+.who small{display:block;color:var(--mut);font-size:11.5px}
+.vplay{position:absolute;top:18px;left:18px;z-index:1;width:46px;height:46px;border-radius:50%;background:#fff;color:#04112b;display:grid;place-items:center}
+.vplay svg{width:16px;height:16px;margin-left:2px}
+/* testimonials */
+.tst{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 20px;scrollbar-width:none;cursor:grab}
+.tst::-webkit-scrollbar{display:none}
+.tst .vcard{flex:0 0 min(340px,82vw);scroll-snap-align:center;min-height:400px}
+.tst__nav{display:flex;justify-content:center;gap:10px;margin-top:18px}
+.tst__nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:background .3s}
+.tst__nav button:hover{background:rgba(29,107,255,.25)}
+.tst__nav svg{width:16px;height:16px}
+/* faq */
+.faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.faq details{border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(29,107,255,.08),rgba(4,10,24,.5));transition:border-color .3s}
+.faq details[open]{border-color:var(--line2)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;font-weight:700;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line2);transition:transform .35s cubic-bezier(.22,1,.36,1),background .3s}
+.faq details[open] summary i{transform:rotate(45deg);background:#1d6bff}
+.faq summary svg{width:14px;height:14px}
+.faq .ans{padding:0 20px 18px;color:var(--mut);font-size:14.5px}
+/* final cta + footer */
+.fin{position:relative;text-align:center;padding:120px 0 0;overflow:hidden}
+.fin__beam{position:absolute;left:50%;bottom:0;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(40% 70% at 50% 100%,rgba(56,189,248,.65),rgba(29,107,255,.25) 50%,transparent 75%);pointer-events:none}
+.fin__beam::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:340px;background:linear-gradient(0deg,#fff,transparent);box-shadow:0 0 30px 6px rgba(120,200,255,.8);transform:translateX(-50%)}
+.foot{position:relative;margin:80px auto 30px;width:min(1080px,100% - 40px);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;padding:30px;border-radius:24px;border:1px solid var(--line2);background:rgba(4,12,30,.75);backdrop-filter:blur(14px);text-align:left;font-size:14px}
+.foot ul{list-style:none;display:grid;gap:8px;color:var(--mut)}
+.foot ul a:hover{color:#fff}
+.credit{text-align:center;font-size:12.5px;color:#5e7090;padding:0 0 30px;position:relative}
+.credit a{color:#8fb8ff}
+/* funnel modal */
+.mod{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(1,4,12,.7);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.mod.on{opacity:1;pointer-events:auto}
+.mod__box{width:min(520px,100%);max-height:92vh;overflow:auto;border-radius:24px;border:1px solid var(--line2);background:linear-gradient(180deg,#071433,#030915);padding:26px;transform:translateY(20px) scale(.97);transition:transform .45s cubic-bezier(.22,1,.36,1);position:relative}
+.mod.on .mod__box{transform:none}
+.mod__x{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);font-size:18px}
+.steps{display:flex;gap:6px;margin:4px 40px 22px 0}
+.steps i{flex:1;height:4px;border-radius:4px;background:rgba(120,170,255,.15);overflow:hidden}
+.steps i::after{content:"";display:block;height:100%;width:0;background:linear-gradient(90deg,#1d6bff,#38bdf8);transition:width .5s cubic-bezier(.22,1,.36,1)}
+.steps i.on::after{width:100%}
+.stp{display:none}.stp.on{display:block;animation:fin .45s cubic-bezier(.22,1,.36,1)}
+@keyframes fin{from{opacity:0;transform:translateX(16px)}}
+.stp h3{font-size:22px;letter-spacing:-.03em;margin-bottom:6px}
+.stp p{color:var(--mut);font-size:14px;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.opt{padding:14px;border-radius:14px;border:1px solid var(--line2);text-align:left;font-size:14px;font-weight:600;transition:background .25s,border-color .25s}
+.opt[aria-pressed=true]{background:rgba(29,107,255,.25);border-color:#38bdf8}
+.fld{display:grid;gap:6px;margin-bottom:14px;font-size:13px;color:#b9c8e2}
+.fld input,.fld select{padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:#fff;font:inherit;font-size:15px}
+.fld input:focus{outline:2px solid #1d6bff;outline-offset:1px}
+input[type=range]{accent-color:#1d6bff;width:100%}
+.rng{display:flex;justify-content:space-between;font-weight:800;font-size:20px;margin-bottom:6px}
+.stp__b{display:flex;justify-content:space-between;gap:10px}
+.done{text-align:center}
+.done .ok{width:72px;height:72px;margin:6px auto 16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#38bdf8,#1d4ed8);box-shadow:0 0 40px var(--glow)}
+.done .ok svg{width:30px;height:30px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.slots button{padding:10px;border-radius:10px;border:1px solid var(--line2);font-size:13px;font-weight:700}
+.slots button[aria-pressed=true]{background:#1d6bff;border-color:#1d6bff}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px)}
+.no-js .rv,.still .rv{opacity:1;transform:none}
+@media (max-width:900px){
+  .nav ul,.nav__r .lnk{display:none}.burger{display:block}
+  .nav.open ul{display:grid;position:absolute;top:70px;left:20px;right:20px;padding:20px;border-radius:18px;background:rgba(4,10,24,.96);border:1px solid var(--line2);gap:16px}
+  .how,.price{grid-template-columns:1fr}
+  .rep{grid-template-columns:96px 1fr;gap:16px}
+  .rep img{width:96px;height:96px}
+  .rep__c{grid-column:1/-1}
+  .foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}
+  .sec{padding:84px 0}
+  .hero{padding-top:124px}
+  .frame__in{aspect-ratio:4/3.4}
+  .stage__tag{font-size:12px}
+}
+@media (max-width:520px){.opts{grid-template-columns:1fr}.nav__r .btn{display:none}.slots{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+html{overflow-x:clip}
+</style>
+<script src="../assets/js/tf-touch.js?v=1796460612" data-cfg='{"acc": "#1d6bff", "acc2": "#38bdf8"}'></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#1d6bff"/></linearGradient>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+<symbol id="trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="team" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 13.6c2.3.2 3.9 1.7 4.5 4.4"/></g></symbol>
+<symbol id="zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></g></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></g></symbol>
+<symbol id="search" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></g></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="w nav__in">
+  <a class="logo" href="#top"><b><svg viewBox="0 0 24 24"><use href="#trend"/></svg></b>Closera</a>
+  <ul><li><a href="#avis">Témoignages</a></li><li><a href="#process">Le process</a></li><li><a href="#profils">Profils</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <div class="nav__r"><a class="lnk" href="#tarif">Connexion</a><button class="btn btn--w" data-open>Commencer</button><button class="burger" aria-label="Menu"><span></span><span></span></button></div>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero__bg"></div>
+  <div class="w">
+    <span class="pill rv">Bienvenue chez Closera</span>
+    <h1 class="rv"><span class="grad">Développez votre équipe commerciale</span> <span class="l2">sans <span class="chip"><svg viewBox="0 0 24 24"><use href="#trend"/></svg></span> salaires fixes</span></h1>
+    <p class="lead rv">Recrutez, formez et pilotez des closers experts, rémunérés uniquement à la commission. Vous ne payez que les ventes conclues.</p>
+    <div class="hero__cta rv"><button class="btn btn--w mag" data-open>Démarrer maintenant <i><svg><use href="#arr"/></svg></i></button><a class="btn btn--g" href="#process">Voir comment ça marche</a></div>
+  </div>
+  <div class="stage rv">
+    <div class="stage__tag"><img src="../assets/img/p/closera/hero.webp" alt="" style="object-position:58% 20%"><span><b>Luc Alexandre</b><small>Fondateur de Closera</small></span></div>
+    <div class="frame" id="frame"><div class="frame__in">
+      <img src="../assets/img/p/closera/hero.webp" alt="Le fondateur de Closera présente la méthode en vidéo, dans son studio" width="1600" height="893">
+      <button class="play" aria-label="Lire la présentation"><svg><use href="#play"/></svg></button>
+      <div class="subs" aria-live="polite"></div>
+      <div class="frame__bar"><i></i></div>
+    </div></div>
+    <div class="stage__glow"></div>
+  </div>
+  <div class="logos" aria-label="Ils recrutent avec Closera"><div class="logos__t">
+    <span><svg viewBox="0 0 24 24"><use href="#zap"/></svg>nordik</span><span>Bamboo&amp;Co</span><span><svg viewBox="0 0 24 24"><use href="#star"/></svg>KAORI</span><span>vertex</span><span><svg viewBox="0 0 24 24"><use href="#team"/></svg>Hélios</span><span>Mbolo.</span>
+    <span><svg viewBox="0 0 24 24"><use href="#zap"/></svg>nordik</span><span>Bamboo&amp;Co</span><span><svg viewBox="0 0 24 24"><use href="#star"/></svg>KAORI</span><span>vertex</span><span><svg viewBox="0 0 24 24"><use href="#team"/></svg>Hélios</span><span>Mbolo.</span>
+  </div></div>
+</section>
+
+<section class="sec" id="process">
+  <div class="w">
+    <div class="sh"><span class="pill rv">Le process</span><h2 class="rv"><span class="grad">Recruter avec Closera,</span> <span class="l2">c'est <span class="chip"><svg viewBox="0 0 24 24"><use href="#zap"/></svg></span> simple</span></h2><p class="rv">Closera trouve, forme et suit vos commerciaux à la commission. Vous gardez la main sur ceux qui vous représentent.</p></div>
+    <div class="how">
+      <article class="card rv"><div class="viz"><div class="ring" data-ring="96"><svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="54"/><circle class="fgc" cx="60" cy="60" r="54"/></svg><b><span data-n="96">0</span>%</b></div><div class="srch"><span>Closer B2B, SaaS, français…</span><i><svg><use href="#search"/></svg></i></div></div><h3>Publiez une offre ou cherchez</h3><p>Décrivez votre offre : nous vous proposons des profils déjà vérifiés, avec un score de compatibilité.</p></article>
+      <article class="card rv"><div class="viz"><div class="orb"><span><em><svg><use href="#chat"/></svg></em><em><svg><use href="#star"/></svg></em><em><svg><use href="#cal"/></svg></em></span><span></span><div class="orb__c"><svg><use href="#team"/></svg></div></div></div><h3>Lancez votre équipe</h3><p>Scripts, objections, CRM : vos closers démarrent avec un process clair et des objectifs partagés.</p></article>
+      <article class="card rv"><div class="viz"><div class="prog"><div class="prog__row"><span></span><span></span><span></span></div><div class="prog__lab"><span>Formation produit</span><b data-n="82">0</b></div><div class="prog__bar"><i data-w="82"></i></div></div></div><h3>Formez avec du contenu</h3><p>Modules vidéo, appels enregistrés et suivi des progrès pour faire monter l'équipe en compétence.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="profils">
+  <div class="w">
+    <div class="sh"><span class="pill rv">Profils disponibles</span><h2 class="rv"><span class="grad">Construisez votre</span> <span class="l2">équipe <span class="chip"><svg viewBox="0 0 24 24"><use href="#team"/></svg></span> de rêve</span></h2><p class="rv">Des closers à la commission, prêts en moins d'une semaine : rapides, vérifiés, opérationnels.</p></div>
+    <div class="reps">
+      <article class="rep rv"><img src="../assets/img/p/closera/rep1.webp" alt="Portrait de Sophie Lin" loading="lazy"><div><span class="badge">Disponible</span><h3>Sophie Lin</h3><p class="rep__k">Commission 20 % · Panier moyen 2 500 €</p><ul><li><svg><use href="#star"/></svg>4,9 (31 avis)</li><li><svg><use href="#pin"/></svg>Lyon · Télétravail</li><li><svg><use href="#chat"/></svg>Français, anglais</li><li><svg><use href="#zap"/></svg>Closing téléphonique</li></ul></div><div class="rep__c"><p class="rep__d">Spécialiste des ventes à forte valeur : écoute active, gestion des objections et relances structurées. Cinq ans dans la formation en ligne et le coaching B2B.</p><div class="rep__b"><button class="btn btn--g">Voir le profil</button><button class="btn btn--b" data-open>Planifier un entretien</button></div></div></article>
+      <article class="rep rv"><img src="../assets/img/p/closera/rep2.webp" alt="Portrait d'Amir Haddad" loading="lazy"><div><span class="badge">Disponible</span><h3>Amir Haddad</h3><p class="rep__k">Commission 18 % · SaaS et services</p><ul><li><svg><use href="#star"/></svg>4,8 (24 avis)</li><li><svg><use href="#pin"/></svg>Bruxelles · Télétravail</li><li><svg><use href="#chat"/></svg>Français, arabe, anglais</li><li><svg><use href="#zap"/></svg>Démo et closing</li></ul></div><div class="rep__c"><p class="rep__d">Ancien account executive dans le SaaS. Démonstrations claires, cycles de vente courts et un vrai sens du suivi après signature.</p><div class="rep__b"><button class="btn btn--g">Voir le profil</button><button class="btn btn--b" data-open>Planifier un entretien</button></div></div></article>
+      <article class="rep rv"><img src="../assets/img/p/closera/rep3.webp" alt="Portrait de Kwame Mensah" loading="lazy"><div><span class="badge">Disponible</span><h3>Kwame Mensah</h3><p class="rep__k">Commission 15 % · Coaching et immobilier</p><ul><li><svg><use href="#star"/></svg>4,9 (19 avis)</li><li><svg><use href="#pin"/></svg>Abidjan · Télétravail</li><li><svg><use href="#chat"/></svg>Français, anglais</li><li><svg><use href="#zap"/></svg>WhatsApp et appels</li></ul></div><div class="rep__c"><p class="rep__d">Closer orienté relation : il qualifie vite, rassure sans forcer et sait conclure sur WhatsApp comme au téléphone. Habitué des audiences d'Afrique de l'Ouest.</p><div class="rep__b"><button class="btn btn--g">Voir le profil</button><button class="btn btn--b" data-open>Planifier un entretien</button></div></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tarif">
+  <div class="w" style="text-align:center">
+    <div class="sh"><span class="pill rv">Tarif</span><h2 class="rv"><span class="grad">Un <span class="chip"><svg viewBox="0 0 24 24"><use href="#zap"/></svg></span> prix,</span> <span class="l2">accès complet</span></h2><p class="rv">Pas de frais cachés, pas d'engagement. Vous ne payez vos closers qu'à la vente.</p></div>
+    <div class="toggle rv" role="group" aria-label="Période de facturation"><i></i><button aria-pressed="true" data-p="m">Mensuel</button><button aria-pressed="false" data-p="y">Annuel <small>−20 %</small></button></div>
+    <div class="price">
+      <div class="plan rv" style="text-align:left"><small>Accès Closera</small><div class="amt"><b>€<span id="amt">297</span></b><span class="mut">/mois</span></div><ul><li><svg><use href="#chk"/></svg>Accès immédiat à toute la base de closers</li><li><svg><use href="#chk"/></svg>Plus de 20 heures de formation à la vente</li><li><svg><use href="#chk"/></svg>Coaching hebdomadaire en direct</li><li><svg><use href="#chk"/></svg>Communauté privée et réseau d'entraide</li><li><svg><use href="#chk"/></svg>Scripts et modèles de relance prêts à l'emploi</li></ul><button class="btn btn--w" data-open>Rejoindre Closera <i><svg><use href="#arr"/></svg></i></button></div>
+      <div class="vcard rv" style="text-align:left"><img src="../assets/img/p/closera/vid1.webp" alt="Témoignage vidéo de Kevin T." loading="lazy"><span class="vplay"><svg><use href="#play"/></svg></span><div class="vcard__b"><q>Un closer est arrivé en début de semaine, il a signé ses premiers clients dans les dix jours. On ne paie que ce qu'il vend.</q><div class="who"><img src="../assets/img/p/closera/vid1.webp" alt=""><span><b>Kevin T.</b><small>Fondateur, agence marketing</small></span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="avis">
+  <div class="sh w"><span class="pill rv">Témoignages</span><h2 class="rv"><span class="grad">Ce que disent</span> <span class="l2">nos <span class="chip"><svg viewBox="0 0 24 24"><use href="#chat"/></svg></span> clients</span></h2></div>
+  <div class="tst rv" id="tst">
+    <div class="vcard"><img src="../assets/img/p/closera/vid2.webp" alt="Témoignage de Jacob L." loading="lazy"><span class="vplay"><svg><use href="#play"/></svg></span><div class="vcard__b"><q>Je cherchais des commerciaux sans alourdir mes charges. Closera m'a présenté trois profils en 48 heures.</q><div class="who"><img src="../assets/img/p/closera/vid2.webp" alt=""><span><b>Jacob L.</b><small>Fondateur SaaS</small></span></div></div></div>
+    <div class="vcard"><img src="../assets/img/p/closera/vid1.webp" alt="Témoignage de Kevin T." loading="lazy" style="object-position:30% 50%"><span class="vplay"><svg><use href="#play"/></svg></span><div class="vcard__b"><q>Les scripts et le coaching font la différence : mes closers parlent de l'offre mieux que moi.</q><div class="who"><img src="../assets/img/p/closera/vid1.webp" alt=""><span><b>Kevin T.</b><small>Agence marketing</small></span></div></div></div>
+    <div class="vcard"><img src="../assets/img/p/closera/rep3.webp" alt="Témoignage de Kwame M." loading="lazy"><span class="vplay"><svg><use href="#play"/></svg></span><div class="vcard__b"><q>En tant que closer, j'ai enfin des offres sérieuses, un suivi clair et des commissions payées à l'heure.</q><div class="who"><img src="../assets/img/p/closera/rep3.webp" alt=""><span><b>Kwame M.</b><small>Closer partenaire</small></span></div></div></div>
+    <div class="vcard"><img src="../assets/img/p/closera/rep1.webp" alt="Témoignage de Sophie L." loading="lazy"><span class="vplay"><svg><use href="#play"/></svg></span><div class="vcard__b"><q>Le tableau de suivi me montre chaque appel et chaque relance. Je sais exactement où en est chaque prospect.</q><div class="who"><img src="../assets/img/p/closera/rep1.webp" alt=""><span><b>Sophie L.</b><small>Closer partenaire</small></span></div></div></div>
+    <div class="vcard"><img src="../assets/img/p/closera/rep2.webp" alt="Témoignage d'Amir H." loading="lazy"><span class="vplay"><svg><use href="#play"/></svg></span><div class="vcard__b"><q>Pas de salaire fixe, pas de risque : on a pu tester une équipe de vente dès le premier mois.</q><div class="who"><img src="../assets/img/p/closera/rep2.webp" alt=""><span><b>Amir H.</b><small>Coach business</small></span></div></div></div>
+  </div>
+  <div class="tst__nav"><button data-d="-1" aria-label="Précédent"><svg><use href="#left"/></svg></button><button data-d="1" aria-label="Suivant"><svg><use href="#right"/></svg></button></div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="w">
+    <div class="sh"><span class="pill rv">FAQ</span><h2 class="rv"><span class="grad">On a déjà</span> <span class="l2">tout <span class="chip"><svg viewBox="0 0 24 24"><use href="#chat"/></svg></span> entendu.</span></h2></div>
+    <div class="faq">
+      <details class="rv" open><summary>Les closers sont-ils vraiment payés uniquement à la commission ?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Oui. Chaque closer est rémunéré sur les ventes conclues, selon le taux affiché sur son profil. Vous ne versez aucun salaire fixe.</div></details>
+      <details class="rv"><summary>Puis-je recruter plusieurs commerciaux ?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Autant que nécessaire. Vous pouvez démarrer avec un closer, puis agrandir l'équipe quand le volume de prospects augmente.</div></details>
+      <details class="rv"><summary>Et si un closer ne me convient pas ?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Vous mettez fin à la collaboration en un clic et nous vous proposons un nouveau profil sans frais supplémentaires.</div></details>
+      <details class="rv"><summary>Qu'est-ce qui vous différencie d'un cabinet de recrutement ?<i><svg><use href="#plus"/></svg></i></summary><div class="ans">Pas de frais de placement : un abonnement simple, des profils vérifiés, la formation et le suivi inclus.</div></details>
+    </div>
+  </div>
+</section>
+
+<section class="fin">
+  <div class="fin__beam"></div>
+  <div class="w" style="position:relative">
+    <h2 class="rv" style="font-size:clamp(34px,5vw,62px);letter-spacing:-.045em;line-height:1.04;font-weight:700"><span class="grad">Votre prochaine vente</span><br><span style="color:#9fb3d6">commence par un appel.</span></h2>
+    <p class="rv mut" style="margin:16px auto 26px;max-width:460px">Répondez à trois questions : nous vous proposons les closers les plus adaptés à votre offre.</p>
+    <button class="btn btn--w mag rv" data-open>Trouver mes closers <i><svg><use href="#arr"/></svg></i></button>
+  </div>
+  <footer class="foot"><div><a class="logo" href="#top"><b><svg viewBox="0 0 24 24"><use href="#trend"/></svg></b>Closera</a><p class="mut" style="margin:12px 0 16px;max-width:300px">La plateforme qui relie les entreprises aux meilleurs closers à la commission.</p><button class="btn btn--g" data-open style="padding:9px 16px;font-size:13px">Commencer</button></div><ul><li><a href="#process">Le process</a></li><li><a href="#profils">Profils</a></li><li><a href="#tarif">Tarif</a></li><li><a href="#faq">FAQ</a></li></ul><ul><li><a href="#top">Conditions d'utilisation</a></li><li><a href="#top">Confidentialité</a></li><li><a href="#top">contact@closera.co</a></li></ul></footer>
+  <p class="credit">Design et développement : <a href="../index.html#projets">Tunnel Forge</a> · Projet de démonstration</p>
+</section>
+</main>
+
+<div class="mod" id="mod" role="dialog" aria-modal="true" aria-label="Trouver mes closers"><div class="mod__box">
+  <button class="mod__x" aria-label="Fermer">×</button>
+  <div class="steps"><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="stp on" data-s="1"><h3>Que vendez-vous ?</h3><p>Choisissez votre type d'offre.</p><div class="opts" data-g="offre"><button class="opt" aria-pressed="false">Coaching / formation</button><button class="opt" aria-pressed="false">SaaS / logiciel</button><button class="opt" aria-pressed="false">Services B2B</button><button class="opt" aria-pressed="false">Immobilier / autre</button></div><div class="stp__b"><span></span><button class="btn btn--b nx" disabled>Continuer</button></div></div>
+  <div class="stp" data-s="2"><h3>Combien de closers ?</h3><p>Vous pourrez ajuster plus tard.</p><div class="rng"><span>Équipe</span><span><b id="nb">2</b> closers</span></div><input type="range" min="1" max="10" value="2" id="rg"><div class="fld" style="margin-top:18px">Prix moyen de votre offre<select><option>Moins de 500 €</option><option selected>500 à 2 000 €</option><option>2 000 à 5 000 €</option><option>Plus de 5 000 €</option></select></div><div class="stp__b"><button class="btn btn--g bk">Retour</button><button class="btn btn--b nx">Continuer</button></div></div>
+  <div class="stp" data-s="3"><h3>Où vous envoyer les profils ?</h3><p>Trois profils adaptés, sous 48 heures.</p><label class="fld">Prénom<input id="fn" autocomplete="given-name" placeholder="Votre prénom"></label><label class="fld">E-mail professionnel<input id="em" type="email" autocomplete="email" placeholder="vous@entreprise.com"></label><div class="stp__b"><button class="btn btn--g bk">Retour</button><button class="btn btn--b nx" id="sub">Voir mes profils</button></div></div>
+  <div class="stp done" data-s="4"><div class="ok"><svg><use href="#chk"/></svg></div><h3>C'est noté, <span id="nm">merci</span> !</h3><p>Réservez un appel de 15 minutes pour découvrir vos profils.</p><div class="slots"><button aria-pressed="false">Lun. 10:00</button><button aria-pressed="false">Lun. 14:30</button><button aria-pressed="false">Mar. 09:30</button><button aria-pressed="false">Mar. 16:00</button><button aria-pressed="false">Mer. 11:00</button><button aria-pressed="false">Jeu. 15:00</button></div><button class="btn btn--w" id="book" disabled>Confirmer le créneau</button></div>
+</div></div>
+
+<script src="../assets/vendor/gsap.min.js"></script>
+<script src="../assets/vendor/ScrollTrigger.min.js"></script>
+<script src="../assets/vendor/lenis.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const still = /[?&]still/.test(location.search); if (still) document.documentElement.classList.add('still');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* nav */
+  $('.burger').addEventListener('click', () => $('.nav').classList.toggle('open'));
+  $$('.nav ul a').forEach(a => a.addEventListener('click', () => $('.nav').classList.remove('open')));
+  /* smooth scroll */
+  let lenis = null;
+  if (window.Lenis && !reduce && !still) { lenis = new Lenis({ lerp: .1 }); const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
+  /* reveals */
+  if (window.gsap && !reduce && !still) {
+    gsap.registerPlugin(ScrollTrigger);
+    lenis && lenis.on('scroll', ScrollTrigger.update);
+    gsap.to('.hero .rv', { opacity: 1, y: 0, duration: 1, stagger: .09, ease: 'expo.out', delay: .1 });
+    $$('.rv').filter(e => !e.closest('.hero')).forEach(e => gsap.to(e, { opacity: 1, y: 0, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: e, start: 'top 88%' } }));
+    gsap.fromTo('.frame', { rotateX: 18, scale: .92, transformPerspective: 1200 }, { rotateX: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '.stage', start: 'top 95%', end: 'top 30%', scrub: true } });
+  } else $$('.rv').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; });
+  /* counters + ring + bars on view */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const el = e.target; io.unobserve(el);
+    $$('[data-n]', el).forEach(n => { const to = +n.dataset.n, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 1400); n.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); k < 1 && requestAnimationFrame(step); }; requestAnimationFrame(step); });
+    const r = $('.fgc', el); if (r) { r.style.transition = 'stroke-dashoffset 1.6s cubic-bezier(.22,1,.36,1)'; requestAnimationFrame(() => r.style.strokeDashoffset = 339 * (1 - (+$('[data-ring]', el).dataset.ring) / 100)); }
+    $$('[data-w]', el).forEach(b => { b.style.transition = 'width 1.6s cubic-bezier(.22,1,.36,1)'; requestAnimationFrame(() => b.style.width = b.dataset.w + '%'); });
+  }), { threshold: .4 });
+  $$('.card').forEach(c => io.observe(c));
+  /* spotlight */
+  $$('.card').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); }));
+  /* magnetic */
+  if (matchMedia('(hover:hover)').matches) $$('.mag').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; }); b.addEventListener('pointerleave', () => b.style.transform = ''); });
+  /* faux lecteur : sous-titres animés */
+  const fr = $('#frame'), subs = $('.subs', fr), bar = $('.frame__bar i', fr);
+  const LINES = ['Vous voulez plus de ventes…', '…sans embaucher de salariés ?', 'Closera vous connecte à des closers experts.', 'Payés uniquement à la commission.', 'Prêts à vendre en moins d’une semaine.'];
+  let timer = null;
+  $('.play', fr).addEventListener('click', () => {
+    fr.classList.add('is-play'); let i = 0; bar.style.transition = 'none'; bar.style.width = '0'; requestAnimationFrame(() => { bar.style.transition = `width ${LINES.length * 2.2}s linear`; bar.style.width = '100%'; });
+    const next = () => { if (i >= LINES.length) { fr.classList.remove('is-play'); return; } subs.textContent = LINES[i++]; timer = setTimeout(next, 2200); }; clearTimeout(timer); next();
+  });
+  /* tarif */
+  const tg = $('.toggle'), knob = $('i', tg), amt = $('#amt');
+  const setP = b => { $$('button', tg).forEach(x => x.setAttribute('aria-pressed', String(x === b))); knob.style.width = b.offsetWidth + 'px'; knob.style.transform = `translateX(${b.offsetLeft - 4}px)`; const to = b.dataset.p === 'y' ? 237 : 297, from = +amt.textContent, t0 = performance.now(); const st = t => { const k = Math.min(1, (t - t0) / 500); amt.textContent = Math.round(from + (to - from) * k); k < 1 && requestAnimationFrame(st); }; requestAnimationFrame(st); };
+  $$('button', tg).forEach(b => b.addEventListener('click', () => setP(b)));
+  requestAnimationFrame(() => { const b = $('button', tg); knob.style.width = b.offsetWidth + 'px'; });
+  /* carrousel témoignages */
+  const ts = $('#tst');
+  $$('.tst__nav button').forEach(b => b.addEventListener('click', () => ts.scrollBy({ left: +b.dataset.d * 356, behavior: 'smooth' })));
+  let down = false, sx = 0, sl = 0;
+  ts.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = ts.scrollLeft; ts.style.scrollSnapType = 'none'; ts.style.cursor = 'grabbing'; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; ts.style.scrollSnapType = ''; ts.style.cursor = ''; });
+  addEventListener('pointermove', e => { if (down) ts.scrollLeft = sl - (e.clientX - sx); });
+  /* FAQ : une seule ouverte */
+  $$('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.faq details').forEach(o => o !== d && (o.open = false)); }));
+  /* tunnel : questionnaire en 4 étapes */
+  const mod = $('#mod'); let s = 1;
+  const go = n => { s = n; $$('.stp', mod).forEach(x => x.classList.toggle('on', +x.dataset.s === n)); $$('.steps i', mod).forEach((x, i) => x.classList.toggle('on', i < n)); };
+  const open = () => { mod.classList.add('on'); lenis && lenis.stop(); go(1); };
+  const close = () => { mod.classList.remove('on'); lenis && lenis.start(); };
+  $$('[data-open]').forEach(b => b.addEventListener('click', open));
+  $('.mod__x', mod).addEventListener('click', close);
+  mod.addEventListener('click', e => e.target === mod && close());
+  addEventListener('keydown', e => e.key === 'Escape' && close());
+  $$('.opt', mod).forEach(o => o.addEventListener('click', () => { $$('.opt', mod).forEach(x => x.setAttribute('aria-pressed', String(x === o))); $('.stp[data-s="1"] .nx', mod).disabled = false; }));
+  $('#rg').addEventListener('input', e => $('#nb').textContent = e.target.value);
+  $$('.nx', mod).forEach(b => b.addEventListener('click', () => {
+    if (s === 3) { const em = $('#em'); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) { em.focus(); em.style.outline = '2px solid #f43f5e'; return; } $('#nm').textContent = $('#fn').value.trim() || 'merci'; }
+    go(s + 1);
+  }));
+  $$('.bk', mod).forEach(b => b.addEventListener('click', () => go(s - 1)));
+  $$('.slots button', mod).forEach(b => b.addEventListener('click', () => { $$('.slots button', mod).forEach(x => x.setAttribute('aria-pressed', String(x === b))); $('#book').disabled = false; }));
+  $('#book').addEventListener('click', () => { $('#book').textContent = 'Créneau confirmé ✓'; $('#book').disabled = true; setTimeout(close, 1400); });
+})();
+</script>
+</body>
+</html>

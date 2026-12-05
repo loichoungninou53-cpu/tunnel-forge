@@ -175,7 +175,7 @@
     };
     if (window.playGlassReveal) {
       reveal = window.playGlassReveal(stage, {
-        logo: 'assets/img/brand/logo-mark.png',
+        logo: 'm/misc/assets/img/brand/logo-mark.png',
         background: '#141414',
         onDone: () => setTimeout(showName, 300),
       });

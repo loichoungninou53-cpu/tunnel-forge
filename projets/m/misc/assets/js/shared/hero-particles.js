@@ -43,7 +43,7 @@ window.initParticles = function (options) {
     canvas: '.hero__particles',   // selector or element
     container: '.hero',           // selector or element
     // 640px is plenty for a 4px sampling grid
-    src: 'assets/img/brand/logo-640.webp',
+    src: 'm/misc/assets/img/brand/logo-640.webp',
     // instead of an image: (ctx, w, h) => draws the source at the size of
     // the whole field (used for type)
     source: null,

@@ -64,4 +64,19 @@ html{transition:filter .5s ease}@media (max-width:600px){.tft-sw{right:50%;trans
     }
   };
   d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', ready) : ready();
+  /* 9. liens internes de démonstration : jamais de page 404 */
+  const toast = t => { let n = d.querySelector('.tft-toast'); if (!n) { n = d.createElement('div'); n.className = 'tft-toast'; n.setAttribute('role', 'status'); d.body.appendChild(n); const st = d.createElement('style'); st.textContent = `.tft-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;z-index:2147483647;max-width:min(92vw,420px);padding:12px 18px;border-radius:14px;background:rgba(10,14,28,.92);color:#fff;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 18px 40px -12px rgba(0,0,0,.5);transition:opacity .25s,transform .25s cubic-bezier(.22,1,.36,1);pointer-events:none;text-align:center}.tft-toast.on{opacity:1;transform:translate(-50%,0)}`; d.head.appendChild(st); } n.textContent = t; n.classList.add('on'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('on'), 2600); };
+  const deadLink = href => {
+    if (!href) return false; href = href.trim();
+    if (/^(#|mailto:|tel:|sms:|javascript:|https?:|\/\/|\.\.\/)/i.test(href)) return false;
+    const path = href.split(/[?#]/)[0];
+    if (/\.(html?|pdf|png|jpe?g|webp|svg|mp4|zip)$/i.test(path) || /(^|\/)m\/[^/]+\/assets\//.test(path)) return false;
+    return true;
+  };
+  window.TFTouchNav = href => { if (href && !deadLink(href)) { location.href = href; return; } toast('Page de démonstration : cette rubrique n’est pas incluse dans l’aperçu.'); };
+  d.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank') return;
+    const h = a.getAttribute('href'); if (!deadLink(h)) return;
+    e.preventDefault(); e.stopPropagation(); window.TFTouchNav(h);
+  }, true);
 })();

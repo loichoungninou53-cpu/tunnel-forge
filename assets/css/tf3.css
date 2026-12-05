@@ -1305,6 +1305,28 @@ a.av__who:hover b{text-decoration:underline;text-underline-offset:3px}
 .av__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .av__top .av__stars svg{width:17px;height:17px}
 .av__foot{display:block}
+/* ===== Icônes animées ===== */
+.icx{transform-origin:50% 60%;will-change:transform}
+/* mouvement d'attente permanent (respiration) */
+.icx{animation:ic-idle 5s ease-in-out var(--icd,0s) infinite}
+@keyframes ic-idle{0%,100%{translate:0 0;rotate:0deg;scale:1}30%{translate:0 -2.5px;rotate:-3deg}60%{translate:0 1px;rotate:2deg;scale:1.04}}
+.icx svg{overflow:visible}
+.icx.is-play svg [pathLength]{stroke-dasharray:1;animation:ic-draw .9s cubic-bezier(.65,0,.35,1) both}
+.icx.is-play svg [pathLength]:nth-child(2){animation-delay:.08s}.icx.is-play svg [pathLength]:nth-child(3){animation-delay:.16s}.icx.is-play svg [pathLength]:nth-child(4){animation-delay:.24s}
+@keyframes ic-draw{0%{stroke-dashoffset:1;opacity:.35}60%{opacity:1}100%{stroke-dashoffset:0}}
+.icx.ic-pop.is-play{animation:ic-pop .7s cubic-bezier(.34,1.56,.64,1)}
+.icx.ic-wiggle.is-play{animation:ic-wiggle .8s cubic-bezier(.36,.07,.19,.97)}
+.icx.ic-float.is-play{animation:ic-float .9s cubic-bezier(.22,1,.36,1)}
+.icx.ic-tilt.is-play{animation:ic-tilt .85s cubic-bezier(.22,1,.36,1)}
+.icx.ic-pulse.is-play{animation:ic-pulse .9s ease-out}
+@keyframes ic-pop{0%{transform:scale(1)}35%{transform:scale(.82)}70%{transform:scale(1.14)}100%{transform:scale(1)}}
+@keyframes ic-wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(11deg)}60%{transform:rotate(-7deg)}80%{transform:rotate(4deg)}}
+@keyframes ic-float{0%{transform:translateY(0)}40%{transform:translateY(-7px) scale(1.06)}70%{transform:translateY(1px)}100%{transform:translateY(0)}}
+@keyframes ic-tilt{0%{transform:perspective(200px) rotateY(0)}50%{transform:perspective(200px) rotateY(180deg) scale(1.08)}100%{transform:perspective(200px) rotateY(360deg)}}
+@keyframes ic-pulse{0%{box-shadow:0 0 0 0 rgba(22,119,255,.45)}100%{box-shadow:0 0 0 16px rgba(22,119,255,0)}}
+.pcard:hover .pcard__ic,.xcard:hover .xcard__ic,.wcard:hover .wcard__ic{background:linear-gradient(160deg,#1677ff,#0b4fb8);color:#fff;transition:background .3s,color .3s}
+@media (prefers-reduced-motion:reduce){.icx.is-play,.icx.is-play svg [pathLength]{animation:none!important}}
+.av__ph{width:44px;height:44px;flex:0 0 44px;border-radius:50%;object-fit:cover;border:2px solid rgba(85,184,255,.35)}
 
 /* ===== Tarifs : plus compacts + carrousel sur mobile ===== */
 .offers{gap:16px}

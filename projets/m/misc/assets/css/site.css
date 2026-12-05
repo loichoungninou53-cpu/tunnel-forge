@@ -2197,3 +2197,10 @@ html[data-intro] .hero [data-enter] { animation-delay: calc(var(--intro-delay) +
   .gradient-text { animation: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
 }
+/* Tunnel Forge : hero compact sur mobile (pas de grand vide sous les infos) */
+@media (max-width: 760px){
+  section.hero{min-height:auto!important}
+  section.hero .hero__grid{grid-template-rows:auto auto auto!important;height:auto!important;row-gap:0!important}
+  section.hero .hero__title{align-self:start!important;margin-top:56px!important}
+  section.hero .hero__offer{margin-top:24px}
+}

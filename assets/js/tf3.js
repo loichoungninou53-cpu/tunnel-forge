@@ -1079,6 +1079,43 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
   apply();
 })();
 
+/* ===== Icônes animées : tracé + micro-mouvement (survol PC, apparition/tap mobile) ===== */
+(() => {
+  const SEL = '.pcard__ic,.xcard__ic,.wcard__ic,.mpanel__ic,.band3__ic,.fdg__lab,.ok-ico,.dct__ic,.exp__ic,.btn .hi,.chip .hi,.qd__wa svg,[class*="__ic"]';
+  const boxes = [...new Set([...document.querySelectorAll(SEL)])].filter(b => b.querySelector('svg') || b.tagName === 'svg');
+  if (!boxes.length) return;
+  const MOTIONS = ['ic-pop', 'ic-wiggle', 'ic-float', 'ic-tilt', 'ic-pulse'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(hover: none)').matches;
+  boxes.forEach((b, i) => {
+    b.classList.add('icx', MOTIONS[i % MOTIONS.length]);
+    b.querySelectorAll('path,circle,rect,line,polyline,polygon,ellipse').forEach(p => p.setAttribute('pathLength', '1'));
+  });
+  if (reduce) return;
+  const play = b => { b.classList.remove('is-play'); void b.offsetWidth; b.classList.add('is-play'); };
+  boxes.forEach(b => b.addEventListener('animationend', e => { if (e.target === b) b.classList.remove('is-play'); }));
+  const host = b => b.closest('article,.band3__item,.mpanel,.xcard,.wcard,.pcard,a,button,li,.dct__card') || b;
+  boxes.forEach(b => {
+    const h = host(b);
+    h.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') play(b); });
+    h.addEventListener('click', () => touch && play(b));
+  });
+  // apparition à l'écran (mobile surtout, mais aussi PC au premier passage)
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; const b = e.target;
+    setTimeout(() => play(b), 120 + (+b.dataset.icd || 0));
+    if (!touch) io.unobserve(b);
+  }), { threshold: .6 });
+  boxes.forEach((b, i) => { b.dataset.icd = (i % 4) * 90; b.style.setProperty('--icd', -(i * .7 % 5).toFixed(2) + 's'); io.observe(b); });
+  // relance automatique (PC + mobile) : les icônes visibles rejouent leur animation sans interaction
+  {
+    const vis = new Set();
+    const io2 = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vis.add(e.target) : vis.delete(e.target)), { threshold: .6 });
+    boxes.forEach(b => io2.observe(b));
+    setInterval(() => { if (document.hidden) return; const v = [...vis].sort(() => Math.random() - .5).slice(0, 4); v.forEach((b, i) => setTimeout(() => play(b), i * 320)); }, 3800);
+  }
+})();
+
 /* ===== Thème saisonnier 100 % automatique (date du visiteur, aucune intervention) =====
    Test : ?season=noel|nouvel-an|vodun|valentin|paques|tabaski|independance|black-friday|none   ou   ?date=2026-12-30 */
 (() => {
