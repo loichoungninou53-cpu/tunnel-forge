@@ -1458,3 +1458,35 @@ html.season-nouvel-an #formules .offer:not(.offer--feat):hover{border-color:#e9b
 #formules .offer__price b{white-space:nowrap;font-size:clamp(22px,2.15vw,30px)}
 #formules .offer__price s{display:block;font-size:.52em;margin:0 0 2px;width:max-content}
 @media (max-width:760px){#formules .offer__price b{font-size:30px}}
+/* ===== décor propre à chaque fête (bandeau des cartes + motif de la barre) ===== */
+.ssn-bar__deco{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.22}
+.ssn-bar>*:not(.ssn-bar__deco){position:relative;z-index:1}
+.ssn-band{position:absolute;left:0;right:0;top:0;height:10px;z-index:2;pointer-events:none;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;overflow:hidden}
+.offer{position:relative}
+/* Vodun : bandes tissées + motif losanges */
+html.season-vodun .ssn-band{height:12px;background:repeating-linear-gradient(90deg,#7a3e12 0 18px,#f2c14e 18px 24px,#2b3a8c 24px 40px,#f6ead2 40px 44px,#c27a1a 44px 62px)}
+html.season-vodun .ssn-bar__deco{opacity:.28;background:conic-gradient(from 45deg at 50% 50%,#f6ead2 0 25%,transparent 0 50%,#f6ead2 0 75%,transparent 0) 0 0/22px 22px}
+/* Saint-Valentin : ruban de cœurs */
+html.season-valentin .ssn-band{height:14px;background:radial-gradient(circle at 7px 7px,#ff8fb1 4px,transparent 4.5px) 0 0/24px 14px,linear-gradient(90deg,#d6336c,#ff6b9a)}
+html.season-valentin .ssn-bar__deco{opacity:.25;background:radial-gradient(circle at 30% 40%,#fff 0 3px,transparent 3.5px) 0 0/34px 34px,radial-gradient(circle at 70% 70%,#ffd1e0 0 2px,transparent 2.5px) 0 0/26px 26px}
+/* Pâques : vague pastel */
+html.season-paques .ssn-band{height:14px;background:radial-gradient(circle at 10px 0,transparent 9px,#9be7c4 9.5px) 0 0/20px 14px,linear-gradient(90deg,#ffd56b,#ffb3c7,#a5c8ff)}
+html.season-paques .ssn-bar__deco{opacity:.3;background:radial-gradient(ellipse 5px 7px at 50% 50%,#fff 98%,transparent) 0 0/30px 30px}
+/* Tabaski : frise dorée + étoiles */
+html.season-tabaski .ssn-band{height:12px;background:linear-gradient(45deg,transparent 40%,#c9a227 40% 60%,transparent 60%) 0 0/14px 12px,linear-gradient(-45deg,transparent 40%,#e6c65a 40% 60%,transparent 60%) 0 0/14px 12px,#14694f}
+html.season-tabaski .ssn-bar__deco{opacity:.35;background:radial-gradient(circle at 20% 30%,#ffe9a8 0 1.6px,transparent 2px) 0 0/40px 40px,radial-gradient(circle at 70% 60%,#fff 0 1.2px,transparent 1.6px) 0 0/28px 28px}
+/* Indépendance : drapeau vert-jaune-rouge */
+html.season-independance .ssn-band{height:12px;background:linear-gradient(90deg,#008751 0 34%,#fcd116 34% 67%,#e8112d 67%)}
+html.season-independance .ssn-bar__deco{opacity:.18;background:repeating-linear-gradient(-30deg,#fff 0 2px,transparent 2px 22px)}
+/* Black Friday : ruban « tape » jaune défilant + rayures */
+html.season-black-friday .ssn-band{height:26px;top:auto;bottom:auto;background:#ffe14d;border-radius:0;display:flex;align-items:center;transform:none}
+html.season-black-friday .ssn-band i{font-style:normal;font:900 11px/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;color:#111;white-space:nowrap;animation:ssn-tape 14s linear infinite}
+html.season-black-friday .offer{padding-top:44px}
+html.season-black-friday .ssn-bar{border:1px solid #ffe14d;box-shadow:0 0 0 1px rgba(255,225,77,.25),0 24px 50px -24px rgba(255,225,77,.45)}
+html.season-black-friday .ssn-bar__deco{opacity:.16;background:repeating-linear-gradient(-45deg,#ffe14d 0 12px,transparent 12px 28px)}
+html.season-black-friday .ssn-bar__pct{background:#ffe14d!important;color:#111!important}
+@keyframes ssn-tape{to{transform:translateX(-50%)}}
+.ssn-lights--heart .b,.ssn-lights--egg .b,.ssn-lights--lantern .b,.ssn-lights--pennant .b,.ssn-lights--bead .b{animation:ssn-sway 3.2s ease-in-out infinite;animation-delay:calc(var(--k) * -.45s);transform-origin:50% 0;transform-box:fill-box}
+.ssn-lights--lantern .b{filter:drop-shadow(0 0 6px rgba(255,214,107,.9))}
+@keyframes ssn-sway{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+@media (prefers-reduced-motion:reduce){.ssn-band i,.ssn-lights .b{animation:none}}

@@ -1241,20 +1241,29 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
   const NS = 'http://www.w3.org/2000/svg';
 
   /* guirlande lumineuse en festons (SVG), recalculée à la largeur */
-  const lights = (host, sag) => {
-    const svg = d.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ssn-lights'); svg.setAttribute('aria-hidden', 'true'); host.appendChild(svg);
+  /* guirlande en festons (SVG), recalculée à la largeur ; décor différent selon la fête */
+  const HANG = {
+    bulb: { str: '#1f5a3a', step: 34, cols: ['#ff4d4d', '#ffd56b', '#3ddc84', '#5aa9ff', '#ff7ac8'], el: c => `<rect x="-2.6" y="-1" width="5.2" height="4.6" rx="1.2" fill="#24372b"/><ellipse class="b" cx="0" cy="9" rx="4.6" ry="7" fill="${c}" style="color:${c}"/><ellipse cx="-1.5" cy="6.6" rx="1.3" ry="2.2" fill="#fff" opacity=".75"/>` },
+    heart: { str: '#d6336c', step: 40, cols: ['#ff4d8d', '#ff8fb1', '#ffffff', '#e64980'], el: c => `<line x1="0" y1="0" x2="0" y2="5" stroke="#d6336c" stroke-width="1"/><path class="b" style="color:${c}" d="M0 19s-8-4.9-8-10.2C-8 5.6-5.6 4-3.6 4-1.9 4-.7 5-.0 6.2.7 5 1.9 4 3.6 4 5.6 4 8 5.6 8 8.8 8 14.1 0 19 0 19z" fill="${c}"/>` },
+    egg: { str: '#7fb89f', step: 38, cols: ['#ffd56b', '#9be7c4', '#ffb3c7', '#a5c8ff', '#ffe08a'], el: c => `<line x1="0" y1="0" x2="0" y2="4" stroke="#7fb89f" stroke-width="1"/><path class="b" style="color:${c}" d="M0 4c4 0 7 6 7 10.5a7 7 0 01-14 0C-7 10-4 4 0 4z" fill="${c}"/><path d="M-6.4 13l2.2-1.6 2.1 1.6 2.1-1.6 2.1 1.6 2.1-1.6 2.2 1.6" fill="none" stroke="#fff" stroke-width="1.2"/>` },
+    lantern: { str: '#c9a227', step: 54, cols: ['#ffd56b', '#ffe9a8', '#f2b84b'], el: c => `<line x1="0" y1="0" x2="0" y2="5" stroke="#c9a227" stroke-width="1"/><path d="M-4 5h8l1 3h-10z" fill="#c9a227"/><path class="b" style="color:${c}" d="M-6 8h12l-1.6 13H-4.4z" fill="${c}" opacity=".95"/><path d="M-6 8h12M-4.4 21h8.8" stroke="#8a6a12" stroke-width="1.2"/><path d="M-2 8v13M2 8v13" stroke="#b8860b" stroke-width=".7" opacity=".7"/><path d="M-3 21h6l-3 4z" fill="#c9a227"/>` },
+    pennant: { str: '#ffffff', step: 30, cols: ['#008751', '#fcd116', '#e8112d'], el: c => `<path class="b" style="color:${c}" d="M-9 0h18L0 18z" fill="${c}"/>` },
+    bead: { str: '#6b3a1a', step: 22, cols: ['#f6ead2', '#c27a1a', '#2b3a8c', '#f6ead2', '#7a3e12'], el: (c, k) => k % 2 ? `<circle class="b" style="color:${c}" cx="0" cy="3" r="4" fill="${c}"/>` : `<ellipse cx="0" cy="5" rx="4.4" ry="6" fill="#f6ead2" stroke="#b08a5a" stroke-width=".8"/><path d="M0 0.5v9" stroke="#8a6a3a" stroke-width="1.1"/>` },
+  };
+  const lights = (host, sag, kind = 'bulb') => {
+    const K = HANG[kind] || HANG.bulb;
+    const svg = d.createElementNS(NS, 'svg'); svg.setAttribute('class', 'ssn-lights ssn-lights--' + kind); svg.setAttribute('aria-hidden', 'true'); host.appendChild(svg);
     const draw = () => {
       const W = Math.round(host.getBoundingClientRect().width); if (!W) return;
-      const n = Math.max(1, Math.round(W / 300)), seg = W / n, H = sag + 34;
+      const n = Math.max(1, Math.round(W / 300)), seg = W / n, H = sag + 40;
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('width', W); svg.setAttribute('height', H);
       let p = ''; for (let i = 0; i < n; i++) p += `M${i * seg} 4 Q${i * seg + seg / 2} ${sag * 2} ${(i + 1) * seg} 4 `;
-      const cols = ['#ff4d4d', '#ffd56b', '#3ddc84', '#5aa9ff', '#ff7ac8'];
-      let out = `<path d="${p}" fill="none" stroke="#1f5a3a" stroke-width="2.2" stroke-linecap="round"/>`;
+      let out = `<path d="${p}" fill="none" stroke="${K.str}" stroke-width="2.2" stroke-linecap="round"/>`;
       svg.innerHTML = out;
       const path = svg.querySelector('path'); const LL = path.getTotalLength();
-      for (let s = 14, k = 0; s < LL; s += 34, k++) {
-        const pt = path.getPointAtLength(s), c = cols[k % cols.length];
-        out += `<g transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})" style="--k:${k % 7}"><rect x="-2.6" y="-1" width="5.2" height="4.6" rx="1.2" fill="#24372b"/><ellipse class="b" cx="0" cy="9" rx="4.6" ry="7" fill="${c}" style="color:${c}"/><ellipse cx="-1.5" cy="6.6" rx="1.3" ry="2.2" fill="#fff" opacity=".75"/></g>`;
+      for (let s = K.step / 2, k = 0; s < LL; s += K.step, k++) {
+        const pt = path.getPointAtLength(s), c = K.cols[k % K.cols.length];
+        out += `<g transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})" style="--k:${k % 7}">${K.el(c, k)}</g>`;
       }
       svg.innerHTML = out;
     };
@@ -1282,13 +1291,16 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
       if (end <= Date.now()) { const c = bar.querySelector('.ssn-cd'); c && (c.hidden = true); }
       tick(); setInterval(() => { if (!d.hidden) tick(); }, 1000);
       off.classList.add('ssn-offers');
-      if (cur.id === 'noel') { const lw = d.createElement('div'); lw.className = 'ssn-lightwrap'; off.parentNode.insertBefore(lw, off); lights(lw, 26); }
+      const HK = { noel: 'bulb', valentin: 'heart', paques: 'egg', tabaski: 'lantern', independance: 'pennant', vodun: 'bead' }[cur.id];
+      if (HK) { const lw = d.createElement('div'); lw.className = 'ssn-lightwrap'; off.parentNode.insertBefore(lw, off); lights(lw, 26, HK); }
+      bar.insertAdjacentHTML('beforeend', '<span class="ssn-bar__deco" aria-hidden="true"></span>');
       if (cur.id === 'nouvel-an') off.insertAdjacentHTML('afterbegin', `<span class="ssn-year" aria-hidden="true">${cur.t.match(/\d{4}/)[0]}</span>`);
       const cards = [...off.querySelectorAll('.offer')];
       cards.forEach((o, i) => {
         o.insertAdjacentHTML('afterbegin', `<span class="ssn-tag" aria-hidden="true"><i></i><b>−${cur.pct}%</b></span>`);
         if (cur.id === 'noel') { o.insertAdjacentHTML('afterbegin', snowCap(7 + i * 13)); if (o.classList.contains('offer--feat')) o.insertAdjacentHTML('afterbegin', BOW); }
         if (cur.id === 'nouvel-an') o.insertAdjacentHTML('afterbegin', '<span class="ssn-foil" aria-hidden="true"></span>');
+        if (!['noel', 'nouvel-an'].includes(cur.id)) o.insertAdjacentHTML('afterbegin', `<span class="ssn-band ssn-band--${cur.id}" aria-hidden="true">${cur.id === 'black-friday' ? '<i>BLACK FRIDAY · −30 % · BLACK FRIDAY · −30 % · BLACK FRIDAY · −30 % ·</i>' : ''}</span>`);
         const pr = o.querySelector('.offer__price'); if (pr) pr.insertAdjacentHTML('afterend', '<p class="ssn-save"></p>');
       });
       if (!d.getElementById('ssnCapDefs')) d.body.insertAdjacentHTML('beforeend', '<svg id="ssnCapDefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ssnCapG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#d6e4f5"/></linearGradient></defs></svg>');
@@ -1314,13 +1326,23 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
       c.querySelector('.ssn-card__x').onclick = close; c.querySelector('.ssn-card__go').onclick = close; setTimeout(close, 12000);
     }, 4500);
     /* neige légère (Noël) / paillettes dorées (Nouvel An) */
-    if (cur.id === 'noel' || cur.id === 'nouvel-an') {
+    const PT = { noel: 'dot', 'nouvel-an': 'dot', valentin: 'heart', paques: 'petal', tabaski: 'star', independance: 'rect', vodun: 'dot', 'black-friday': 'bolt' }[cur.id];
+    if (PT) {
       const cv = d.createElement('canvas'); cv.className = 'ssn-snow'; cv.setAttribute('aria-hidden', 'true'); d.body.appendChild(cv);
       const x = cv.getContext('2d'); let W, H, Pp = [];
-      const rs = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; const n = Math.round(Math.min(60, W / 24)); Pp = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + .6, v: Math.random() * .45 + .2, w: Math.random() * 6.28 })); };
+      const rs = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; const n = Math.round(Math.min(cur.id === 'noel' || cur.id === 'nouvel-an' ? 60 : 22, W / 24)); Pp = Array.from({ length: n }, (_, i) => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 2 + .6 + (cur.id === 'noel' || cur.id === 'nouvel-an' ? 0 : 1.2), v: Math.random() * .45 + .2, w: Math.random() * 6.28, ci: i })); };
       rs(); addEventListener('resize', rs);
-      const col = cur.id === 'noel' ? '255,255,255' : '255,214,107';
-      const loop = () => { if (!d.hidden) { x.clearRect(0, 0, W, H); Pp.forEach(p => { p.y += p.v; p.w += .01; p.x += Math.sin(p.w) * .3; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } x.beginPath(); x.fillStyle = `rgba(${col},${.3 + p.r / 6})`; x.arc(p.x, p.y, p.r, 0, 6.283); x.fill(); }); } requestAnimationFrame(loop); };
+      const PAL = { noel: ['255,255,255'], 'nouvel-an': ['255,214,107'], valentin: ['255,105,150', '255,170,195'], paques: ['255,213,107', '155,231,196', '255,179,199'], tabaski: ['255,214,107', '255,240,200'], independance: ['0,135,81', '252,209,22', '232,17,45'], vodun: ['242,193,78', '246,234,210'], 'black-friday': ['255,225,77'] }[cur.id];
+      const col = PAL[0];
+      const drawP = (p, a) => { const c = PAL[p.ci % PAL.length]; x.fillStyle = `rgba(${c},${a})`; x.save(); x.translate(p.x, p.y); x.rotate(p.w); const r = p.r * 2.2;
+        if (PT === 'heart') { x.beginPath(); x.moveTo(0, r * .9); x.bezierCurveTo(-r * 1.6, -r * .2, -r * .7, -r * 1.3, 0, -r * .4); x.bezierCurveTo(r * .7, -r * 1.3, r * 1.6, -r * .2, 0, r * .9); x.fill(); }
+        else if (PT === 'petal') { x.beginPath(); x.ellipse(0, 0, r * .55, r, 0, 0, 6.283); x.fill(); }
+        else if (PT === 'star') { x.beginPath(); for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * .42 : r, an = i * Math.PI / 5; x.lineTo(Math.sin(an) * rr, -Math.cos(an) * rr); } x.closePath(); x.fill(); }
+        else if (PT === 'rect') { x.fillRect(-r * .6, -r * .3, r * 1.2, r * .6); }
+        else if (PT === 'bolt') { x.beginPath(); x.moveTo(r * .2, -r); x.lineTo(-r * .55, r * .15); x.lineTo(-r * .05, r * .15); x.lineTo(-r * .25, r); x.lineTo(r * .55, -r * .15); x.lineTo(r * .05, -r * .15); x.closePath(); x.fill(); }
+        else { x.beginPath(); x.arc(0, 0, p.r, 0, 6.283); x.fill(); }
+        x.restore(); };
+      const loop = () => { if (!d.hidden) { x.clearRect(0, 0, W, H); Pp.forEach(p => { p.y += p.v; p.w += .01; p.x += Math.sin(p.w) * .3; if (p.y > H) { p.y = -4; p.x = Math.random() * W; } drawP(p, PT === 'dot' ? .3 + p.r / 6 : .55); }); } requestAnimationFrame(loop); };
       loop();
     }
   };
