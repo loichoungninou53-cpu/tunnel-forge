@@ -1453,3 +1453,7 @@ html.season-black-friday #formules .offer--feat .btn{background:#ffe14d;color:#0
 html.season-noel #formules .offer:not(.offer--feat):hover{border-color:rgba(200,16,46,.5)}
 html.season-nouvel-an #formules .offer:not(.offer--feat):hover{border-color:#e9b949}
 .ssn-cd[hidden]{display:none!important}
+/* prix : ancien prix au-dessus, nouveau prix sur une seule ligne (plus de « FCFA » orphelin) */
+#formules .offer__price b{white-space:nowrap;font-size:clamp(22px,2.15vw,30px)}
+#formules .offer__price s{display:block;font-size:.52em;margin:0 0 2px;width:max-content}
+@media (max-width:760px){#formules .offer__price b{font-size:30px}}

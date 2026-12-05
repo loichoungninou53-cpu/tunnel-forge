@@ -958,7 +958,48 @@ ${q.msg ? `<div class="n"><b>Précisions du client :</b><br>${esc(q.msg).replace
     } catch (e) { return false; }
   };
   const status = (t, ok) => { let n = $('.qd__st', dlg); if (!n) { n = document.createElement('p'); n.className = 'qd__st'; n.setAttribute('role', 'status'); $('.qd__acts', dlg).after(n); } n.textContent = t; n.dataset.ok = ok ? '1' : '0'; };
-  const doPDF = () => { if (!valid()) return; const q0 = data(); sendLoic(q0).then(ok => status(ok ? 'Votre devis a aussi été transmis à Loïc. Il vous répond sous 24 h ouvrées.' : 'Devis prêt. Pensez à l’envoyer à Loïc (bouton « Envoyer à Loïc » ou WhatsApp).', ok)); const html = quoteHTML(q0); const ifr = document.createElement('iframe'); ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(ifr); ifr.srcdoc = html; ifr.onload = () => { try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (e) { doHTML(); } setTimeout(() => ifr.remove(), 60000); }; };
+  /* vrai fichier PDF (jsPDF, chargé à la demande) — fonctionne aussi sur mobile */
+  const loadPDF = () => window.jspdf ? Promise.resolve(window.jspdf) : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = (document.querySelector('script[src*="assets/js/tf3.js"]')?.src || '').replace(/assets\/js\/tf3\.js.*$/, '') + 'assets/vendor/jspdf.umd.min.js'; sc.onload = () => window.jspdf ? res(window.jspdf) : rej(); sc.onerror = rej; document.head.appendChild(sc); });
+  const pdfTxt = t => String(t).replace(/[\u202f\u00a0]/g, ' ').replace(/\u2212/g, '-').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+  const buildPDF = (J, q) => {
+    const doc = new J.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 18, T = (t, x, y, o) => doc.text(pdfTxt(t), x, y, o);
+    const d = new Date(), v = new Date(d); v.setDate(v.getDate() + 30);
+    const df = x => x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    const NAVY = [11, 27, 51], BLUE = [22, 119, 255], GREY = [91, 107, 133];
+    doc.setFillColor(...BLUE); doc.roundedRect(M, 16, 13, 13, 3, 3, 'F'); doc.setFillColor(255, 255, 255);
+    doc.roundedRect(M + 2.6, 18.6, 7.8, 1.9, .9, .9, 'F'); doc.roundedRect(M + 3.9, 21.4, 5.2, 1.9, .9, .9, 'F'); doc.roundedRect(M + 5.2, 24.2, 2.6, 1.9, .9, .9, 'F');
+    doc.setTextColor(...NAVY); doc.setFont('helvetica', 'bold'); doc.setFontSize(13); T('TUNNEL FORGE', M + 17, 21.5);
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(...GREY); T('DIGITAL GROWTH & CONVERSION STUDIO', M + 17, 26);
+    doc.setFontSize(8); doc.setTextColor(...BLUE); doc.setFont('helvetica', 'bold'); T('DEVIS INDICATIF', W - M, 19, { align: 'right' });
+    doc.setTextColor(...NAVY); doc.setFontSize(17); T(qn, W - M, 27, { align: 'right' });
+    doc.setDrawColor(...NAVY); doc.setLineWidth(.6); doc.line(M, 34, W - M, 34);
+    const box = (x, y, w, h, lab, lines) => { doc.setFillColor(245, 248, 253); doc.roundedRect(x, y, w, h, 2.5, 2.5, 'F'); doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(...GREY); T(lab, x + 5, y + 6.5); doc.setTextColor(...NAVY); doc.setFontSize(9.5); lines.forEach((l, i) => { doc.setFont('helvetica', i === 0 ? 'bold' : 'normal'); T(l, x + 5, y + 12 + i * 4.8); }); };
+    const cw = (W - 2 * M - 6) / 2;
+    box(M, 40, cw, 34, 'ÉMIS PAR', ['Tunnel Forge — Loïc Houngninou', 'Cotonou, Bénin', EMAIL]);
+    box(M + cw + 6, 40, cw, 34, 'POUR', [q.nom, q.ent, q.email, q.pays].filter(Boolean).slice(0, 4));
+    box(M, 78, cw, 17, 'DATE', [df(d)]); box(M + cw + 6, 78, cw, 17, 'VALIDITÉ', ['Jusqu\'au ' + df(v)]);
+    let y = 106; doc.setFont('helvetica', 'bold'); doc.setFontSize(7); doc.setTextColor(...GREY); T('PRESTATION', M, y); T('MONTANT', W - M, y, { align: 'right' });
+    doc.setDrawColor(217, 226, 239); doc.setLineWidth(.3); doc.line(M, y + 2.5, W - M, y + 2.5); y += 9;
+    doc.setTextColor(...NAVY); doc.setFontSize(11); T(offer.no + ' · ' + offer.name, M, y); doc.setFontSize(8); doc.setFont('helvetica', 'normal'); doc.setTextColor(...GREY); T('à partir de', W - M, y - 1, { align: 'right' });
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...NAVY); T(fmt(offer.xof, cur), W - M, y + 4.5, { align: 'right' });
+    y += 6; doc.setFont('helvetica', 'normal'); doc.setFontSize(9.5); doc.setTextColor(51, 68, 95);
+    q.opts.forEach(o => { const ls = doc.splitTextToSize(pdfTxt(o), 120); doc.setFillColor(...BLUE); doc.circle(M + 1.5, y - 1.1, .7, 'F'); doc.text(ls, M + 5, y); y += ls.length * 4.6; });
+    y += 2; doc.line(M, y, W - M, y); y += 7;
+    const P = window.TF_PROMO;
+    if (P && P.pct) { doc.setFontSize(9.5); doc.setTextColor(...BLUE); doc.setFont('helvetica', 'bold'); T(P.t + ' (-' + P.pct + ' %)', M, y); T('- ' + fmt(offer.xof - net(), cur), W - M, y, { align: 'right' }); y += 8; }
+    doc.setFillColor(...NAVY); doc.roundedRect(W - M - 82, y, 82, 20, 3, 3, 'F'); doc.setTextColor(159, 179, 207); doc.setFontSize(7); T('TOTAL INDICATIF (À PARTIR DE)', W - M - 77, y + 7);
+    doc.setTextColor(255, 255, 255); doc.setFontSize(15); T(fmt(net(), cur), W - M - 77, y + 15); y += 26;
+    if (cur !== 'XOF') { doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(...GREY); T('Équivalent : ' + fmt(net(), 'XOF') + ' (conversion indicative).', W - M, y, { align: 'right' }); y += 7; }
+    const note = (title, body) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(9); const ls = doc.splitTextToSize(pdfTxt(body), W - 2 * M - 10); const h = ls.length * 4.4 + (title ? 11 : 7); doc.setDrawColor(185, 199, 220); doc.setLineDashPattern([1.2, 1], 0); doc.roundedRect(M, y, W - 2 * M, h, 2.5, 2.5, 'S'); doc.setLineDashPattern([], 0); doc.setTextColor(51, 68, 95); let yy = y + 6; if (title) { doc.setFont('helvetica', 'bold'); T(title, M + 5, yy); yy += 5; doc.setFont('helvetica', 'normal'); } doc.text(ls, M + 5, yy); y += h + 5; };
+    if (q.msg) note('Précisions du client :', q.msg);
+    note('', 'Ce devis est une base de travail : le montant final dépend du périmètre (nombre de pages, contenus, intégrations). L\'hébergement, le nom de domaine, les abonnements logiciels et les dépenses publicitaires sont précisés séparément. Aucun engagement avant validation écrite des deux parties.');
+    doc.setFontSize(8); doc.setTextColor(...GREY); T('Tunnel Forge · ' + EMAIL + ' · WhatsApp +229 01 44 70 41 54', M, 284); T('Devis généré depuis le site le ' + df(d), W - M, 284, { align: 'right' });
+    return doc;
+  };
+  const doPDF = async () => { if (!valid()) return; const q0 = data();
+    sendLoic(q0).then(ok => status(ok ? 'Devis téléchargé, et transmis à Loïc. Il vous répond sous 24 h ouvrées.' : 'Devis téléchargé. Pensez à l’envoyer à Loïc (bouton « Envoyer à Loïc » ou WhatsApp).', ok));
+    try { const J = await loadPDF(); buildPDF(J, q0).save(`Devis-${qn}-Tunnel-Forge.pdf`); }
+    catch (e) { const ifr = document.createElement('iframe'); ifr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(ifr); ifr.srcdoc = quoteHTML(q0); ifr.onload = () => { try { ifr.contentWindow.focus(); ifr.contentWindow.print(); } catch (_) { doHTML(); } setTimeout(() => ifr.remove(), 60000); }; } };
   const doHTML = () => { if (!valid()) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([quoteHTML(data())], { type: 'text/html' })); a.download = `Devis-${qn}-Tunnel-Forge.html`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); };
   const doMail = async () => { if (!valid()) return; const q = data();
     status('Envoi en cours…', true);
