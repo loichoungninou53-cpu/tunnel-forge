@@ -1327,6 +1327,7 @@ a.av__who:hover b{text-decoration:underline;text-underline-offset:3px}
 .pcard:hover .pcard__ic,.xcard:hover .xcard__ic,.wcard:hover .wcard__ic{background:linear-gradient(160deg,#1677ff,#0b4fb8);color:#fff;transition:background .3s,color .3s}
 @media (prefers-reduced-motion:reduce){.icx.is-play,.icx.is-play svg [pathLength]{animation:none!important}}
 .av__ph{width:44px;height:44px;flex:0 0 44px;border-radius:50%;object-fit:cover;border:2px solid rgba(85,184,255,.35)}
+@media (max-width:760px){.rot__label{font-size:9px;padding:3px 6px;top:auto;bottom:-6px;left:auto;right:-10px;transform:none;margin:0}}
 
 /* ===== Tarifs : plus compacts + carrousel sur mobile ===== */
 .offers{gap:16px}

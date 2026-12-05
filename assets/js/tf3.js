@@ -248,13 +248,14 @@
       if (sent) {
         $('[data-ok-title]', okBox).textContent = 'Demande envoyée.';
         $('[data-ok-text]', okBox).textContent = 'Merci ' + (data.nom || '').split(' ')[0] + '. Votre message est bien parti. Nous vous répondrons par email pour échanger sur votre projet et ses prochaines étapes.';
-        $('[data-ok-mail]', okBox).hidden = true;
+        $('[data-ok-mail]', okBox).hidden = true; const wa0 = $('[data-ok-wa]', okBox); if (wa0) wa0.hidden = true;
       } else {
         const body = Object.entries(data).filter(([k, v]) => v && !k.startsWith('_')).map(([k, v]) => `${k.charAt(0).toUpperCase() + k.slice(1)} : ${v}`).join('\n');
         const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         $('[data-ok-title]', okBox).textContent = 'Votre message est prêt.';
-        $('[data-ok-text]', okBox).textContent = 'L’envoi direct n’a pas pu aboutir depuis ce navigateur. Cliquez ci-dessous : votre messagerie s’ouvrira avec votre demande déjà rédigée, adressée à ' + EMAIL + '.';
+        $('[data-ok-text]', okBox).textContent = 'L’envoi direct n’a pas pu aboutir depuis ce navigateur. Cliquez ci-dessous : votre messagerie (ou WhatsApp) s’ouvrira avec votre demande déjà rédigée, adressée à Loïc.';
         const m = $('[data-ok-mail]', okBox); m.hidden = false; m.href = href;
+        const wa = $('[data-ok-wa]', okBox); if (wa) { wa.hidden = false; wa.href = wa.href.split('?')[0] + '?text=' + encodeURIComponent(subject + '\n\n' + body); }
       }
       wrap.classList.add('is-sent');
       okBox.setAttribute('tabindex', '-1'); okBox.focus({ preventScroll: true });
