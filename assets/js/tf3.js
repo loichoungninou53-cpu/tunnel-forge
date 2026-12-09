@@ -743,7 +743,7 @@
         const r = sp && sp.getBoundingClientRect();
         if (r && r.top < mid && r.bottom > mid * .8) {
           const stage = $('#projets .sp__panel:not([hidden]) .sp__desk') || $('#projets .sp__main');
-          perch(stage, .97, () => {
+          perch(null, 0, () => { /* reste au dock : ne couvre jamais le rideau avant/après */
             if (first('sp')) { M.say('Chaque aperçu <b>défile tout seul</b>. Changez de projet ' + (innerWidth >= 900 ? 'à gauche' : 'juste au-dessus') + ', puis ouvrez la page complète : elle est vraiment navigable.', [], 6500); pointAt($('#projets .sp__panel:not([hidden]) .sp__cta')); }
           });
           return;
