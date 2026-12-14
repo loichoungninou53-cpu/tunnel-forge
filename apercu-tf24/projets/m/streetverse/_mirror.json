@@ -1,0 +1,17 @@
+{
+ "files": 5,
+ "miss": [
+  [
+   "/characters/${n.id}-sm.webp",
+   "html-fallback"
+  ],
+  [
+   "/characters/${e.id}-sm.webp",
+   "html-fallback"
+  ]
+ ],
+ "tops": [
+  "assets",
+  "characters"
+ ]
+}

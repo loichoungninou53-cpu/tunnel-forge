@@ -1,0 +1,50 @@
+{
+ "files": 1,
+ "miss": [
+  [
+   "/assets/style-3.mp4",
+   "html-fallback"
+  ],
+  [
+   "/assets/style-4.mp4",
+   "html-fallback"
+  ],
+  [
+   "/assets/logo-light.png",
+   "html-fallback"
+  ],
+  [
+   "/assets/apple-touch-icon.png",
+   "html-fallback"
+  ],
+  [
+   "/assets/demo-caption-studio.mp4",
+   "html-fallback"
+  ],
+  [
+   "/assets/logo-dark.png",
+   "html-fallback"
+  ],
+  [
+   "/assets/favicon-32.png",
+   "html-fallback"
+  ],
+  [
+   "/assets/style-5.mp4",
+   "html-fallback"
+  ],
+  [
+   "/assets/style-1.mp4",
+   "html-fallback"
+  ],
+  [
+   "/assets/style-2.mp4",
+   "html-fallback"
+  ],
+  [
+   "/assets/preview.jpg",
+   "html-fallback"
+  ]
+ ],
+ "tops": []
+}
