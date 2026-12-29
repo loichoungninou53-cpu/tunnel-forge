@@ -35,11 +35,20 @@
     border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;cursor:pointer;
   }
   .install-banner{
-    display:none;margin-top:16px;padding:14px 16px;border-radius:16px;
+    display:flex;margin-top:16px;padding:14px 16px;border-radius:16px;
     background:linear-gradient(135deg,rgba(22,119,255,.25),rgba(34,197,94,.18));
     border:1px solid rgba(85,184,255,.45);align-items:center;justify-content:space-between;gap:12px;
   }
-  .install-banner.show{display:flex}
+  .install-banner.hide{display:none}
+  .install-help{
+    display:none;margin-top:12px;padding:15px 16px;border-radius:16px;
+    background:#102544;border:1.5px solid rgba(85,184,255,.55);font-size:13.5px;color:#eaf4ff;
+  }
+  .install-help.show{display:block}
+  .install-help ol{margin:8px 0 0 18px;display:flex;flex-direction:column;gap:6px}
+  .copy-row{display:flex;gap:8px;margin-top:10px}
+  .copy-row input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#061020;color:#86efac;font-size:12.5px}
+  .copy-row button{padding:9px 14px;border-radius:10px;border:0;background:#22c55e;color:#052e16;font-weight:800;font-size:12.5px;cursor:pointer}
   .install-banner b{display:block;font-size:14px}
   .install-banner span{font-size:12.5px;color:var(--muted)}
   .ibtn{
@@ -231,18 +240,87 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
+const LIVE_PWA_URL = 'https://loichoungninou53-cpu.github.io/tunnel-forge/depot/';
+const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+if (isStandalone) {
+  $('installBanner').classList.add('hide');
+} else if (inIframe) {
+  $('installSub').textContent = 'L’aperçu Arena bloque l’installation directe : ouvre dans Chrome';
+}
+
+function fallbackCopy(txt) {
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) return true;
+  } catch (e) {}
+  return false;
+}
+
+window.copyDirectUrl = async (btn) => {
+  const k = await loadKeyEverywhere();
+  const full = k ? (LIVE_PWA_URL + '#k=' + encodeURIComponent(k)) : LIVE_PWA_URL;
+  let ok = fallbackCopy(full);
+  if (!ok && navigator.clipboard) {
+    try { await navigator.clipboard.writeText(full); ok = true; } catch (e) {}
+  }
+  btn.textContent = ok ? 'Lien copié !' : 'Sélectionne le lien';
+  const inp = document.getElementById('directUrlInput');
+  if (inp) { inp.focus(); inp.select(); }
+};
+
 let deferredPrompt = null;
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
   deferredPrompt = e;
-  $('installBanner').classList.add('show');
 });
+window.addEventListener('appinstalled', () => {
+  $('installBanner').classList.add('hide');
+  $('installHelp').classList.remove('show');
+});
+
 $('btnInstall').addEventListener('click', async () => {
-  if (!deferredPrompt) return;
-  deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  $('installBanner').classList.remove('show');
+  if (deferredPrompt && !inIframe) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    if (choice && choice.outcome === 'accepted') {
+      $('installBanner').classList.add('hide');
+    }
+    deferredPrompt = null;
+    return;
+  }
+  const box = $('installHelp');
+  const k = await loadKeyEverywhere();
+  const full = k ? (LIVE_PWA_URL + '#k=' + encodeURIComponent(k)) : LIVE_PWA_URL;
+  if (inIframe || location.hostname.endsWith('.e2b.app')) {
+    box.innerHTML = `
+      <b>Pourquoi ça ne s'installe pas depuis cet aperçu :</b>
+      <p style="margin-top:5px;color:#bcd8ff">Chrome interdit d'installer une appli depuis un cadre d'aperçu intégré (iframe). Ouvre ta vraie adresse permanente dans Chrome :</p>
+      <div class="copy-row">
+        <input id="directUrlInput" readonly value="${full.replace(/"/g,'&quot;')}" onclick="this.select()">
+        <button type="button" onclick="copyDirectUrl(this)">Copier</button>
+      </div>
+      <ol>
+        <li>Appuie sur <b>Copier</b> ci-dessus (ou clique sur le lien donné dans le chat).</li>
+        <li>Colle-le dans la barre d'adresse de <b>Chrome</b> sur ton téléphone.</li>
+        <li>Dans Chrome, appuie sur <b>Installer</b> (ou menu <b>⋮</b> en haut à droite → <b>Ajouter à l'écran d'accueil</b> → <b>Installer</b>).</li>
+      </ol>`;
+  } else {
+    box.innerHTML = `
+      <b>Installation rapide dans ton navigateur (2 secondes) :</b>
+      <ol>
+        <li>Appuie sur les <b>3 petits points ⋮</b> tout en haut à droite de Chrome (ou bouton Partager sur iPhone).</li>
+        <li>Choisis <b>« Ajouter à l'écran d'accueil »</b> ou <b>« Installer l'application »</b>.</li>
+        <li>Valide sur <b>Installer</b> : l'icône <b>TF Dépôt</b> apparaît sur ton écran d'accueil !</li>
+      </ol>`;
+  }
+  box.classList.add('show');
 });
 
 async function saveKeyEverywhere(k) {
