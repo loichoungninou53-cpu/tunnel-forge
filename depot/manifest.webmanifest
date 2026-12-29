@@ -1,8 +1,8 @@
 {
   "id": "/tunnel-forge/depot/",
-  "name": "TF Dépôt — Vidéos, Audios & ZIP",
+  "name": "TF Dépôt — PDF Carrousels, Vidéos & Audios",
   "short_name": "TF Dépôt",
-  "description": "Boîte de dépôt permanente Tunnel Forge : vidéos, audios, voix-off, archives ZIP et documents.",
+  "description": "Boîte de dépôt permanente Tunnel Forge : PDF d'inspiration carrousels (Instagram & LinkedIn), vidéos, voix-off et ZIP.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

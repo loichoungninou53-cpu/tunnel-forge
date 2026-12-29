@@ -11,11 +11,11 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>TF Dépôt — Vidéos, Audios &amp; ZIP</title>
+<title>TF Dépôt — PDF Carrousels, Vidéos &amp; Audios</title>
 <style>
   :root{
     --bg:#071426;--card:#0d1f3a;--card2:#12294c;--line:rgba(140,180,230,.22);
-    --blue:#1677ff;--light:#55b8ff;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;
+    --blue:#1677ff;--light:#55b8ff;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--pdf:#fb7185;
     --txt:#f2f7ff;--muted:#9fb2cb;
   }
   *{box-sizing:border-box;margin:0}
@@ -81,16 +81,46 @@
     color:#fff;font-weight:700;cursor:pointer;
   }
 
+  /* Bloc Objectif / Consigne Carrousel & Vidéo */
+  .intent-box{
+    margin-top:16px;padding:14px 15px;border-radius:18px;
+    background:var(--card);border:1px solid var(--line);
+  }
+  .intent-lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;display:block}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{
+    padding:7px 12px;border-radius:999px;border:1px solid var(--line);
+    background:#09172c;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;
+  }
+  .chip.active{background:rgba(22,119,255,.24);border-color:var(--light);color:#fff}
+  .chip.pdf-chip.active{background:rgba(251,113,133,.22);border-color:#fb7185;color:#ffe4e6}
+  .note-inp{
+    width:100%;margin-top:10px;padding:10px 13px;border-radius:11px;
+    border:1px solid var(--line);background:#061020;color:#fff;font-size:13.5px;
+  }
+  .note-inp::placeholder{color:#6f86a6}
+
   .actions{
-    margin-top:18px;padding:22px 16px;border-radius:20px;
+    margin-top:14px;padding:20px 16px;border-radius:20px;
     background:var(--card);border:1.5px dashed rgba(85,184,255,.45);
     display:flex;flex-direction:column;gap:11px;
+  }
+  .btn-pdf{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 18px;border-radius:14px;border:1.5px solid rgba(251,113,133,.65);width:100%;
+    background:linear-gradient(135deg,rgba(244,63,94,.28),rgba(22,119,255,.26));color:#fff;
+    font-size:15px;font-weight:800;cursor:pointer;text-align:center;
+    box-shadow:0 12px 28px -12px rgba(244,63,94,.55);
+  }
+  .btn-pdf span.bdg{
+    padding:3px 8px;border-radius:6px;background:#fb7185;color:#2c0612;
+    font-size:10.5px;font-weight:900;letter-spacing:.06em;
   }
   .btn-main{
     display:flex;align-items:center;justify-content:center;gap:10px;
     padding:15px 18px;border-radius:14px;border:0;width:100%;
     background:linear-gradient(180deg,#3b95ff,#1677ff);color:#fff;
-    font-size:15.5px;font-weight:800;cursor:pointer;text-align:center;
+    font-size:15px;font-weight:800;cursor:pointer;text-align:center;
     box-shadow:0 14px 30px -12px rgba(22,119,255,.8);
   }
   .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -101,7 +131,7 @@
   }
   .btn-sec.rec{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.18);color:#fecaca}
   input[type=file]{display:none}
-  .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+  .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
 
   .rec-panel{
     display:none;margin-top:14px;padding:16px;border-radius:16px;
@@ -137,11 +167,13 @@
     display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
     letter-spacing:.06em;margin-right:6px;background:rgba(85,184,255,.16);color:var(--light);
   }
+  .tag.pdf{background:rgba(251,113,133,.22);color:#fda4af;border:1px solid rgba(251,113,133,.35)}
   .tag.zip{background:rgba(245,158,11,.18);color:#fcd34d}
   .tag.aud{background:rgba(168,85,247,.2);color:#d8b4fe}
   .tag.vid{background:rgba(34,197,94,.18);color:#86efac}
   .item b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
   .item small{color:var(--muted);font-size:12px}
+  .item .inote{display:block;margin-top:3px;font-size:12px;color:#9fd0ff;font-style:italic}
   .item-btns{display:flex;gap:6px;flex:none}
   .cbtn{
     background:rgba(22,119,255,.18);color:#bcd8ff;border:1px solid rgba(85,184,255,.35);
@@ -163,7 +195,7 @@
   <div class="topbar">
     <div class="brand">
       <img src="icon-192.png" alt="Tunnel Forge">
-      <div><b>TF DÉPÔT</b><small>Permanent · 24h/24 · Privé</small></div>
+      <div><b>TF DÉPÔT</b><small>Permanent · PDF Carrousels, Vidéos &amp; Audios</small></div>
     </div>
     <button class="gear" id="btnKey" type="button">Clé d'accès</button>
   </div>
@@ -178,8 +210,8 @@
   <div class="install-help" id="installHelp"></div>
 
   <div class="state-pill off" id="statePill"><span class="dot"></span> <span id="stateTxt">Vérification…</span></div>
-  <h1>Importer vidéos, audios, ZIP &amp; fichiers</h1>
-  <p class="sub">Tes fichiers restent stockés dans ton coffre privé même si Arena est fermé. Je les récupère directement quand tu m'écris.</p>
+  <h1>Déposer PDF (Carrousels), vidéos, voix-off &amp; ZIP</h1>
+  <p class="sub">Envoie-moi un PDF de carrousel LinkedIn/Instagram qui t'inspire, une présentation ou des vidéos : j'extrais chaque slide automatiquement pour te créer des carrousels et réels sur mesure.</p>
 
   <div class="auth-box" id="authBox">
     <label for="keyInput">Colle ta clé d'accès privée (une seule fois sur ce téléphone) :</label>
@@ -189,8 +221,22 @@
     </div>
   </div>
 
+  <div class="intent-box">
+    <span class="intent-lbl">Objectif du fichier (optionnel)</span>
+    <div class="chips" id="intentChips">
+      <button type="button" class="chip pdf-chip active" data-intent="Carrousel IG + LinkedIn">PDF → Carrousel IG &amp; LinkedIn</button>
+      <button type="button" class="chip" data-intent="Inspiration Vidéo / Motion">Inspiration Vidéo</button>
+      <button type="button" class="chip" data-intent="Voix-off / Audio">Voix-off</button>
+      <button type="button" class="chip" data-intent="Fichier / Archive">Général</button>
+    </div>
+    <input class="note-inp" id="noteInput" type="text" placeholder="Consigne rapide (ex: Inspire-toi de ce PDF pour un carrousel 7 slides sur les sites web…)">
+  </div>
+
   <div class="actions" id="dropZone">
-    <label class="btn-main" for="fileAll">Choisir des fichiers (ZIP, Audio, Vidéo, PDF, tout)</label>
+    <label class="btn-pdf" for="filePdf"><span class="bdg">PDF</span> Choisir un PDF → Carrousel (IG &amp; LinkedIn)</label>
+    <input id="filePdf" type="file" accept=".pdf,application/pdf" multiple>
+
+    <label class="btn-main" for="fileAll">Choisir tous fichiers (Vidéo, Audio, PDF, ZIP…)</label>
     <input id="fileAll" type="file" multiple>
 
     <div class="btn-row">
@@ -198,7 +244,7 @@
       <input id="fileMedia" type="file" accept="video/*,audio/*,image/*" multiple>
       <button class="btn-sec" id="btnMic" type="button">Micro · Voix-off</button>
     </div>
-    <p class="hint">Tous formats acceptés : .mp4, .mov, .mp3, .wav, .m4a, .zip, .rar, .pdf, .docx… (jusqu'à 200 Mo)</p>
+    <p class="hint">Formats pris en charge : <b>.pdf</b> (carrousels LinkedIn, guides, slides), .mp4, .mov, .mp3, .wav, .m4a, .png, .zip… (jusqu'à 200 Mo)</p>
   </div>
 
   <div class="rec-panel" id="recPanel">
@@ -220,7 +266,7 @@
   </div>
 
   <div class="tip">
-    <strong>Comment l'utiliser :</strong> dépose tes vidéos, voix-off ou fichiers <code>.zip</code> ici. Dès que c'est à 100 %, dis-moi dans le chat Arena : <em>« C'est dans TF Dépôt, fais-moi… »</em>.
+    <strong>Astuce PDF → Carrousel :</strong> dépose n'importe quel PDF (un carrousel LinkedIn que tu adores, une présentation ou un guide). J'analyse automatiquement chaque slide (design, structure, couleurs et textes) pour te livrer le carrousel en <b>PNG 4:5 (Instagram)</b> + <b>PDF (LinkedIn)</b> !
   </div>
 
   <div class="sec-head">
@@ -232,10 +278,19 @@
 
 <script>
 const REPO = 'loichoungninou53-cpu/tf-depot';
-const CHUNK_SIZE = 4 * 1024 * 1024; // 4 Mo par bloc
+const CHUNK_SIZE = 4 * 1024 * 1024;
 const MAX_BYTES = 200 * 1024 * 1024;
 const AUTH_CACHE = 'tf-depot-auth-v1';
 const $ = id => document.getElementById(id);
+
+let currentIntent = 'Carrousel IG + LinkedIn';
+document.querySelectorAll('#intentChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#intentChips .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentIntent = btn.dataset.intent || '';
+  });
+});
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -360,12 +415,13 @@ function fmtSize(n) {
   return (n / 1048576).toFixed(2) + ' Mo';
 }
 
-function fileTag(name) {
+function fileTag(name, intent) {
   const ext = (name.split('.').pop() || '').toLowerCase();
+  if (ext === 'pdf') return ['PDF · CARROUSEL', 'pdf'];
   if (['mp4','mov','webm','mkv','avi','m4v'].includes(ext)) return ['VIDÉO', 'vid'];
   if (['mp3','wav','m4a','ogg','opus','aac','flac'].includes(ext)) return ['AUDIO', 'aud'];
   if (['zip','rar','7z','tar','gz'].includes(ext)) return ['ZIP', 'zip'];
-  return [ext ? ext.toUpperCase().slice(0,5) : 'FICHIER', ''];
+  return [ext ? ext.toUpperCase().slice(0,6) : 'FICHIER', ''];
 }
 
 async function gh(method, path, body, raw = false) {
@@ -421,16 +477,22 @@ async function refreshList() {
       return;
     }
     $('fileList').innerHTML = items.map(f => {
-      const [tLabel, tCls] = fileTag(f.name);
+      const [tLabel, tCls] = fileTag(f.name, f.intent);
       const safe = f.name.replace(/[<>&"']/g, '');
+      const safeNote = (f.note || '').replace(/[<>&"']/g, '');
+      const safeIntent = (f.intent || '').replace(/[<>&"']/g, '');
       const d = f.date ? new Date(f.date).toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+      const extra = (safeIntent || safeNote)
+        ? `<span class="inote">${safeIntent ? '[' + safeIntent + '] ' : ''}${safeNote}</span>`
+        : '';
       return `<div class="item">
         <div class="item-left">
           <span class="tag ${tCls}">${tLabel}</span><small>${fmtSize(f.size)} · ${d}</small>
           <b>${safe}</b>
+          ${extra}
         </div>
         <div class="item-btns">
-          <button class="cbtn" onclick="copyMsg('${encodeURIComponent(f.name)}')">Copier</button>
+          <button class="cbtn" onclick="copyMsg('${encodeURIComponent(f.name)}','${encodeURIComponent(f.intent||'')}','${encodeURIComponent(f.note||'')}')">Copier</button>
           <button class="del" onclick="deleteItem('${encodeURIComponent(f.id)}')">Suppr.</button>
         </div>
       </div>`;
@@ -443,10 +505,21 @@ async function refreshList() {
   }
 }
 
-window.copyMsg = async (encName) => {
+window.copyMsg = async (encName, encIntent, encNote) => {
   const n = decodeURIComponent(encName);
-  const txt = `J'ai déposé "${n}" dans TF Dépôt.`;
-  try { await navigator.clipboard.writeText(txt); alert('Message copié : ' + txt); } catch (e) {}
+  const intent = decodeURIComponent(encIntent || '');
+  const note = decodeURIComponent(encNote || '');
+  const isPdf = n.toLowerCase().endsWith('.pdf');
+  let txt = isPdf
+    ? `J'ai déposé le PDF "${n}" dans TF Dépôt pour que tu t'en inspires et me crées un carrousel Instagram + LinkedIn.`
+    : `J'ai déposé "${n}" dans TF Dépôt.`;
+  if (note) txt += ` Consigne : ${note}`;
+  else if (intent && !isPdf) txt += ` (${intent})`;
+  let ok = fallbackCopy(txt);
+  if (!ok && navigator.clipboard) {
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+  }
+  alert('Message copié :\n' + txt);
 };
 
 window.deleteItem = async (encId) => {
@@ -485,7 +558,7 @@ function blobToBase64(blob) {
   });
 }
 
-async function uploadOneFile(file) {
+async function uploadOneFile(file, forcedIntent = '') {
   const key = await loadKeyEverywhere();
   if (!key) {
     $('authBox').classList.add('show');
@@ -543,11 +616,16 @@ async function uploadOneFile(file) {
     const baseTree = (await gh('GET', 'git/commits/' + commitSha)).tree.sha;
     const items = await getManifest();
     const safeName = file.name.replace(/[/\\]/g, '_');
+    const isPdf = safeName.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
+    const finalIntent = forcedIntent || (isPdf ? 'Carrousel IG + LinkedIn' : currentIntent);
+    const userNote = ($('noteInput').value || '').trim();
     items.unshift({
       id,
       name: safeName,
       size: file.size,
-      type: file.type || 'application/octet-stream',
+      type: file.type || (isPdf ? 'application/pdf' : 'application/octet-stream'),
+      intent: finalIntent,
+      note: userNote,
       date: new Date().toISOString(),
       chunks
     });
@@ -560,7 +638,7 @@ async function uploadOneFile(file) {
     treeEntries.push({path: 'manifest.json', mode: '100644', type: 'blob', sha: mb.sha});
     const newTree = await gh('POST', 'git/trees', {base_tree: baseTree, tree: treeEntries});
     const newCommit = await gh('POST', 'git/commits', {
-      message: 'Dépôt: ' + safeName,
+      message: (isPdf ? 'PDF Carrousel: ' : 'Dépôt: ') + safeName,
       tree: newTree.sha,
       parents: [commitSha]
     });
@@ -568,7 +646,10 @@ async function uploadOneFile(file) {
 
     bar.style.width = '100%'; pct.textContent = '100%';
     st.className = 'status ok';
-    st.textContent = 'Enregistré à 100 % dans ton coffre privé ! Tu peux m’écrire dans le chat.';
+    st.textContent = isPdf
+      ? 'PDF enregistré à 100 % ! Écris-moi dans le chat pour que je génère ton carrousel IG + LinkedIn.'
+      : 'Enregistré à 100 % dans ton coffre privé ! Tu peux m’écrire dans le chat.';
+    $('noteInput').value = '';
     await refreshList();
   } catch (e) {
     st.className = 'status err';
@@ -576,11 +657,15 @@ async function uploadOneFile(file) {
   }
 }
 
-async function handleFiles(fileList) {
+async function handleFiles(fileList, forcedIntent = '') {
   const arr = [...(fileList || [])];
-  for (const f of arr) await uploadOneFile(f);
+  for (const f of arr) await uploadOneFile(f, forcedIntent);
 }
 
+$('filePdf').addEventListener('change', async e => {
+  await handleFiles(e.target.files, 'Carrousel IG + LinkedIn');
+  e.target.value = '';
+});
 $('fileAll').addEventListener('change', async e => { await handleFiles(e.target.files); e.target.value = ''; });
 $('fileMedia').addEventListener('change', async e => { await handleFiles(e.target.files); e.target.value = ''; });
 $('btnKey').addEventListener('click', () => $('authBox').classList.toggle('show'));
@@ -620,7 +705,7 @@ $('btnMic').addEventListener('click', async () => {
       const blob = new Blob(recChunks, {type: mediaRec.mimeType || 'audio/webm'});
       const fname = `voix-off-${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
       const f = new File([blob], fname, {type: blob.type});
-      await uploadOneFile(f);
+      await uploadOneFile(f, 'Voix-off / Audio');
     };
     mediaRec.start();
   } catch (e) {
