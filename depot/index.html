@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#071426">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TF Dépôt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>TF Dépôt — Vidéos, Audios &amp; ZIP</title>
+<style>
+  :root{
+    --bg:#071426;--card:#0d1f3a;--card2:#12294c;--line:rgba(140,180,230,.22);
+    --blue:#1677ff;--light:#55b8ff;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;
+    --txt:#f2f7ff;--muted:#9fb2cb;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(95% 45% at 50% 0%,rgba(22,119,255,.28),transparent 70%),var(--bg);
+    color:var(--txt);min-height:100vh;padding:20px 16px 60px;line-height:1.45;
+  }
+  .wrap{max-width:540px;margin:0 auto}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 8px 20px -6px rgba(22,119,255,.65)}
+  .brand b{display:block;font-size:15.5px;letter-spacing:.08em}
+  .brand small{display:block;font-size:11.5px;color:var(--muted)}
+  .gear{
+    background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);
+    border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;cursor:pointer;
+  }
+  .install-banner{
+    display:none;margin-top:16px;padding:14px 16px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(22,119,255,.25),rgba(34,197,94,.18));
+    border:1px solid rgba(85,184,255,.45);align-items:center;justify-content:space-between;gap:12px;
+  }
+  .install-banner.show{display:flex}
+  .install-banner b{display:block;font-size:14px}
+  .install-banner span{font-size:12.5px;color:var(--muted)}
+  .ibtn{
+    background:#22c55e;color:#052e16;border:0;border-radius:999px;
+    padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer;flex:none;
+  }
+  .state-pill{
+    display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 13px;
+    border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#86efac;
+  }
+  .state-pill.off{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.45);color:#fcd34d}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-top:12px}
+  .sub{color:var(--muted);font-size:14px;margin-top:5px}
+
+  .auth-box{
+    display:none;margin-top:16px;padding:18px;border-radius:18px;
+    background:var(--card);border:1.5px solid rgba(245,158,11,.45);
+  }
+  .auth-box.show{display:block}
+  .auth-box label{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px}
+  .auth-row{display:flex;gap:8px}
+  .auth-row input{
+    flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+    background:#061020;color:#fff;font-size:14px;
+  }
+  .auth-row button{
+    padding:12px 18px;border-radius:12px;border:0;background:var(--blue);
+    color:#fff;font-weight:700;cursor:pointer;
+  }
+
+  .actions{
+    margin-top:18px;padding:22px 16px;border-radius:20px;
+    background:var(--card);border:1.5px dashed rgba(85,184,255,.45);
+    display:flex;flex-direction:column;gap:11px;
+  }
+  .btn-main{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:15px 18px;border-radius:14px;border:0;width:100%;
+    background:linear-gradient(180deg,#3b95ff,#1677ff);color:#fff;
+    font-size:15.5px;font-weight:800;cursor:pointer;text-align:center;
+    box-shadow:0 14px 30px -12px rgba(22,119,255,.8);
+  }
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-sec{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 12px;border-radius:14px;border:1px solid var(--line);
+    background:var(--card2);color:var(--txt);font-size:13.5px;font-weight:700;cursor:pointer;text-align:center;
+  }
+  .btn-sec.rec{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.18);color:#fecaca}
+  input[type=file]{display:none}
+  .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:4px}
+
+  .rec-panel{
+    display:none;margin-top:14px;padding:16px;border-radius:16px;
+    background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);text-align:center;
+  }
+  .rec-panel.show{display:block}
+  .rec-time{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:#fca5a5}
+  .rec-actions{margin-top:12px;display:flex;gap:10px;justify-content:center}
+  .rec-actions button{padding:11px 20px;border-radius:999px;border:0;font-weight:700;cursor:pointer;font-size:14px}
+
+  .prog-card{
+    display:none;margin-top:16px;padding:16px;border-radius:16px;
+    background:var(--card);border:1px solid var(--line);
+  }
+  .prog-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700}
+  .prog-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
+  .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#1677ff,#55b8ff);transition:width .18s}
+  .status{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .status.ok{color:#86efac;font-weight:700}
+  .status.err{color:#fca5a5;font-weight:700}
+
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px}
+  .sec-title{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .ref-btn{background:none;border:0;color:var(--light);font-size:13px;font-weight:700;cursor:pointer}
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{
+    padding:13px 14px;border-radius:15px;background:var(--card);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+  }
+  .item-left{min-width:0;flex:1}
+  .tag{
+    display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
+    letter-spacing:.06em;margin-right:6px;background:rgba(85,184,255,.16);color:var(--light);
+  }
+  .tag.zip{background:rgba(245,158,11,.18);color:#fcd34d}
+  .tag.aud{background:rgba(168,85,247,.2);color:#d8b4fe}
+  .tag.vid{background:rgba(34,197,94,.18);color:#86efac}
+  .item b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+  .item small{color:var(--muted);font-size:12px}
+  .item-btns{display:flex;gap:6px;flex:none}
+  .cbtn{
+    background:rgba(22,119,255,.18);color:#bcd8ff;border:1px solid rgba(85,184,255,.35);
+    border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .del{
+    background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3);
+    border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;
+  }
+  .empty{padding:18px;border-radius:14px;background:rgba(255,255,255,.03);color:var(--muted);font-size:13.5px;text-align:center}
+  .tip{
+    margin-top:20px;padding:14px 15px;border-radius:14px;
+    background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.28);font-size:13px;color:#d1fae5;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <img src="icon-192.png" alt="Tunnel Forge">
+      <div><b>TF DÉPÔT</b><small>Permanent · 24h/24 · Privé</small></div>
+    </div>
+    <button class="gear" id="btnKey" type="button">Clé d'accès</button>
+  </div>
+
+  <div class="install-banner" id="installBanner">
+    <div>
+      <b>Installer TF Dépôt sur l'écran d'accueil</b>
+      <span>Accès direct en 1 clic comme une vraie appli</span>
+    </div>
+    <button class="ibtn" id="btnInstall" type="button">Installer</button>
+  </div>
+
+  <div class="state-pill off" id="statePill"><span class="dot"></span> <span id="stateTxt">Vérification…</span></div>
+  <h1>Importer vidéos, audios, ZIP &amp; fichiers</h1>
+  <p class="sub">Tes fichiers restent stockés dans ton coffre privé même si Arena est fermé. Je les récupère directement quand tu m'écris.</p>
+
+  <div class="auth-box" id="authBox">
+    <label for="keyInput">Colle ta clé d'accès privée (une seule fois sur ce téléphone) :</label>
+    <div class="auth-row">
+      <input id="keyInput" type="password" placeholder="ghp_..." autocomplete="off">
+      <button id="btnSaveKey" type="button">Connecter</button>
+    </div>
+  </div>
+
+  <div class="actions" id="dropZone">
+    <label class="btn-main" for="fileAll">Choisir des fichiers (ZIP, Audio, Vidéo, PDF, tout)</label>
+    <input id="fileAll" type="file" multiple>
+
+    <div class="btn-row">
+      <label class="btn-sec" for="fileMedia">Galerie Vidéo / Photo</label>
+      <input id="fileMedia" type="file" accept="video/*,audio/*,image/*" multiple>
+      <button class="btn-sec" id="btnMic" type="button">Micro · Voix-off</button>
+    </div>
+    <p class="hint">Tous formats acceptés : .mp4, .mov, .mp3, .wav, .m4a, .zip, .rar, .pdf, .docx… (jusqu'à 200 Mo)</p>
+  </div>
+
+  <div class="rec-panel" id="recPanel">
+    <div style="font-size:13px;color:#fecaca;margin-bottom:4px">Enregistrement vocal en cours…</div>
+    <div class="rec-time" id="recTime">00:00</div>
+    <div class="rec-actions">
+      <button id="btnRecStop" type="button" style="background:#22c55e;color:#052e16">Terminer &amp; envoyer</button>
+      <button id="btnRecCancel" type="button" style="background:rgba(255,255,255,.12);color:#fff">Annuler</button>
+    </div>
+  </div>
+
+  <div class="prog-card" id="progCard">
+    <div class="prog-top">
+      <span class="prog-name" id="progName">—</span>
+      <span id="progPct">0%</span>
+    </div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="status" id="progStatus">Préparation…</div>
+  </div>
+
+  <div class="tip">
+    <strong>Comment l'utiliser :</strong> dépose tes vidéos, voix-off ou fichiers <code>.zip</code> ici. Dès que c'est à 100 %, dis-moi dans le chat Arena : <em>« C'est dans TF Dépôt, fais-moi… »</em>.
+  </div>
+
+  <div class="sec-head">
+    <span class="sec-title">Fichiers présents dans ton coffre</span>
+    <button class="ref-btn" id="btnRefresh" type="button">Actualiser</button>
+  </div>
+  <div class="list" id="fileList"><div class="empty">Chargement…</div></div>
+</div>
+
+<script>
+const REPO = 'loichoungninou53-cpu/tf-depot';
+const CHUNK_SIZE = 4 * 1024 * 1024; // 4 Mo par bloc
+const MAX_BYTES = 200 * 1024 * 1024;
+const AUTH_CACHE = 'tf-depot-auth-v1';
+const $ = id => document.getElementById(id);
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $('installBanner').classList.add('show');
+});
+$('btnInstall').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $('installBanner').classList.remove('show');
+});
+
+async function saveKeyEverywhere(k) {
+  k = (k || '').trim();
+  if (!k) return;
+  localStorage.setItem('tf_depot_key', k);
+  try {
+    const c = await caches.open(AUTH_CACHE);
+    await c.put('/tf-local-key', new Response(k));
+  } catch (e) {}
+}
+
+async function loadKeyEverywhere() {
+  if (location.hash && location.hash.startsWith('#k=')) {
+    const hk = decodeURIComponent(location.hash.slice(3)).trim();
+    history.replaceState(null, '', location.pathname + location.search);
+    if (hk) await saveKeyEverywhere(hk);
+  }
+  let k = localStorage.getItem('tf_depot_key') || '';
+  if (!k) {
+    try {
+      const c = await caches.open(AUTH_CACHE);
+      const r = await c.match('/tf-local-key');
+      if (r) {
+        k = (await r.text()).trim();
+        if (k) localStorage.setItem('tf_depot_key', k);
+      }
+    } catch (e) {}
+  }
+  return k;
+}
+
+function fmtSize(n) {
+  if (n < 1024) return n + ' o';
+  if (n < 1048576) return (n / 1024).toFixed(1) + ' Ko';
+  return (n / 1048576).toFixed(2) + ' Mo';
+}
+
+function fileTag(name) {
+  const ext = (name.split('.').pop() || '').toLowerCase();
+  if (['mp4','mov','webm','mkv','avi','m4v'].includes(ext)) return ['VIDÉO', 'vid'];
+  if (['mp3','wav','m4a','ogg','opus','aac','flac'].includes(ext)) return ['AUDIO', 'aud'];
+  if (['zip','rar','7z','tar','gz'].includes(ext)) return ['ZIP', 'zip'];
+  return [ext ? ext.toUpperCase().slice(0,5) : 'FICHIER', ''];
+}
+
+async function gh(method, path, body, raw = false) {
+  const key = await loadKeyEverywhere();
+  if (!key) throw new Error('NO_KEY');
+  const headers = {
+    'Authorization': 'Bearer ' + key,
+    'Accept': raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28'
+  };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const resp = await fetch('https://api.github.com/repos/' + REPO + '/' + path, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+    cache: 'no-store'
+  });
+  if (!resp.ok) {
+    const errTxt = await resp.text().catch(() => '');
+    const err = new Error('HTTP ' + resp.status + ' ' + errTxt.slice(0, 120));
+    err.status = resp.status;
+    throw err;
+  }
+  return raw ? resp.text() : resp.json();
+}
+
+async function getManifest() {
+  try {
+    const txt = await gh('GET', 'contents/manifest.json?t=' + Date.now(), undefined, true);
+    return JSON.parse(txt);
+  } catch (e) {
+    if (e.status === 404) return [];
+    throw e;
+  }
+}
+
+async function refreshList() {
+  const key = await loadKeyEverywhere();
+  if (!key) {
+    $('statePill').className = 'state-pill off';
+    $('stateTxt').textContent = 'Clé requise (1 seule fois)';
+    $('authBox').classList.add('show');
+    $('fileList').innerHTML = '<div class="empty">Connecte ta clé ci-dessus pour accéder à ton coffre privé.</div>';
+    return;
+  }
+  try {
+    const items = await getManifest();
+    $('statePill').className = 'state-pill';
+    $('stateTxt').textContent = 'Connecté · Coffre privé actif';
+    $('authBox').classList.remove('show');
+    if (!items.length) {
+      $('fileList').innerHTML = '<div class="empty">Aucun fichier dans le coffre pour l’instant.</div>';
+      return;
+    }
+    $('fileList').innerHTML = items.map(f => {
+      const [tLabel, tCls] = fileTag(f.name);
+      const safe = f.name.replace(/[<>&"']/g, '');
+      const d = f.date ? new Date(f.date).toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+      return `<div class="item">
+        <div class="item-left">
+          <span class="tag ${tCls}">${tLabel}</span><small>${fmtSize(f.size)} · ${d}</small>
+          <b>${safe}</b>
+        </div>
+        <div class="item-btns">
+          <button class="cbtn" onclick="copyMsg('${encodeURIComponent(f.name)}')">Copier</button>
+          <button class="del" onclick="deleteItem('${encodeURIComponent(f.id)}')">Suppr.</button>
+        </div>
+      </div>`;
+    }).join('');
+  } catch (e) {
+    $('statePill').className = 'state-pill off';
+    $('stateTxt').textContent = e.status === 401 ? 'Clé invalide' : 'Hors ligne / erreur';
+    if (e.status === 401) $('authBox').classList.add('show');
+    $('fileList').innerHTML = '<div class="empty">Impossible de lire le coffre (' + (e.message || 'réseau') + ').</div>';
+  }
+}
+
+window.copyMsg = async (encName) => {
+  const n = decodeURIComponent(encName);
+  const txt = `J'ai déposé "${n}" dans TF Dépôt.`;
+  try { await navigator.clipboard.writeText(txt); alert('Message copié : ' + txt); } catch (e) {}
+};
+
+window.deleteItem = async (encId) => {
+  const id = decodeURIComponent(encId);
+  if (!confirm('Supprimer ce fichier du coffre ?')) return;
+  try {
+    const items = await getManifest();
+    const target = items.find(x => x.id === id);
+    if (!target) return;
+    const next = items.filter(x => x.id !== id);
+    const ref = await gh('GET', 'git/ref/heads/main');
+    const commitSha = ref.object.sha;
+    const baseTree = (await gh('GET', 'git/commits/' + commitSha)).tree.sha;
+    const mb = await gh('POST', 'git/blobs', {content: btoa(unescape(encodeURIComponent(JSON.stringify(next, null, 2)))), encoding: 'base64'});
+    const treeEntries = (target.chunks || []).map(c => ({path: c.path, mode: '100644', type: 'blob', sha: null}));
+    treeEntries.push({path: 'manifest.json', mode: '100644', type: 'blob', sha: mb.sha});
+    const newTree = await gh('POST', 'git/trees', {base_tree: baseTree, tree: treeEntries});
+    const newCommit = await gh('POST', 'git/commits', {message: 'Suppression ' + target.name, tree: newTree.sha, parents: [commitSha]});
+    await gh('PATCH', 'git/refs/heads/main', {sha: newCommit.sha});
+    refreshList();
+  } catch (e) {
+    alert('Erreur suppression : ' + e.message);
+  }
+};
+
+function blobToBase64(blob) {
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => {
+      const s = String(r.result || '');
+      const idx = s.indexOf(',');
+      resolve(idx >= 0 ? s.slice(idx + 1) : s);
+    };
+    r.onerror = () => reject(new Error('Lecture fichier impossible'));
+    r.readAsDataURL(blob);
+  });
+}
+
+async function uploadOneFile(file) {
+  const key = await loadKeyEverywhere();
+  if (!key) {
+    $('authBox').classList.add('show');
+    alert('Connecte d’abord ta clé d’accès une seule fois.');
+    return;
+  }
+  const card = $('progCard'), bar = $('progBar'), pct = $('progPct'), st = $('progStatus');
+  card.style.display = 'block';
+  $('progName').textContent = file.name;
+  bar.style.width = '0%'; pct.textContent = '0%';
+  st.className = 'status';
+
+  if (file.size > MAX_BYTES) {
+    st.className = 'status err';
+    st.textContent = 'Fichier > 200 Mo. Découpe-le ou passe par un lien Google Drive.';
+    return;
+  }
+
+  const total = Math.max(1, Math.ceil(file.size / CHUNK_SIZE));
+  const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  const chunks = [];
+
+  for (let i = 0; i < total; i++) {
+    const start = i * CHUNK_SIZE;
+    const end = Math.min(file.size, start + CHUNK_SIZE);
+    const slice = file.slice(start, end);
+    st.textContent = `Envoi bloc ${i + 1}/${total} (${fmtSize(start)} / ${fmtSize(file.size)})…`;
+    const b64 = await blobToBase64(slice);
+
+    let sha = null, lastErr = '';
+    for (let att = 0; att < 3; att++) {
+      try {
+        const res = await gh('POST', 'git/blobs', {content: b64, encoding: 'base64'});
+        sha = res.sha;
+        break;
+      } catch (e) {
+        lastErr = e.message;
+        await new Promise(r => setTimeout(r, 900 * (att + 1)));
+      }
+    }
+    if (!sha) {
+      st.className = 'status err';
+      st.textContent = 'Échec réseau (' + lastErr + '). Réessaie.';
+      return;
+    }
+    chunks.push({path: `files/${id}/part-${String(i).padStart(4, '0')}.bin`, sha});
+    const p = Math.round(((i + 1) / total) * 92);
+    bar.style.width = p + '%'; pct.textContent = p + '%';
+  }
+
+  st.textContent = 'Enregistrement dans le coffre privé…';
+  try {
+    const ref = await gh('GET', 'git/ref/heads/main');
+    const commitSha = ref.object.sha;
+    const baseTree = (await gh('GET', 'git/commits/' + commitSha)).tree.sha;
+    const items = await getManifest();
+    const safeName = file.name.replace(/[/\\]/g, '_');
+    items.unshift({
+      id,
+      name: safeName,
+      size: file.size,
+      type: file.type || 'application/octet-stream',
+      date: new Date().toISOString(),
+      chunks
+    });
+    const manifestJson = JSON.stringify(items, null, 2);
+    const mb = await gh('POST', 'git/blobs', {
+      content: btoa(unescape(encodeURIComponent(manifestJson))),
+      encoding: 'base64'
+    });
+    const treeEntries = chunks.map(c => ({path: c.path, mode: '100644', type: 'blob', sha: c.sha}));
+    treeEntries.push({path: 'manifest.json', mode: '100644', type: 'blob', sha: mb.sha});
+    const newTree = await gh('POST', 'git/trees', {base_tree: baseTree, tree: treeEntries});
+    const newCommit = await gh('POST', 'git/commits', {
+      message: 'Dépôt: ' + safeName,
+      tree: newTree.sha,
+      parents: [commitSha]
+    });
+    await gh('PATCH', 'git/refs/heads/main', {sha: newCommit.sha});
+
+    bar.style.width = '100%'; pct.textContent = '100%';
+    st.className = 'status ok';
+    st.textContent = 'Enregistré à 100 % dans ton coffre privé ! Tu peux m’écrire dans le chat.';
+    await refreshList();
+  } catch (e) {
+    st.className = 'status err';
+    st.textContent = 'Erreur finalisation : ' + e.message;
+  }
+}
+
+async function handleFiles(fileList) {
+  const arr = [...(fileList || [])];
+  for (const f of arr) await uploadOneFile(f);
+}
+
+$('fileAll').addEventListener('change', async e => { await handleFiles(e.target.files); e.target.value = ''; });
+$('fileMedia').addEventListener('change', async e => { await handleFiles(e.target.files); e.target.value = ''; });
+$('btnKey').addEventListener('click', () => $('authBox').classList.toggle('show'));
+$('btnRefresh').addEventListener('click', refreshList);
+$('btnSaveKey').addEventListener('click', async () => {
+  const v = $('keyInput').value.trim();
+  if (!v) return;
+  await saveKeyEverywhere(v);
+  $('keyInput').value = '';
+  refreshList();
+});
+
+// Enregistreur vocal intégré (voix-off au micro)
+let mediaRec = null, recChunks = [], recTimer = null, recSec = 0, recCanceled = false;
+$('btnMic').addEventListener('click', async () => {
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    const mime = MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' :
+                 (MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '');
+    mediaRec = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream);
+    recChunks = []; recCanceled = false; recSec = 0;
+    $('recTime').textContent = '00:00';
+    $('recPanel').classList.add('show');
+    $('btnMic').classList.add('rec');
+    recTimer = setInterval(() => {
+      recSec++;
+      $('recTime').textContent = String(Math.floor(recSec/60)).padStart(2,'0') + ':' + String(recSec%60).padStart(2,'0');
+    }, 1000);
+    mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+    mediaRec.onstop = async () => {
+      clearInterval(recTimer);
+      stream.getTracks().forEach(t => t.stop());
+      $('recPanel').classList.remove('show');
+      $('btnMic').classList.remove('rec');
+      if (recCanceled || !recChunks.length) return;
+      const ext = (mediaRec.mimeType || '').includes('mp4') ? 'm4a' : 'webm';
+      const blob = new Blob(recChunks, {type: mediaRec.mimeType || 'audio/webm'});
+      const fname = `voix-off-${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
+      const f = new File([blob], fname, {type: blob.type});
+      await uploadOneFile(f);
+    };
+    mediaRec.start();
+  } catch (e) {
+    alert('Autorise le micro dans ton navigateur pour enregistrer une voix-off.');
+  }
+});
+$('btnRecStop').addEventListener('click', () => { if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop(); });
+$('btnRecCancel').addEventListener('click', () => { recCanceled = true; if (mediaRec && mediaRec.state !== 'inactive') mediaRec.stop(); });
+
+refreshList();
+</script>
+</body>
+</html>
