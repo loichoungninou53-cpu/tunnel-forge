@@ -4,190 +4,246 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#071426">
+<meta name="theme-color" content="#061020">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="TF Dépôt">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>TF Dépôt — PDF Carrousels, Vidéos &amp; Audios</title>
+<title>TF Dépôt Studio v5 — Vidéos Rush 2 Go, Motion CLAC, Liens &amp; Carrousels</title>
 <style>
   :root{
-    --bg:#071426;--card:#0d1f3a;--card2:#12294c;--line:rgba(140,180,230,.22);
-    --blue:#1677ff;--light:#55b8ff;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--pdf:#fb7185;
-    --txt:#f2f7ff;--muted:#9fb2cb;
+    --bg:#061020;--card:#0c1c36;--card2:#112648;--line:rgba(140,180,235,.22);
+    --blue:#1677ff;--light:#5cb8ff;--ok:#22c55e;--err:#ef4444;--warn:#f59e0b;--pdf:#fb7185;--gold:#fcd34d;
+    --txt:#f3f8ff;--muted:#9cb2cf;
   }
   *{box-sizing:border-box;margin:0}
   body{
     font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(95% 45% at 50% 0%,rgba(22,119,255,.28),transparent 70%),var(--bg);
-    color:var(--txt);min-height:100vh;padding:20px 16px 60px;line-height:1.45;
+    background:radial-gradient(100% 42% at 50% 0%,rgba(22,119,255,.30),transparent 70%),var(--bg);
+    color:var(--txt);min-height:100vh;padding:18px 14px 80px;line-height:1.45;
   }
-  .wrap{max-width:540px;margin:0 auto}
-  .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .wrap{max-width:620px;margin:0 auto}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .brand{display:flex;align-items:center;gap:11px}
   .brand img{width:42px;height:42px;border-radius:12px;box-shadow:0 8px 20px -6px rgba(22,119,255,.65)}
-  .brand b{display:block;font-size:15.5px;letter-spacing:.08em}
+  .brand b{display:flex;align-items:center;gap:7px;font-size:15.5px;letter-spacing:.06em}
+  .vbadge{
+    padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:900;letter-spacing:.05em;
+    background:linear-gradient(135deg,#22c55e,#16a34a);color:#042411;
+  }
   .brand small{display:block;font-size:11.5px;color:var(--muted)}
   .gear{
     background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt);
-    border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:600;cursor:pointer;
+    border-radius:12px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;
   }
+
+  .upd-toast{
+    display:none;margin-top:12px;padding:11px 14px;border-radius:14px;
+    background:rgba(34,197,94,.18);border:1px solid rgba(34,197,94,.5);
+    align-items:center;justify-content:space-between;gap:10px;font-size:13px;color:#dcfce7;
+  }
+  .upd-toast.show{display:flex}
+  .upd-toast button{padding:7px 13px;border-radius:999px;border:0;background:#22c55e;color:#052e16;font-weight:800;font-size:12px;cursor:pointer}
+
   .install-banner{
-    display:flex;margin-top:16px;padding:14px 16px;border-radius:16px;
-    background:linear-gradient(135deg,rgba(22,119,255,.25),rgba(34,197,94,.18));
+    display:flex;margin-top:14px;padding:13px 15px;border-radius:16px;
+    background:linear-gradient(135deg,rgba(22,119,255,.24),rgba(34,197,94,.16));
     border:1px solid rgba(85,184,255,.45);align-items:center;justify-content:space-between;gap:12px;
   }
   .install-banner.hide{display:none}
+  .install-banner b{display:block;font-size:13.5px}
+  .install-banner span{font-size:12px;color:var(--muted)}
+  .ibtn{background:#22c55e;color:#052e16;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:12.5px;cursor:pointer;flex:none}
   .install-help{
-    display:none;margin-top:12px;padding:15px 16px;border-radius:16px;
-    background:#102544;border:1.5px solid rgba(85,184,255,.55);font-size:13.5px;color:#eaf4ff;
+    display:none;margin-top:10px;padding:14px 15px;border-radius:15px;
+    background:#0f2342;border:1.5px solid rgba(85,184,255,.55);font-size:13px;color:#eaf4ff;
   }
   .install-help.show{display:block}
-  .install-help ol{margin:8px 0 0 18px;display:flex;flex-direction:column;gap:6px}
+  .install-help ol{margin:8px 0 0 18px;display:flex;flex-direction:column;gap:5px}
   .copy-row{display:flex;gap:8px;margin-top:10px}
-  .copy-row input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#061020;color:#86efac;font-size:12.5px}
+  .copy-row input{flex:1;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#050d1b;color:#86efac;font-size:12.5px}
   .copy-row button{padding:9px 14px;border-radius:10px;border:0;background:#22c55e;color:#052e16;font-weight:800;font-size:12.5px;cursor:pointer}
-  .install-banner b{display:block;font-size:14px}
-  .install-banner span{font-size:12.5px;color:var(--muted)}
-  .ibtn{
-    background:#22c55e;color:#052e16;border:0;border-radius:999px;
-    padding:10px 18px;font-weight:800;font-size:13px;cursor:pointer;flex:none;
-  }
+
+  .status-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
   .state-pill{
-    display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:6px 13px;
-    border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.4);color:#86efac;
+    display:inline-flex;align-items:center;gap:7px;padding:5px 12px;
+    border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.42);color:#86efac;
   }
   .state-pill.off{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.45);color:#fcd34d}
-  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
-  h1{font-size:23px;font-weight:800;letter-spacing:-.02em;margin-top:12px}
-  .sub{color:var(--muted);font-size:14px;margin-top:5px}
+  .studio-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:5px 11px;
+    border-radius:999px;font-size:11px;font-weight:700;
+    background:rgba(22,119,255,.18);border:1px solid rgba(92,184,255,.4);color:#cbe4ff;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 
   .auth-box{
-    display:none;margin-top:16px;padding:18px;border-radius:18px;
+    display:none;margin-top:14px;padding:16px;border-radius:16px;
     background:var(--card);border:1.5px solid rgba(245,158,11,.45);
   }
   .auth-box.show{display:block}
-  .auth-box label{display:block;font-size:13.5px;font-weight:700;margin-bottom:8px}
+  .auth-box label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
   .auth-row{display:flex;gap:8px}
-  .auth-row input{
-    flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
-    background:#061020;color:#fff;font-size:14px;
-  }
-  .auth-row button{
-    padding:12px 18px;border-radius:12px;border:0;background:var(--blue);
-    color:#fff;font-weight:700;cursor:pointer;
-  }
+  .auth-row input{flex:1;padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#050d1b;color:#fff;font-size:14px}
+  .auth-row button{padding:11px 16px;border-radius:11px;border:0;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}
 
-  /* Bloc Objectif / Consigne Carrousel & Vidéo */
-  .intent-box{
-    margin-top:16px;padding:14px 15px;border-radius:18px;
-    background:var(--card);border:1px solid var(--line);
+  /* Navigation par onglets */
+  .tabs{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;
+    padding:5px;border-radius:15px;background:#08152b;border:1px solid var(--line);
   }
-  .intent-lbl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;display:block}
-  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .tab{
+    padding:9px 6px;border-radius:11px;border:0;background:transparent;color:var(--muted);
+    font-size:12px;font-weight:800;cursor:pointer;text-align:center;line-height:1.2;
+  }
+  .tab.active{background:linear-gradient(180deg,#2582ff,#1262db);color:#fff;box-shadow:0 6px 16px -6px rgba(22,119,255,.75)}
+  .pane{display:none;margin-top:14px}
+  .pane.active{display:block}
+
+  .card{padding:15px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:13px}
+  .lbl{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;justify-content:space-between}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{
-    padding:7px 12px;border-radius:999px;border:1px solid var(--line);
-    background:#09172c;color:var(--muted);font-size:12.5px;font-weight:700;cursor:pointer;
+    padding:6px 11px;border-radius:999px;border:1px solid var(--line);
+    background:#08162c;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;
   }
-  .chip.active{background:rgba(22,119,255,.24);border-color:var(--light);color:#fff}
+  .chip.active{background:rgba(22,119,255,.26);border-color:var(--light);color:#fff}
+  .chip.gold.active{background:rgba(245,158,11,.22);border-color:#fcd34d;color:#fef3c7}
   .chip.pdf-chip.active{background:rgba(251,113,133,.22);border-color:#fb7185;color:#ffe4e6}
-  .note-inp{
-    width:100%;margin-top:10px;padding:10px 13px;border-radius:11px;
-    border:1px solid var(--line);background:#061020;color:#fff;font-size:13.5px;
+
+  .style-sub{font-size:11px;font-weight:700;color:#8bb6eb;margin:9px 0 6px}
+  .opt-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:11px;padding-top:10px;border-top:1px solid rgba(140,180,235,.14);font-size:12.5px;color:#d6e6ff}
+  .opt-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600}
+  .opt-row input{accent-color:#22c55e;width:15px;height:15px}
+
+  .inp{
+    width:100%;padding:10px 12px;border-radius:11px;
+    border:1px solid var(--line);background:#050d1b;color:#fff;font-size:13.5px;
   }
-  .note-inp::placeholder{color:#6f86a6}
+  .inp::placeholder{color:#6982a4}
 
   .actions{
-    margin-top:14px;padding:20px 16px;border-radius:20px;
-    background:var(--card);border:1.5px dashed rgba(85,184,255,.45);
-    display:flex;flex-direction:column;gap:11px;
+    padding:16px;border-radius:19px;background:var(--card);border:1.5px dashed rgba(92,184,255,.48);
+    display:flex;flex-direction:column;gap:10px;margin-bottom:13px;
   }
+  .btn-video-huge{
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:15px 16px;border-radius:14px;border:1.5px solid rgba(34,197,94,.7);width:100%;
+    background:linear-gradient(135deg,rgba(16,185,129,.32),rgba(22,119,255,.32));color:#fff;
+    font-size:14.5px;font-weight:800;cursor:pointer;text-align:center;
+    box-shadow:0 12px 26px -12px rgba(34,197,94,.6);
+  }
+  .bdg{padding:3px 7px;border-radius:6px;font-size:10px;font-weight:900;letter-spacing:.06em;flex:none}
+  .bdg.green{background:#22c55e;color:#042411}
+  .bdg.pink{background:#fb7185;color:#2c0612}
   .btn-pdf{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    padding:15px 18px;border-radius:14px;border:1.5px solid rgba(251,113,133,.65);width:100%;
-    background:linear-gradient(135deg,rgba(244,63,94,.28),rgba(22,119,255,.26));color:#fff;
-    font-size:15px;font-weight:800;cursor:pointer;text-align:center;
-    box-shadow:0 12px 28px -12px rgba(244,63,94,.55);
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 16px;border-radius:14px;border:1.5px solid rgba(251,113,133,.6);width:100%;
+    background:linear-gradient(135deg,rgba(244,63,94,.24),rgba(22,119,255,.2));color:#fff;
+    font-size:14px;font-weight:800;cursor:pointer;text-align:center;
   }
-  .btn-pdf span.bdg{
-    padding:3px 8px;border-radius:6px;background:#fb7185;color:#2c0612;
-    font-size:10.5px;font-weight:900;letter-spacing:.06em;
-  }
-  .btn-main{
-    display:flex;align-items:center;justify-content:center;gap:10px;
-    padding:15px 18px;border-radius:14px;border:0;width:100%;
-    background:linear-gradient(180deg,#3b95ff,#1677ff);color:#fff;
-    font-size:15px;font-weight:800;cursor:pointer;text-align:center;
-    box-shadow:0 14px 30px -12px rgba(22,119,255,.8);
-  }
-  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
   .btn-sec{
-    display:flex;align-items:center;justify-content:center;gap:8px;
-    padding:13px 12px;border-radius:14px;border:1px solid var(--line);
-    background:var(--card2);color:var(--txt);font-size:13.5px;font-weight:700;cursor:pointer;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    padding:12px 10px;border-radius:13px;border:1px solid var(--line);
+    background:var(--card2);color:var(--txt);font-size:13px;font-weight:700;cursor:pointer;text-align:center;
   }
-  .btn-sec.rec{border-color:rgba(239,68,68,.55);background:rgba(239,68,68,.18);color:#fecaca}
+  .btn-sec.rec{border-color:rgba(239,68,68,.6);background:rgba(239,68,68,.2);color:#fecaca}
   input[type=file]{display:none}
-  .hint{font-size:12px;color:var(--muted);text-align:center;margin-top:2px}
+  .hint{font-size:11.5px;color:var(--muted);text-align:center}
 
   .rec-panel{
-    display:none;margin-top:14px;padding:16px;border-radius:16px;
-    background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);text-align:center;
+    display:none;margin-bottom:13px;padding:15px;border-radius:16px;
+    background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);text-align:center;
   }
   .rec-panel.show{display:block}
-  .rec-time{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:#fca5a5}
-  .rec-actions{margin-top:12px;display:flex;gap:10px;justify-content:center}
-  .rec-actions button{padding:11px 20px;border-radius:999px;border:0;font-weight:700;cursor:pointer;font-size:14px}
+  .rec-time{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;color:#fca5a5}
+  .rec-actions{margin-top:10px;display:flex;gap:10px;justify-content:center}
+  .rec-actions button{padding:10px 18px;border-radius:999px;border:0;font-weight:800;cursor:pointer;font-size:13.5px}
 
   .prog-card{
-    display:none;margin-top:16px;padding:16px;border-radius:16px;
-    background:var(--card);border:1px solid var(--line);
+    display:none;margin-bottom:14px;padding:15px;border-radius:16px;
+    background:#0d2140;border:1.5px solid rgba(92,184,255,.45);
   }
-  .prog-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:700}
+  .prog-top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;font-weight:800}
   .prog-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:10px}
-  .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#1677ff,#55b8ff);transition:width .18s}
-  .status{margin-top:10px;font-size:13.5px;color:var(--muted)}
+  .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:9px}
+  .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,#1677ff,#22c55e);transition:width .18s}
+  .prog-meta{display:flex;justify-content:space-between;font-size:11.5px;color:#9fd0ff;margin-top:6px;font-variant-numeric:tabular-nums}
+  .status{margin-top:7px;font-size:13px;color:var(--muted)}
   .status.ok{color:#86efac;font-weight:700}
   .status.err{color:#fca5a5;font-weight:700}
 
-  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 10px}
-  .sec-title{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-  .ref-btn{background:none;border:0;color:var(--light);font-size:13px;font-weight:700;cursor:pointer}
-  .list{display:flex;flex-direction:column;gap:10px}
+  .sec-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 9px}
+  .sec-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+  .ref-btn{background:none;border:0;color:var(--light);font-size:12.5px;font-weight:800;cursor:pointer}
+  .list{display:flex;flex-direction:column;gap:9px}
   .item{
-    padding:13px 14px;border-radius:15px;background:var(--card);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 13px;border-radius:15px;background:var(--card);border:1px solid var(--line);
+    display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
   }
+  .chk-wrap{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}
+  .chk-wrap input[type=checkbox]{margin-top:3px;width:17px;height:17px;accent-color:#22c55e;flex:none;cursor:pointer}
   .item-left{min-width:0;flex:1}
   .tag{
-    display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:800;
-    letter-spacing:.06em;margin-right:6px;background:rgba(85,184,255,.16);color:var(--light);
+    display:inline-block;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:800;
+    letter-spacing:.05em;margin-right:6px;background:rgba(85,184,255,.16);color:var(--light);
   }
-  .tag.pdf{background:rgba(251,113,133,.22);color:#fda4af;border:1px solid rgba(251,113,133,.35)}
-  .tag.zip{background:rgba(245,158,11,.18);color:#fcd34d}
-  .tag.aud{background:rgba(168,85,247,.2);color:#d8b4fe}
-  .tag.vid{background:rgba(34,197,94,.18);color:#86efac}
-  .item b{display:block;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
-  .item small{color:var(--muted);font-size:12px}
-  .item .inote{display:block;margin-top:3px;font-size:12px;color:#9fd0ff;font-style:italic}
-  .item-btns{display:flex;gap:6px;flex:none}
+  .tag.pdf{background:rgba(251,113,133,.22);color:#fda4af}
+  .tag.zip{background:rgba(245,158,11,.2);color:#fcd34d}
+  .tag.aud{background:rgba(168,85,247,.22);color:#d8b4fe}
+  .tag.vid{background:rgba(34,197,94,.22);color:#86efac}
+  .tag.lnk{background:rgba(56,189,248,.22);color:#7dd3fc}
+  .item b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
+  .item small{color:var(--muted);font-size:11.5px}
+  .item .inote{display:block;margin-top:3px;font-size:12px;color:#9fd0ff}
+  .item-btns{display:flex;gap:5px;flex:none}
   .cbtn{
-    background:rgba(22,119,255,.18);color:#bcd8ff;border:1px solid rgba(85,184,255,.35);
-    border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;
+    background:rgba(22,119,255,.2);color:#cbe4ff;border:1px solid rgba(85,184,255,.38);
+    border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:700;cursor:pointer;
   }
   .del{
     background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.3);
-    border-radius:10px;padding:7px 10px;font-size:12px;font-weight:700;cursor:pointer;
+    border-radius:9px;padding:6px 9px;font-size:11.5px;font-weight:700;cursor:pointer;
   }
-  .empty{padding:18px;border-radius:14px;background:rgba(255,255,255,.03);color:var(--muted);font-size:13.5px;text-align:center}
-  .tip{
-    margin-top:20px;padding:14px 15px;border-radius:14px;
-    background:rgba(34,197,94,.09);border:1px solid rgba(34,197,94,.28);font-size:13px;color:#d1fae5;
+  .empty{padding:16px;border-radius:14px;background:rgba(255,255,255,.03);color:var(--muted);font-size:13px;text-align:center}
+
+  /* Brief bar & Textarea */
+  .brief-box{
+    margin-top:16px;padding:15px;border-radius:18px;
+    background:linear-gradient(155deg,rgba(22,119,255,.16),rgba(34,197,94,.12));
+    border:1.5px solid rgba(34,197,94,.45);
   }
+  .brief-ta{
+    width:100%;min-height:112px;margin-top:8px;padding:11px;border-radius:11px;
+    border:1px solid var(--line);background:#050d1b;color:#dcfce7;font-size:12.5px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;
+  }
+  .btn-copy-brief{
+    margin-top:10px;width:100%;padding:13px 16px;border-radius:13px;border:0;
+    background:#22c55e;color:#042411;font-size:14px;font-weight:900;cursor:pointer;
+    box-shadow:0 10px 24px -8px rgba(34,197,94,.65);
+  }
+
+  /* Studio v5 Showcase */
+  .vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:10px}
+  @media(max-width:460px){.vid-grid{grid-template-columns:1fr}}
+  .vcard{padding:11px;border-radius:15px;background:#08162c;border:1px solid var(--line)}
+  .vcard video{width:100%;aspect-ratio:9/16;border-radius:10px;background:#030812;display:block}
+  .vcard b{display:block;font-size:13px;margin-top:8px}
+  .vcard small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .dl-row{display:flex;gap:6px;margin-top:8px}
+  .dl-row a{
+    flex:1;text-align:center;padding:7px 6px;border-radius:9px;font-size:11.5px;font-weight:800;
+    text-decoration:none;background:rgba(22,119,255,.22);color:#cbe4ff;border:1px solid rgba(92,184,255,.4);
+  }
+  .cap-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  @media(max-width:460px){.cap-list{grid-template-columns:1fr}}
+  .cap{padding:10px 11px;border-radius:12px;background:#08162c;border:1px solid var(--line);font-size:12px}
+  .cap b{display:block;color:#86efac;font-size:12.5px;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -195,114 +251,361 @@
   <div class="topbar">
     <div class="brand">
       <img src="icon-192.png" alt="Tunnel Forge">
-      <div><b>TF DÉPÔT</b><small>Permanent · PDF Carrousels, Vidéos &amp; Audios</small></div>
+      <div>
+        <b>TF DÉPÔT <span class="vbadge">STUDIO v5.0</span></b>
+        <small>Vidéos Rush 2 Go · 17 Styles CLAC/AE · Liens · PDF</small>
+      </div>
     </div>
     <button class="gear" id="btnKey" type="button">Clé d'accès</button>
   </div>
 
+  <div class="upd-toast" id="updToast">
+    <span>Nouvelle mise à jour Studio disponible !</span>
+    <button type="button" onclick="location.reload()">Actualiser</button>
+  </div>
+
   <div class="install-banner" id="installBanner">
     <div>
-      <b>Installer TF Dépôt sur l'écran d'accueil</b>
+      <b>Installer TF Dépôt Studio v5 sur l'écran d'accueil</b>
       <span id="installSub">Accès direct en 1 clic comme une vraie appli</span>
     </div>
     <button class="ibtn" id="btnInstall" type="button">Installer</button>
   </div>
   <div class="install-help" id="installHelp"></div>
 
-  <div class="state-pill off" id="statePill"><span class="dot"></span> <span id="stateTxt">Vérification…</span></div>
-  <h1>Déposer PDF (Carrousels), vidéos, voix-off &amp; ZIP</h1>
-  <p class="sub">Envoie-moi un PDF de carrousel LinkedIn/Instagram qui t'inspire, une présentation ou des vidéos : j'extrais chaque slide automatiquement pour te créer des carrousels et réels sur mesure.</p>
+  <div class="status-bar">
+    <div class="state-pill off" id="statePill"><span class="dot"></span> <span id="stateTxt">Vérification…</span></div>
+    <div class="studio-pill">CLAC 2.3 · REA-Video · Dérushage v2 · 2 Go</div>
+  </div>
 
   <div class="auth-box" id="authBox">
-    <label for="keyInput">Colle ta clé d'accès privée (une seule fois sur ce téléphone) :</label>
+    <label for="keyInput">Colle ta clé d'accès privée (une seule fois sur cet appareil) :</label>
     <div class="auth-row">
       <input id="keyInput" type="password" placeholder="ghp_..." autocomplete="off">
       <button id="btnSaveKey" type="button">Connecter</button>
     </div>
   </div>
 
-  <div class="intent-box">
-    <span class="intent-lbl">Objectif du fichier (optionnel)</span>
-    <div class="chips" id="intentChips">
-      <button type="button" class="chip pdf-chip active" data-intent="Carrousel IG + LinkedIn">PDF → Carrousel IG &amp; LinkedIn</button>
-      <button type="button" class="chip" data-intent="Inspiration Vidéo / Motion">Inspiration Vidéo</button>
-      <button type="button" class="chip" data-intent="Voix-off / Audio">Voix-off</button>
-      <button type="button" class="chip" data-intent="Fichier / Archive">Général</button>
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="paneUpload">1. Rushs &amp; Fichiers</button>
+    <button type="button" class="tab" data-tab="paneLinks">2. Liens &amp; Réfs</button>
+    <button type="button" class="tab" data-tab="paneBrief">3. Brief Chat</button>
+    <button type="button" class="tab" data-tab="paneStudio">4. Studio v5</button>
+  </div>
+
+  <!-- ONGLET 1 : DÉPÔT VIDÉO LOURDE (2 GO) + STYLES CLAC + FICHIERS -->
+  <div class="pane active" id="paneUpload">
+    <div class="card">
+      <span class="lbl">Mission à réaliser</span>
+      <div class="chips" id="intentChips">
+        <button type="button" class="chip active" data-intent="Montage Rush Vidéo Client">Montage Rush Vidéo</button>
+        <button type="button" class="chip" data-intent="Motion Design Sans Visage (Voix-off)">Motion Sans Visage</button>
+        <button type="button" class="chip gold" data-intent="Reverse Vidéo (Cloner le style d'une réf)">Reverse Vidéo Réf</button>
+        <button type="button" class="chip pdf-chip" data-intent="Carrousel IG + LinkedIn">PDF → Carrousel</button>
+        <button type="button" class="chip" data-intent="Site Web Client + Vidéo">Site Web Client</button>
+      </div>
+
+      <span class="lbl" style="margin-top:13px">Style Motion CLAC 2.3 / After Effects <small style="text-transform:none;font-weight:600;color:#86efac">(cumulable)</small></span>
+      <div class="style-sub">Styles Sans Visage (UI, 3D, Voix-off, Pubs)</div>
+      <div class="chips" id="clacFaceless">
+        <button type="button" class="chip style-chip active" data-style="Mix CLAC Auto">Mix Auto</button>
+        <button type="button" class="chip style-chip" data-style="iOS Liquid Glass">iOS</button>
+        <button type="button" class="chip style-chip" data-style="Smooth Apple">Smooth Apple</button>
+        <button type="button" class="chip style-chip" data-style="Produit sombre">Produit sombre</button>
+        <button type="button" class="chip style-chip" data-style="Vox papier">Vox papier</button>
+        <button type="button" class="chip style-chip" data-style="Dynamique">Dynamique</button>
+        <button type="button" class="chip style-chip" data-style="Documentaire 3D">Documentaire</button>
+        <button type="button" class="chip style-chip" data-style="Simple épuré">Simple épuré</button>
+        <button type="button" class="chip style-chip" data-style="Histoire">Histoire</button>
+      </div>
+      <div class="style-sub">Styles Rushs Filmés &amp; Face Caméra</div>
+      <div class="chips" id="clacRush">
+        <button type="button" class="chip style-chip" data-style="Blackout V2 (Caméra 3D)">Blackout V2</button>
+        <button type="button" class="chip style-chip" data-style="Punchline">Punchline</button>
+        <button type="button" class="chip style-chip" data-style="Face caméra">Face caméra</button>
+        <button type="button" class="chip style-chip" data-style="Immobilier V2">Immobilier V2</button>
+        <button type="button" class="chip style-chip" data-style="Plan large">Plan large</button>
+        <button type="button" class="chip style-chip" data-style="Noir et blanc">Noir &amp; blanc</button>
+        <button type="button" class="chip style-chip" data-style="Podcast">Podcast</button>
+        <button type="button" class="chip style-chip" data-style="Vlog">Vlog</button>
+        <button type="button" class="chip style-chip" data-style="Undertaker">Undertaker</button>
+      </div>
+
+      <span class="lbl" style="margin-top:12px">Format de sortie</span>
+      <div class="chips" id="fmtChips">
+        <button type="button" class="chip active" data-fmt="9:16 (Reels/TikTok) + 4:5 (LinkedIn)">Pack 9:16 + 4:5</button>
+        <button type="button" class="chip" data-fmt="9:16 Vertical (1080×1920)">9:16 Reels/TikTok</button>
+        <button type="button" class="chip" data-fmt="4:5 Feed LinkedIn/IG (1080×1350)">4:5 LinkedIn/IG</button>
+        <button type="button" class="chip" data-fmt="16:9 Paysage (1920×1080)">16:9 YouTube/Site</button>
+      </div>
+
+      <div class="opt-row">
+        <label><input type="checkbox" id="optDerush" checked> Dérushage auto (couper « euh » &amp; silences)</label>
+        <label><input type="checkbox" id="optSfx" checked> SFX Studio + Mix -14 LUFS</label>
+      </div>
+      <input class="inp" style="margin-top:10px" id="noteInput" type="text" placeholder="Consigne client ou CTA souhaité (ex: Écris SITE en commentaire, ton punchy…)">
     </div>
-    <input class="note-inp" id="noteInput" type="text" placeholder="Consigne rapide (ex: Inspire-toi de ce PDF pour un carrousel 7 slides sur les sites web…)">
-  </div>
 
-  <div class="actions" id="dropZone">
-    <label class="btn-pdf" for="filePdf"><span class="bdg">PDF</span> Choisir un PDF → Carrousel (IG &amp; LinkedIn)</label>
-    <input id="filePdf" type="file" accept=".pdf,application/pdf" multiple>
+    <div class="actions" id="dropZone">
+      <label class="btn-video-huge" for="fileRush">
+        <span class="bdg green">JUSQU'À 2 GO</span> Déposer Rush / Grosse Vidéo à monter (.mp4, .mov…)
+      </label>
+      <input id="fileRush" type="file" accept="video/*,.mp4,.mov,.mkv,.webm,.m4v" multiple>
 
-    <label class="btn-main" for="fileAll">Choisir tous fichiers (Vidéo, Audio, PDF, ZIP…)</label>
-    <input id="fileAll" type="file" multiple>
+      <label class="btn-pdf" for="filePdf">
+        <span class="bdg pink">PDF</span> Déposer un PDF → Carrousel (IG &amp; LinkedIn)
+      </label>
+      <input id="filePdf" type="file" accept=".pdf,application/pdf" multiple>
 
-    <div class="btn-row">
-      <label class="btn-sec" for="fileMedia">Galerie Vidéo / Photo</label>
-      <input id="fileMedia" type="file" accept="video/*,audio/*,image/*" multiple>
-      <button class="btn-sec" id="btnMic" type="button">Micro · Voix-off</button>
+      <div class="btn-row">
+        <label class="btn-sec" for="fileAll">Tous fichiers / ZIP / Logos</label>
+        <input id="fileAll" type="file" multiple>
+        <button class="btn-sec" id="btnMic" type="button">Micro · Voix-off</button>
+      </div>
+      <p class="hint">Découpage turbo en blocs de 6 Mo avec reprise auto sur coupure réseau &amp; maintien d'écran allumé (jusqu'à <b>2 Go par vidéo</b>).</p>
     </div>
-    <p class="hint">Formats pris en charge : <b>.pdf</b> (carrousels LinkedIn, guides, slides), .mp4, .mov, .mp3, .wav, .m4a, .png, .zip… (jusqu'à 200 Mo)</p>
+
+    <div class="rec-panel" id="recPanel">
+      <div style="font-size:13px;color:#fecaca;margin-bottom:4px">Enregistrement voix-off en cours…</div>
+      <div class="rec-time" id="recTime">00:00</div>
+      <div class="rec-actions">
+        <button id="btnRecStop" type="button" style="background:#22c55e;color:#052e16">Terminer &amp; envoyer</button>
+        <button id="btnRecCancel" type="button" style="background:rgba(255,255,255,.12);color:#fff">Annuler</button>
+      </div>
+    </div>
+
+    <div class="prog-card" id="progCard">
+      <div class="prog-top">
+        <span class="prog-name" id="progName">—</span>
+        <span id="progPct">0%</span>
+      </div>
+      <div class="bar"><i id="progBar"></i></div>
+      <div class="prog-meta">
+        <span id="progBlocks">Bloc 0/0</span>
+        <span id="progSpeed">— Mo/s · ETA —</span>
+      </div>
+      <div class="status" id="progStatus">Préparation…</div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-title">Fichiers &amp; Rushs dans ton coffre (coche pour le brief)</span>
+      <button class="ref-btn" id="btnRefresh" type="button">Actualiser</button>
+    </div>
+    <div class="list" id="fileList"><div class="empty">Chargement…</div></div>
   </div>
 
-  <div class="rec-panel" id="recPanel">
-    <div style="font-size:13px;color:#fecaca;margin-bottom:4px">Enregistrement vocal en cours…</div>
-    <div class="rec-time" id="recTime">00:00</div>
-    <div class="rec-actions">
-      <button id="btnRecStop" type="button" style="background:#22c55e;color:#052e16">Terminer &amp; envoyer</button>
-      <button id="btnRecCancel" type="button" style="background:rgba(255,255,255,.12);color:#fff">Annuler</button>
+  <!-- ONGLET 2 : COFFRE DE LIENS VIDÉOS & RESSOURCES EXTERNES -->
+  <div class="pane" id="paneLinks">
+    <div class="card">
+      <span class="lbl">Ajouter un lien vidéo ou ressource externe</span>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">
+        Sauvegarde tes liens <b>YouTube, TikTok, Instagram Reel, Loom, Google Drive, WeTransfer, Dropbox, Figma ou site client</b> pour les réutiliser ou les combiner dans un montage.
+      </p>
+      <input class="inp" id="lnkUrl" type="url" placeholder="https://www.youtube.com/... ou Drive / TikTok / IG / Site client">
+      <div class="chips" id="lnkRoleChips" style="margin-top:9px">
+        <button type="button" class="chip active" data-role="Référence Motion à cloner (Reverse)">Réf Motion / Reverse</button>
+        <button type="button" class="chip" data-role="Rush vidéo externe (Drive/WeTransfer)">Rush externe</button>
+        <button type="button" class="chip" data-role="Site client / Page à filmer">Site client</button>
+        <button type="button" class="chip" data-role="Musique / Audio / Brief">Audio / Brief</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:9px">
+        <input class="inp" id="lnkTitle" type="text" placeholder="Titre ou consigne (ex: Copier le hook 0:00-0:06 de cette vidéo)">
+        <button type="button" id="btnAddLink" style="padding:10px 16px;border-radius:11px;border:0;background:#22c55e;color:#042411;font-weight:900;cursor:pointer;flex:none">Sauver</button>
+      </div>
+      <div class="status" id="lnkStatus" style="display:none"></div>
+    </div>
+
+    <div class="sec-head">
+      <span class="sec-title">Liens sauvegardés (coche ceux à utiliser pour le job)</span>
+      <button class="ref-btn" id="btnRefreshLinks" type="button">Synchroniser</button>
+    </div>
+    <div class="list" id="linkList"><div class="empty">Aucun lien sauvegardé pour l'instant.</div></div>
+  </div>
+
+  <!-- ONGLET 3 : BRIEF 1-CLIC PRÊT À COLLER DANS LE CHAT -->
+  <div class="pane" id="paneBrief">
+    <div class="brief-box">
+      <span class="lbl" style="color:#dcfce7">Commande prête à coller dans le Chat Arena</span>
+      <p style="font-size:12.5px;color:#bbf7d0">
+        Ce brief rassemble automatiquement les <b>rushs/fichiers cochés</b>, les <b>liens de référence cochés</b>, le(s) <b>style(s) CLAC 2.3</b> et tes options de dérushage.
+      </p>
+      <textarea class="brief-ta" id="briefPreview" readonly onclick="this.select()"></textarea>
+      <button type="button" class="btn-copy-brief" id="btnCopyBrief">Copier le Brief complet (1 clic)</button>
+      <p id="briefCopiedMsg" style="display:none;margin-top:8px;font-size:12.5px;color:#86efac;font-weight:700;text-align:center">
+        Brief copié dans le presse-papiers ! Colle-le directement dans notre discussion.
+      </p>
     </div>
   </div>
 
-  <div class="prog-card" id="progCard">
-    <div class="prog-top">
-      <span class="prog-name" id="progName">—</span>
-      <span id="progPct">0%</span>
+  <!-- ONGLET 4 : STUDIO v5.0 — CAPACITÉS & APERÇUS DES VIDÉOS REFONDUES -->
+  <div class="pane" id="paneStudio">
+    <div class="card">
+      <span class="lbl">Nouveautés · Vidéos Tunnel Forge refondues (CLAC 2.3 / After Effects)</span>
+      <p style="font-size:12.5px;color:var(--muted)">
+        Nouvelles versions montées avec dérushage chirurgical v2 (zéro consonne coupée), alternance typographie cinétique plein centre / objets 3D (iPhone Liquid Glass débordant, navigateur projecteur, Coverflow 3D) et mixage -14 LUFS :
+      </p>
+      <div class="vid-grid" id="studioShowGrid"></div>
     </div>
-    <div class="bar"><i id="progBar"></i></div>
-    <div class="status" id="progStatus">Préparation…</div>
-  </div>
 
-  <div class="tip">
-    <strong>Astuce PDF → Carrousel :</strong> dépose n'importe quel PDF (un carrousel LinkedIn que tu adores, une présentation ou un guide). J'analyse automatiquement chaque slide (design, structure, couleurs et textes) pour te livrer le carrousel en <b>PNG 4:5 (Instagram)</b> + <b>PDF (LinkedIn)</b> !
+    <div class="card">
+      <span class="lbl">Arsenal Studio v5.0 installé dans ton espace</span>
+      <div class="cap-list">
+        <div class="cap"><b>REA-Video + REA-Site</b>Reverse-engineering plan par plan (`VIDEO.md`, tuiles sub-seconde, rythme WPM &amp; design web).</div>
+        <div class="cap"><b>Dérushage Chirurgical v2</b>Suppression auto des « euh » et silences (`RMS &lt; -40 dB` + passage par zéro + fondus 8 ms).</div>
+        <div class="cap"><b>17 Styles CLAC 2.3</b>8 styles sans visage + 9 styles rushs filmés (*Blackout V2, iOS, Smooth Apple, Vox papier…*).</div>
+        <div class="cap"><b>124 Shotcraft + Popost</b>124 recettes de plans After Effects/Remotion + 200 templates viraux + moteur GSAP `seek(t)`.</div>
+        <div class="cap"><b>106 Skills Copy &amp; Hooks</b>Accroches &lt; 3 s, scripts Reels/TikTok/LinkedIn &amp; psychologie de rétention.</div>
+        <div class="cap"><b>Sites Clients + Vidéos</b>Production simultanée de sites web haute conversion et de vidéos clients dans le même chat.</div>
+      </div>
+    </div>
   </div>
-
-  <div class="sec-head">
-    <span class="sec-title">Fichiers présents dans ton coffre</span>
-    <button class="ref-btn" id="btnRefresh" type="button">Actualiser</button>
-  </div>
-  <div class="list" id="fileList"><div class="empty">Chargement…</div></div>
 </div>
 
 <script>
 const REPO = 'loichoungninou53-cpu/tf-depot';
-const CHUNK_SIZE = 4 * 1024 * 1024;
-const MAX_BYTES = 200 * 1024 * 1024;
+const CHUNK_SIZE = 6 * 1024 * 1024; // 6 Mo par bloc -> rapide & léger en RAM mobile
+const MAX_BYTES = 2 * 1024 * 1024 * 1024; // 2 Go max !
 const AUTH_CACHE = 'tf-depot-auth-v1';
+const LOCAL_LINKS_KEY = 'tf_depot_links_v5';
 const $ = id => document.getElementById(id);
 
-let currentIntent = 'Carrousel IG + LinkedIn';
+let currentIntent = 'Montage Rush Vidéo Client';
+let selectedStyles = new Set(['Mix CLAC Auto']);
+let currentFmt = '9:16 (Reels/TikTok) + 4:5 (LinkedIn)';
+let currentLinkRole = 'Référence Motion à cloner (Reverse)';
+let cachedFiles = [];
+let cachedLinks = [];
+let selectedFileNames = new Set();
+let selectedLinkIds = new Set();
+
+// --- Service Worker v5 avec détection de mise à jour immédiate ---
+if ('serviceWorker' in navigator) {
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    location.reload();
+  });
+  navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+    reg.update().catch(() => {});
+    if (reg.waiting) $('updToast').classList.add('show');
+    reg.addEventListener('updatefound', () => {
+      const nw = reg.installing;
+      if (!nw) return;
+      nw.addEventListener('statechange', () => {
+        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+          nw.postMessage('SKIP_WAITING');
+          $('updToast').classList.add('show');
+        }
+      });
+    });
+  }).catch(() => {});
+}
+
+// --- Onglets ---
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const pane = $(btn.dataset.tab);
+    if (pane) pane.classList.add('active');
+    updateBriefPreview();
+  });
+});
+
+// --- Sélecteurs Mission / Styles CLAC / Formats ---
 document.querySelectorAll('#intentChips .chip').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('#intentChips .chip').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
     currentIntent = btn.dataset.intent || '';
+    updateBriefPreview();
   });
 });
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('./sw.js').catch(() => {});
-}
+document.querySelectorAll('.style-chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const st = btn.dataset.style;
+    if (st === 'Mix CLAC Auto') {
+      selectedStyles.clear();
+      selectedStyles.add('Mix CLAC Auto');
+      document.querySelectorAll('.style-chip').forEach(b => b.classList.toggle('active', b.dataset.style === 'Mix CLAC Auto'));
+    } else {
+      selectedStyles.delete('Mix CLAC Auto');
+      if (selectedStyles.has(st)) selectedStyles.delete(st);
+      else selectedStyles.add(st);
+      if (!selectedStyles.size) selectedStyles.add('Mix CLAC Auto');
+      document.querySelectorAll('.style-chip').forEach(b => b.classList.toggle('active', selectedStyles.has(b.dataset.style)));
+    }
+    updateBriefPreview();
+  });
+});
 
+document.querySelectorAll('#fmtChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#fmtChips .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFmt = btn.dataset.fmt || '';
+    updateBriefPreview();
+  });
+});
+
+document.querySelectorAll('#lnkRoleChips .chip').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#lnkRoleChips .chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentLinkRole = btn.dataset.role || '';
+  });
+});
+
+['optDerush', 'optSfx', 'noteInput'].forEach(id => {
+  $(id).addEventListener('input', updateBriefPreview);
+  $(id).addEventListener('change', updateBriefPreview);
+});
+
+// --- Aperçus Vidéos Studio v5 ---
+(function renderStudioShowcase() {
+  const base = location.pathname.includes('/depot')
+    ? '../assets/visuels/edu/'
+    : 'https://loichoungninou53-cpu.github.io/tunnel-forge/assets/visuels/edu/';
+  const vids = [
+    {
+      title: 'Reel 1 · Ne perds plus tes opportunités',
+      sub: '27 s · Produit sombre + iOS + Vox papier + Blackout V2',
+      v916: base + 'edu-c-voix.mp4?v=5',
+      v45: base + 'linkedin-1-4x5.mp4?v=5',
+      poster: base + 'poster-c.jpg?v=5'
+    },
+    {
+      title: 'Reel 2 · 3 secondes pour convaincre',
+      sub: '30 s · Smooth Apple + Produit sombre + Coverflow 3D',
+      v916: base + 'edu-d-voix.mp4?v=5',
+      v45: base + 'linkedin-2-4x5.mp4?v=5',
+      poster: base + 'poster-d.jpg?v=5'
+    }
+  ];
+  $('studioShowGrid').innerHTML = vids.map(v => `
+    <div class="vcard">
+      <video src="${v.v916}" poster="${v.poster}" controls playsinline preload="metadata"></video>
+      <b>${v.title}</b>
+      <small>${v.sub}</small>
+      <div class="dl-row">
+        <a href="${v.v916}" download>9:16 Reels</a>
+        <a href="${v.v45}" download>4:5 LinkedIn</a>
+      </div>
+    </div>
+  `).join('');
+})();
+
+// --- Installation PWA & Copie compatible iframe ---
 const LIVE_PWA_URL = 'https://loichoungninou53-cpu.github.io/tunnel-forge/depot/';
 const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
 const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 if (isStandalone) {
   $('installBanner').classList.add('hide');
 } else if (inIframe) {
-  $('installSub').textContent = 'L’aperçu Arena bloque l’installation directe : ouvre dans Chrome';
+  $('installSub').textContent = 'Aperçu Arena : ouvre le lien direct dans Chrome pour installer';
 }
 
 function fallbackCopy(txt) {
@@ -319,23 +622,25 @@ function fallbackCopy(txt) {
   return false;
 }
 
+async function smartCopy(txt) {
+  let ok = fallbackCopy(txt);
+  if (!ok && navigator.clipboard) {
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
+  }
+  return ok;
+}
+
 window.copyDirectUrl = async (btn) => {
   const k = await loadKeyEverywhere();
   const full = k ? (LIVE_PWA_URL + '#k=' + encodeURIComponent(k)) : LIVE_PWA_URL;
-  let ok = fallbackCopy(full);
-  if (!ok && navigator.clipboard) {
-    try { await navigator.clipboard.writeText(full); ok = true; } catch (e) {}
-  }
-  btn.textContent = ok ? 'Lien copié !' : 'Sélectionne le lien';
+  const ok = await smartCopy(full);
+  btn.textContent = ok ? 'Copié !' : 'Sélectionné';
   const inp = document.getElementById('directUrlInput');
   if (inp) { inp.focus(); inp.select(); }
 };
 
 let deferredPrompt = null;
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredPrompt = e;
-});
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; });
 window.addEventListener('appinstalled', () => {
   $('installBanner').classList.add('hide');
   $('installHelp').classList.remove('show');
@@ -345,40 +650,27 @@ $('btnInstall').addEventListener('click', async () => {
   if (deferredPrompt && !inIframe) {
     deferredPrompt.prompt();
     const choice = await deferredPrompt.userChoice;
-    if (choice && choice.outcome === 'accepted') {
-      $('installBanner').classList.add('hide');
-    }
+    if (choice && choice.outcome === 'accepted') $('installBanner').classList.add('hide');
     deferredPrompt = null;
     return;
   }
   const box = $('installHelp');
   const k = await loadKeyEverywhere();
   const full = k ? (LIVE_PWA_URL + '#k=' + encodeURIComponent(k)) : LIVE_PWA_URL;
-  if (inIframe || location.hostname.endsWith('.e2b.app')) {
-    box.innerHTML = `
-      <b>Pourquoi ça ne s'installe pas depuis cet aperçu :</b>
-      <p style="margin-top:5px;color:#bcd8ff">Chrome interdit d'installer une appli depuis un cadre d'aperçu intégré (iframe). Ouvre ta vraie adresse permanente dans Chrome :</p>
-      <div class="copy-row">
-        <input id="directUrlInput" readonly value="${full.replace(/"/g,'&quot;')}" onclick="this.select()">
-        <button type="button" onclick="copyDirectUrl(this)">Copier</button>
-      </div>
-      <ol>
-        <li>Appuie sur <b>Copier</b> ci-dessus (ou clique sur le lien donné dans le chat).</li>
-        <li>Colle-le dans la barre d'adresse de <b>Chrome</b> sur ton téléphone.</li>
-        <li>Dans Chrome, appuie sur <b>Installer</b> (ou menu <b>⋮</b> en haut à droite → <b>Ajouter à l'écran d'accueil</b> → <b>Installer</b>).</li>
-      </ol>`;
-  } else {
-    box.innerHTML = `
-      <b>Installation rapide dans ton navigateur (2 secondes) :</b>
-      <ol>
-        <li>Appuie sur les <b>3 petits points ⋮</b> tout en haut à droite de Chrome (ou bouton Partager sur iPhone).</li>
-        <li>Choisis <b>« Ajouter à l'écran d'accueil »</b> ou <b>« Installer l'application »</b>.</li>
-        <li>Valide sur <b>Installer</b> : l'icône <b>TF Dépôt</b> apparaît sur ton écran d'accueil !</li>
-      </ol>`;
-  }
+  box.innerHTML = `
+    <b>Ouvrir / installer TF Dépôt Studio v5 dans Chrome :</b>
+    <div class="copy-row">
+      <input id="directUrlInput" readonly value="${full.replace(/"/g,'&quot;')}" onclick="this.select()">
+      <button type="button" onclick="copyDirectUrl(this)">Copier</button>
+    </div>
+    <ol>
+      <li>Colle ce lien dans <b>Chrome</b> (ou Safari sur iPhone).</li>
+      <li>Menu <b>⋮</b> → <b>Installer l'application</b> / <b>Ajouter à l'écran d'accueil</b>.</li>
+    </ol>`;
   box.classList.add('show');
 });
 
+// --- Authentification GitHub Vault ---
 async function saveKeyEverywhere(k) {
   k = (k || '').trim();
   if (!k) return;
@@ -412,14 +704,19 @@ async function loadKeyEverywhere() {
 function fmtSize(n) {
   if (n < 1024) return n + ' o';
   if (n < 1048576) return (n / 1024).toFixed(1) + ' Ko';
-  return (n / 1048576).toFixed(2) + ' Mo';
+  if (n < 1073741824) return (n / 1048576).toFixed(2) + ' Mo';
+  return (n / 1073741824).toFixed(2) + ' Go';
 }
 
-function fileTag(name, intent) {
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function fileTag(name) {
   const ext = (name.split('.').pop() || '').toLowerCase();
   if (ext === 'pdf') return ['PDF · CARROUSEL', 'pdf'];
-  if (['mp4','mov','webm','mkv','avi','m4v'].includes(ext)) return ['VIDÉO', 'vid'];
-  if (['mp3','wav','m4a','ogg','opus','aac','flac'].includes(ext)) return ['AUDIO', 'aud'];
+  if (['mp4','mov','webm','mkv','avi','m4v'].includes(ext)) return ['VIDÉO RUSH', 'vid'];
+  if (['mp3','wav','m4a','ogg','opus','aac','flac'].includes(ext)) return ['VOIX / AUDIO', 'aud'];
   if (['zip','rar','7z','tar','gz'].includes(ext)) return ['ZIP', 'zip'];
   return [ext ? ext.toUpperCase().slice(0,6) : 'FICHIER', ''];
 }
@@ -448,9 +745,13 @@ async function gh(method, path, body, raw = false) {
   return raw ? resp.text() : resp.json();
 }
 
-async function getManifest() {
+function utf8ToB64(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+
+async function getJsonFile(repoPath) {
   try {
-    const txt = await gh('GET', 'contents/manifest.json?t=' + Date.now(), undefined, true);
+    const txt = await gh('GET', `contents/${repoPath}?t=` + Date.now(), undefined, true);
     return JSON.parse(txt);
   } catch (e) {
     if (e.status === 404) return [];
@@ -458,106 +759,293 @@ async function getManifest() {
   }
 }
 
+async function commitRepoFiles(message, entries) {
+  const ref = await gh('GET', 'git/ref/heads/main');
+  const commitSha = ref.object.sha;
+  const baseTree = (await gh('GET', 'git/commits/' + commitSha)).tree.sha;
+  const newTree = await gh('POST', 'git/trees', { base_tree: baseTree, tree: entries });
+  const newCommit = await gh('POST', 'git/commits', { message, tree: newTree.sha, parents: [commitSha] });
+  await gh('PATCH', 'git/refs/heads/main', { sha: newCommit.sha });
+}
+
+// --- Fichiers du Coffre ---
 async function refreshList() {
   const key = await loadKeyEverywhere();
   if (!key) {
     $('statePill').className = 'state-pill off';
-    $('stateTxt').textContent = 'Clé requise (1 seule fois)';
+    $('stateTxt').textContent = 'Clé requise (1 fois)';
     $('authBox').classList.add('show');
-    $('fileList').innerHTML = '<div class="empty">Connecte ta clé ci-dessus pour accéder à ton coffre privé.</div>';
+    $('fileList').innerHTML = '<div class="empty">Connecte ta clé d’accès ci-dessus pour ouvrir ton coffre privé (jusqu’à 2 Go/vidéo).</div>';
+    renderLinksList();
+    updateBriefPreview();
     return;
   }
   try {
-    const items = await getManifest();
+    const items = await getJsonFile('manifest.json');
+    cachedFiles = Array.isArray(items) ? items : [];
     $('statePill').className = 'state-pill';
-    $('stateTxt').textContent = 'Connecté · Coffre privé actif';
+    $('stateTxt').textContent = 'Coffre connecté · Studio v5 prêt';
     $('authBox').classList.remove('show');
-    if (!items.length) {
-      $('fileList').innerHTML = '<div class="empty">Aucun fichier dans le coffre pour l’instant.</div>';
-      return;
-    }
-    $('fileList').innerHTML = items.map(f => {
-      const [tLabel, tCls] = fileTag(f.name, f.intent);
-      const safe = f.name.replace(/[<>&"']/g, '');
-      const safeNote = (f.note || '').replace(/[<>&"']/g, '');
-      const safeIntent = (f.intent || '').replace(/[<>&"']/g, '');
-      const d = f.date ? new Date(f.date).toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
-      const extra = (safeIntent || safeNote)
-        ? `<span class="inote">${safeIntent ? '[' + safeIntent + '] ' : ''}${safeNote}</span>`
-        : '';
-      return `<div class="item">
-        <div class="item-left">
-          <span class="tag ${tCls}">${tLabel}</span><small>${fmtSize(f.size)} · ${d}</small>
-          <b>${safe}</b>
-          ${extra}
-        </div>
-        <div class="item-btns">
-          <button class="cbtn" onclick="copyMsg('${encodeURIComponent(f.name)}','${encodeURIComponent(f.intent||'')}','${encodeURIComponent(f.note||'')}')">Copier</button>
-          <button class="del" onclick="deleteItem('${encodeURIComponent(f.id)}')">Suppr.</button>
-        </div>
-      </div>`;
-    }).join('');
+    renderFilesList();
+    await loadLinksVault();
+    updateBriefPreview();
   } catch (e) {
     $('statePill').className = 'state-pill off';
-    $('stateTxt').textContent = e.status === 401 ? 'Clé invalide' : 'Hors ligne / erreur';
+    $('stateTxt').textContent = e.status === 401 ? 'Clé invalide' : 'Mode local / hors-ligne';
     if (e.status === 401) $('authBox').classList.add('show');
-    $('fileList').innerHTML = '<div class="empty">Impossible de lire le coffre (' + (e.message || 'réseau') + ').</div>';
+    $('fileList').innerHTML = '<div class="empty">Coffre distant indisponible (' + esc(e.message || 'réseau') + ').</div>';
+    renderLinksList();
   }
 }
 
-window.copyMsg = async (encName, encIntent, encNote) => {
+function renderFilesList() {
+  if (!cachedFiles.length) {
+    $('fileList').innerHTML = '<div class="empty">Aucun fichier déposé pour l’instant.</div>';
+    return;
+  }
+  $('fileList').innerHTML = cachedFiles.map(f => {
+    const [tLabel, tCls] = fileTag(f.name);
+    const checked = selectedFileNames.has(f.name) ? 'checked' : '';
+    const d = f.date ? new Date(f.date).toLocaleString('fr-FR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+    const styleBadge = f.style ? ` · Style: ${f.style}` : '';
+    const extra = (f.intent || f.note || f.style)
+      ? `<span class="inote">${esc(f.intent ? '[' + f.intent + styleBadge + '] ' : '')}${esc(f.note || '')}</span>`
+      : '';
+    return `<div class="item">
+      <label class="chk-wrap">
+        <input type="checkbox" ${checked} onchange="toggleFileSelect('${encodeURIComponent(f.name)}', this.checked)">
+        <div class="item-left">
+          <span class="tag ${tCls}">${tLabel}</span><small>${fmtSize(f.size)} · ${d}</small>
+          <b>${esc(f.name)}</b>
+          ${extra}
+        </div>
+      </label>
+      <div class="item-btns">
+        <button class="cbtn" type="button" onclick="copySingleFile('${encodeURIComponent(f.name)}','${encodeURIComponent(f.intent||'')}','${encodeURIComponent(f.style||'')}','${encodeURIComponent(f.note||'')}', this)">Copier</button>
+        <button class="del" type="button" onclick="deleteItem('${encodeURIComponent(f.id)}')">Suppr.</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.toggleFileSelect = (encName, isChecked) => {
+  const name = decodeURIComponent(encName);
+  if (isChecked) selectedFileNames.add(name);
+  else selectedFileNames.delete(name);
+  updateBriefPreview();
+};
+
+window.copySingleFile = async (encName, encIntent, encStyle, encNote, btn) => {
   const n = decodeURIComponent(encName);
   const intent = decodeURIComponent(encIntent || '');
+  const st = decodeURIComponent(encStyle || '');
   const note = decodeURIComponent(encNote || '');
-  const isPdf = n.toLowerCase().endsWith('.pdf');
-  let txt = isPdf
-    ? `J'ai déposé le PDF "${n}" dans TF Dépôt pour que tu t'en inspires et me crées un carrousel Instagram + LinkedIn.`
-    : `J'ai déposé "${n}" dans TF Dépôt.`;
+  let txt = `J'ai déposé "${n}" dans TF Dépôt`;
+  if (intent) txt += ` (${intent}${st ? ' · Style: ' + st : ''})`;
+  txt += '.';
   if (note) txt += ` Consigne : ${note}`;
-  else if (intent && !isPdf) txt += ` (${intent})`;
-  let ok = fallbackCopy(txt);
-  if (!ok && navigator.clipboard) {
-    try { await navigator.clipboard.writeText(txt); ok = true; } catch (e) {}
-  }
-  alert('Message copié :\n' + txt);
+  await smartCopy(txt);
+  const old = btn.textContent;
+  btn.textContent = 'Copié !';
+  setTimeout(() => btn.textContent = old, 1400);
 };
 
 window.deleteItem = async (encId) => {
   const id = decodeURIComponent(encId);
   if (!confirm('Supprimer ce fichier du coffre ?')) return;
   try {
-    const items = await getManifest();
+    const items = await getJsonFile('manifest.json');
     const target = items.find(x => x.id === id);
     if (!target) return;
+    selectedFileNames.delete(target.name);
     const next = items.filter(x => x.id !== id);
-    const ref = await gh('GET', 'git/ref/heads/main');
-    const commitSha = ref.object.sha;
-    const baseTree = (await gh('GET', 'git/commits/' + commitSha)).tree.sha;
-    const mb = await gh('POST', 'git/blobs', {content: btoa(unescape(encodeURIComponent(JSON.stringify(next, null, 2)))), encoding: 'base64'});
-    const treeEntries = (target.chunks || []).map(c => ({path: c.path, mode: '100644', type: 'blob', sha: null}));
-    treeEntries.push({path: 'manifest.json', mode: '100644', type: 'blob', sha: mb.sha});
-    const newTree = await gh('POST', 'git/trees', {base_tree: baseTree, tree: treeEntries});
-    const newCommit = await gh('POST', 'git/commits', {message: 'Suppression ' + target.name, tree: newTree.sha, parents: [commitSha]});
-    await gh('PATCH', 'git/refs/heads/main', {sha: newCommit.sha});
-    refreshList();
+    const mb = await gh('POST', 'git/blobs', { content: utf8ToB64(JSON.stringify(next, null, 2)), encoding: 'base64' });
+    const treeEntries = (target.chunks || []).map(c => ({ path: c.path, mode: '100644', type: 'blob', sha: null }));
+    treeEntries.push({ path: 'manifest.json', mode: '100644', type: 'blob', sha: mb.sha });
+    await commitRepoFiles('Suppression ' + target.name, treeEntries);
+    await refreshList();
   } catch (e) {
     alert('Erreur suppression : ' + e.message);
   }
 };
 
-function blobToBase64(blob) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => {
-      const s = String(r.result || '');
-      const idx = s.indexOf(',');
-      resolve(idx >= 0 ? s.slice(idx + 1) : s);
-    };
-    r.onerror = () => reject(new Error('Lecture fichier impossible'));
-    r.readAsDataURL(blob);
-  });
+// --- Coffre de Liens Externes (links.json + localStorage) ---
+function readLocalLinks() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_LINKS_KEY) || '[]'); } catch (e) { return []; }
+}
+function writeLocalLinks(arr) {
+  try { localStorage.setItem(LOCAL_LINKS_KEY, JSON.stringify(arr)); } catch (e) {}
 }
 
+async function loadLinksVault() {
+  const local = readLocalLinks();
+  try {
+    const key = await loadKeyEverywhere();
+    if (key) {
+      const remote = await getJsonFile('links.json');
+      if (Array.isArray(remote) && (remote.length || !local.length)) {
+        cachedLinks = remote;
+        writeLocalLinks(remote);
+      } else {
+        cachedLinks = local;
+      }
+    } else {
+      cachedLinks = local;
+    }
+  } catch (e) {
+    cachedLinks = local;
+  }
+  renderLinksList();
+}
+
+async function saveLinksVault(nextLinks, commitMsg) {
+  cachedLinks = nextLinks;
+  writeLocalLinks(nextLinks);
+  renderLinksList();
+  updateBriefPreview();
+  const key = await loadKeyEverywhere();
+  if (!key) return false;
+  const lb = await gh('POST', 'git/blobs', { content: utf8ToB64(JSON.stringify(nextLinks, null, 2)), encoding: 'base64' });
+  await commitRepoFiles(commitMsg, [{ path: 'links.json', mode: '100644', type: 'blob', sha: lb.sha }]);
+  return true;
+}
+
+function renderLinksList() {
+  if (!cachedLinks.length) cachedLinks = readLocalLinks();
+  if (!cachedLinks.length) {
+    $('linkList').innerHTML = '<div class="empty">Aucun lien sauvegardé. Ajoute une vidéo YouTube/TikTok/IG/Drive ou un site client ci-dessus.</div>';
+    return;
+  }
+  $('linkList').innerHTML = cachedLinks.map(l => {
+    const checked = selectedLinkIds.has(l.id) ? 'checked' : '';
+    return `<div class="item">
+      <label class="chk-wrap">
+        <input type="checkbox" ${checked} onchange="toggleLinkSelect('${encodeURIComponent(l.id)}', this.checked)">
+        <div class="item-left">
+          <span class="tag lnk">${esc(l.role || 'LIEN')}</span><small>${esc(l.host || '')}</small>
+          <b>${esc(l.title || l.url)}</b>
+          <span class="inote" style="word-break:break-all">${esc(l.url)}</span>
+        </div>
+      </label>
+      <div class="item-btns">
+        <button class="cbtn" type="button" onclick="copyLinkUrl('${encodeURIComponent(l.url)}', this)">Copier</button>
+        <button class="del" type="button" onclick="deleteLink('${encodeURIComponent(l.id)}')">Suppr.</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+window.toggleLinkSelect = (encId, isChecked) => {
+  const id = decodeURIComponent(encId);
+  if (isChecked) selectedLinkIds.add(id);
+  else selectedLinkIds.delete(id);
+  updateBriefPreview();
+};
+
+window.copyLinkUrl = async (encUrl, btn) => {
+  const url = decodeURIComponent(encUrl);
+  await smartCopy(url);
+  const old = btn.textContent;
+  btn.textContent = 'Copié !';
+  setTimeout(() => btn.textContent = old, 1300);
+};
+
+window.deleteLink = async (encId) => {
+  const id = decodeURIComponent(encId);
+  selectedLinkIds.delete(id);
+  const next = cachedLinks.filter(x => x.id !== id);
+  try { await saveLinksVault(next, 'Suppression lien'); } catch (e) {}
+};
+
+$('btnAddLink').addEventListener('click', async () => {
+  const rawUrl = ($('lnkUrl').value || '').trim();
+  const title = ($('lnkTitle').value || '').trim();
+  const st = $('lnkStatus');
+  if (!rawUrl) {
+    st.style.display = 'block'; st.className = 'status err';
+    st.textContent = 'Colle une adresse (https://...) avant de sauvegarder.';
+    return;
+  }
+  let host = 'lien';
+  try { host = new URL(rawUrl).hostname.replace(/^www\./, ''); } catch (e) {}
+  const entry = {
+    id: 'lnk-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6),
+    url: rawUrl,
+    host,
+    role: currentLinkRole,
+    title: title || rawUrl,
+    date: new Date().toISOString()
+  };
+  selectedLinkIds.add(entry.id);
+  $('lnkUrl').value = '';
+  $('lnkTitle').value = '';
+  st.style.display = 'block'; st.className = 'status';
+  st.textContent = 'Enregistrement du lien…';
+  try {
+    const synced = await saveLinksVault([entry, ...cachedLinks], 'Lien ajouté: ' + host);
+    st.className = 'status ok';
+    st.textContent = synced
+      ? 'Lien sauvegardé dans ton coffre privé & coché pour le brief !'
+      : 'Lien sauvegardé sur cet appareil & coché pour le brief !';
+  } catch (e) {
+    st.className = 'status ok';
+    st.textContent = 'Lien sauvegardé localement & coché pour le brief !';
+  }
+});
+$('btnRefreshLinks').addEventListener('click', loadLinksVault);
+
+// --- Générateur de Brief 1-Clic ---
+function updateBriefPreview() {
+  const styles = [...selectedStyles].join(' + ');
+  const opts = [];
+  if ($('optDerush').checked) opts.push('Dérushage chirurgical (couper euh & silences)');
+  if ($('optSfx').checked) opts.push('SFX Studio + Mixage -14 LUFS');
+  const note = ($('noteInput').value || '').trim();
+
+  const chosenFiles = cachedFiles.filter(f => selectedFileNames.has(f.name));
+  const chosenLinks = cachedLinks.filter(l => selectedLinkIds.has(l.id));
+
+  const lines = [];
+  lines.push(`Nouveau job Studio v5 · ${currentIntent}`);
+  lines.push(`• Style(s) CLAC / AE : ${styles}`);
+  lines.push(`• Format : ${currentFmt}`);
+  if (opts.length) lines.push(`• Audio & Montage : ${opts.join(' · ')}`);
+  if (chosenFiles.length) {
+    lines.push(`• Fichiers déposés dans TF Dépôt (${chosenFiles.length}) :`);
+    chosenFiles.forEach(f => lines.push(`  - "${f.name}" (${fmtSize(f.size)}${f.note ? ' — ' + f.note : ''})`));
+  }
+  if (chosenLinks.length) {
+    lines.push(`• Liens & Références à utiliser (${chosenLinks.length}) :`);
+    chosenLinks.forEach(l => lines.push(`  - [${l.role}] ${l.title && l.title !== l.url ? l.title + ' : ' : ''}${l.url}`));
+  }
+  if (note) lines.push(`• Consigne : ${note}`);
+  lines.push(`Récupère le coffre TF Dépôt (pull_depot.py), inspecte visuellement les ressources et lance la production.`);
+  $('briefPreview').value = lines.join('\n');
+}
+
+$('btnCopyBrief').addEventListener('click', async () => {
+  updateBriefPreview();
+  const ta = $('briefPreview');
+  const ok = await smartCopy(ta.value);
+  ta.focus(); ta.select();
+  $('briefCopiedMsg').style.display = 'block';
+  $('btnCopyBrief').textContent = ok ? 'Brief copié ! Colle-le dans le chat' : 'Texte sélectionné : appuie sur Copier';
+  setTimeout(() => { $('btnCopyBrief').textContent = 'Copier le Brief complet (1 clic)'; }, 2600);
+});
+
+// --- Conversion binaire -> Base64 ultra-légère en RAM (sans FileReader DataURL géant) ---
+async function sliceToBase64(blobSlice) {
+  const buf = await blobSlice.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const step = 0x8000;
+  const parts = [];
+  for (let i = 0; i < bytes.length; i += step) {
+    parts.push(String.fromCharCode.apply(null, bytes.subarray(i, i + step)));
+  }
+  return btoa(parts.join(''));
+}
+
+// --- Upload Vidéo Géante jusqu'à 2 Go (blocs 6 Mo + WakeLock + Mo/s + ETA + 4 essais) ---
 async function uploadOneFile(file, forcedIntent = '') {
   const key = await loadKeyEverywhere();
   if (!key) {
@@ -567,89 +1055,122 @@ async function uploadOneFile(file, forcedIntent = '') {
   }
   const card = $('progCard'), bar = $('progBar'), pct = $('progPct'), st = $('progStatus');
   card.style.display = 'block';
-  $('progName').textContent = file.name;
+  $('progName').textContent = `${file.name} (${fmtSize(file.size)})`;
   bar.style.width = '0%'; pct.textContent = '0%';
+  $('progBlocks').textContent = 'Préparation…';
+  $('progSpeed').textContent = '— Mo/s · ETA —';
   st.className = 'status';
 
   if (file.size > MAX_BYTES) {
     st.className = 'status err';
-    st.textContent = 'Fichier > 200 Mo. Découpe-le ou passe par un lien Google Drive.';
+    st.textContent = 'Fichier > 2 Go. Colle plutôt un lien Google Drive / WeTransfer dans l’onglet « 2. Liens & Réfs ».';
     return;
+  }
+
+  let wakeLock = null;
+  if ('wakeLock' in navigator) {
+    try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
   }
 
   const total = Math.max(1, Math.ceil(file.size / CHUNK_SIZE));
   const id = Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-  const chunks = [];
+  const chunks = new Array(total);
+  const tStart = performance.now();
+  let sentBytes = 0;
+  let completed = 0;
+  let fatalErr = '';
 
-  for (let i = 0; i < total; i++) {
+  async function sendOneChunk(i) {
     const start = i * CHUNK_SIZE;
     const end = Math.min(file.size, start + CHUNK_SIZE);
-    const slice = file.slice(start, end);
-    st.textContent = `Envoi bloc ${i + 1}/${total} (${fmtSize(start)} / ${fmtSize(file.size)})…`;
-    const b64 = await blobToBase64(slice);
-
+    const b64 = await sliceToBase64(file.slice(start, end));
     let sha = null, lastErr = '';
-    for (let att = 0; att < 3; att++) {
+    for (let att = 0; att < 4; att++) {
       try {
-        const res = await gh('POST', 'git/blobs', {content: b64, encoding: 'base64'});
+        const res = await gh('POST', 'git/blobs', { content: b64, encoding: 'base64' });
         sha = res.sha;
         break;
       } catch (e) {
-        lastErr = e.message;
-        await new Promise(r => setTimeout(r, 900 * (att + 1)));
+        lastErr = e.message || 'réseau';
+        await new Promise(r => setTimeout(r, 1000 * (att + 1)));
       }
     }
-    if (!sha) {
-      st.className = 'status err';
-      st.textContent = 'Échec réseau (' + lastErr + '). Réessaie.';
-      return;
-    }
-    chunks.push({path: `files/${id}/part-${String(i).padStart(4, '0')}.bin`, sha});
-    const p = Math.round(((i + 1) / total) * 92);
-    bar.style.width = p + '%'; pct.textContent = p + '%';
+    if (!sha) throw new Error(lastErr);
+    chunks[i] = { path: `files/${id}/part-${String(i).padStart(4, '0')}.bin`, sha };
+    completed++;
+    sentBytes += (end - start);
+    const elapsed = Math.max(0.2, (performance.now() - tStart) / 1000);
+    const mbps = (sentBytes / 1048576) / elapsed;
+    const remSec = mbps > 0.01 ? Math.max(0, ((file.size - sentBytes) / 1048576) / mbps) : 0;
+    const etaStr = remSec > 60 ? `${Math.floor(remSec/60)}m${String(Math.round(remSec%60)).padStart(2,'0')}s` : `${Math.round(remSec)}s`;
+    const p = Math.round((completed / total) * 94);
+    bar.style.width = p + '%';
+    pct.textContent = p + '%';
+    $('progBlocks').textContent = `Bloc ${completed}/${total} (${fmtSize(sentBytes)} / ${fmtSize(file.size)})`;
+    $('progSpeed').textContent = `${mbps.toFixed(2)} Mo/s · reste ~${etaStr}`;
+    st.textContent = 'Transfert sécurisé en cours… garde cet onglet ouvert.';
   }
 
-  st.textContent = 'Enregistrement dans le coffre privé…';
+  // 2 flux parallèles pour doubler le débit tout en ménageant la RAM mobile (~16 Mo max)
+  let nextIdx = 0;
+  async function worker() {
+    while (nextIdx < total && !fatalErr) {
+      const idx = nextIdx++;
+      try {
+        await sendOneChunk(idx);
+      } catch (e) {
+        fatalErr = e.message || 'erreur réseau';
+      }
+    }
+  }
+
+  const concurrency = total > 1 ? 2 : 1;
+  await Promise.all(Array.from({ length: concurrency }, () => worker()));
+
+  if (wakeLock) { try { await wakeLock.release(); } catch (e) {} }
+
+  if (fatalErr) {
+    st.className = 'status err';
+    st.textContent = 'Coupure réseau prolongée (' + fatalErr + '). Vérifie la connexion et réessaie.';
+    return;
+  }
+
+  st.textContent = 'Assemblage dans le coffre privé…';
   try {
-    const ref = await gh('GET', 'git/ref/heads/main');
-    const commitSha = ref.object.sha;
-    const baseTree = (await gh('GET', 'git/commits/' + commitSha)).tree.sha;
-    const items = await getManifest();
+    const items = await getJsonFile('manifest.json');
     const safeName = file.name.replace(/[/\\]/g, '_');
     const isPdf = safeName.toLowerCase().endsWith('.pdf') || file.type === 'application/pdf';
     const finalIntent = forcedIntent || (isPdf ? 'Carrousel IG + LinkedIn' : currentIntent);
+    const styleStr = [...selectedStyles].join(' + ');
     const userNote = ($('noteInput').value || '').trim();
-    items.unshift({
+    const record = {
       id,
       name: safeName,
       size: file.size,
       type: file.type || (isPdf ? 'application/pdf' : 'application/octet-stream'),
       intent: finalIntent,
+      style: styleStr,
+      format: currentFmt,
+      derush: $('optDerush').checked,
+      sfx: $('optSfx').checked,
       note: userNote,
       date: new Date().toISOString(),
       chunks
-    });
-    const manifestJson = JSON.stringify(items, null, 2);
+    };
+    const nextItems = [record, ...(Array.isArray(items) ? items : [])];
     const mb = await gh('POST', 'git/blobs', {
-      content: btoa(unescape(encodeURIComponent(manifestJson))),
+      content: utf8ToB64(JSON.stringify(nextItems, null, 2)),
       encoding: 'base64'
     });
-    const treeEntries = chunks.map(c => ({path: c.path, mode: '100644', type: 'blob', sha: c.sha}));
-    treeEntries.push({path: 'manifest.json', mode: '100644', type: 'blob', sha: mb.sha});
-    const newTree = await gh('POST', 'git/trees', {base_tree: baseTree, tree: treeEntries});
-    const newCommit = await gh('POST', 'git/commits', {
-      message: (isPdf ? 'PDF Carrousel: ' : 'Dépôt: ') + safeName,
-      tree: newTree.sha,
-      parents: [commitSha]
-    });
-    await gh('PATCH', 'git/refs/heads/main', {sha: newCommit.sha});
+    const treeEntries = chunks.map(c => ({ path: c.path, mode: '100644', type: 'blob', sha: c.sha }));
+    treeEntries.push({ path: 'manifest.json', mode: '100644', type: 'blob', sha: mb.sha });
+    await commitRepoFiles(`Studio v5 [${finalIntent}]: ${safeName}`, treeEntries);
 
+    selectedFileNames.add(safeName);
     bar.style.width = '100%'; pct.textContent = '100%';
+    $('progSpeed').textContent = 'Terminé · 100 % vérifié';
     st.className = 'status ok';
-    st.textContent = isPdf
-      ? 'PDF enregistré à 100 % ! Écris-moi dans le chat pour que je génère ton carrousel IG + LinkedIn.'
-      : 'Enregistré à 100 % dans ton coffre privé ! Tu peux m’écrire dans le chat.';
-    $('noteInput').value = '';
+    st.textContent = `« ${safeName} » enregistré à 100 % ! Ouvre l'onglet « 3. Brief Chat » pour copier ta commande en 1 clic.`;
     await refreshList();
   } catch (e) {
     st.className = 'status err';
@@ -662,12 +1183,19 @@ async function handleFiles(fileList, forcedIntent = '') {
   for (const f of arr) await uploadOneFile(f, forcedIntent);
 }
 
+$('fileRush').addEventListener('change', async e => {
+  await handleFiles(e.target.files, currentIntent);
+  e.target.value = '';
+});
 $('filePdf').addEventListener('change', async e => {
   await handleFiles(e.target.files, 'Carrousel IG + LinkedIn');
   e.target.value = '';
 });
-$('fileAll').addEventListener('change', async e => { await handleFiles(e.target.files); e.target.value = ''; });
-$('fileMedia').addEventListener('change', async e => { await handleFiles(e.target.files); e.target.value = ''; });
+$('fileAll').addEventListener('change', async e => {
+  await handleFiles(e.target.files);
+  e.target.value = '';
+});
+
 $('btnKey').addEventListener('click', () => $('authBox').classList.toggle('show'));
 $('btnRefresh').addEventListener('click', refreshList);
 $('btnSaveKey').addEventListener('click', async () => {
@@ -678,21 +1206,21 @@ $('btnSaveKey').addEventListener('click', async () => {
   refreshList();
 });
 
-// Enregistreur vocal intégré (voix-off au micro)
+// --- Enregistreur vocal intégré (voix-off au micro) ---
 let mediaRec = null, recChunks = [], recTimer = null, recSec = 0, recCanceled = false;
 $('btnMic').addEventListener('click', async () => {
   try {
-    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const mime = MediaRecorder.isTypeSupported('audio/mp4') ? 'audio/mp4' :
                  (MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : '');
-    mediaRec = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream);
+    mediaRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
     recChunks = []; recCanceled = false; recSec = 0;
     $('recTime').textContent = '00:00';
     $('recPanel').classList.add('show');
     $('btnMic').classList.add('rec');
     recTimer = setInterval(() => {
       recSec++;
-      $('recTime').textContent = String(Math.floor(recSec/60)).padStart(2,'0') + ':' + String(recSec%60).padStart(2,'0');
+      $('recTime').textContent = String(Math.floor(recSec / 60)).padStart(2, '0') + ':' + String(recSec % 60).padStart(2, '0');
     }, 1000);
     mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
     mediaRec.onstop = async () => {
@@ -702,9 +1230,9 @@ $('btnMic').addEventListener('click', async () => {
       $('btnMic').classList.remove('rec');
       if (recCanceled || !recChunks.length) return;
       const ext = (mediaRec.mimeType || '').includes('mp4') ? 'm4a' : 'webm';
-      const blob = new Blob(recChunks, {type: mediaRec.mimeType || 'audio/webm'});
-      const fname = `voix-off-${new Date().toISOString().slice(0,19).replace(/[:T]/g,'-')}.${ext}`;
-      const f = new File([blob], fname, {type: blob.type});
+      const blob = new Blob(recChunks, { type: mediaRec.mimeType || 'audio/webm' });
+      const fname = `voix-off-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.${ext}`;
+      const f = new File([blob], fname, { type: blob.type });
       await uploadOneFile(f, 'Voix-off / Audio');
     };
     mediaRec.start();

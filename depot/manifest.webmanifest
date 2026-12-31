@@ -1,14 +1,14 @@
 {
   "id": "/tunnel-forge/depot/",
-  "name": "TF Dépôt — PDF Carrousels, Vidéos & Audios",
+  "name": "TF Dépôt Studio v5 — Rushs Vidéo 2 Go, Styles CLAC, Liens & Carrousels",
   "short_name": "TF Dépôt",
-  "description": "Boîte de dépôt permanente Tunnel Forge : PDF d'inspiration carrousels (Instagram & LinkedIn), vidéos, voix-off et ZIP.",
+  "description": "Studio mobile & bureau Tunnel Forge v5 : envoi de grosses vidéos jusqu'à 2 Go, 17 styles motion CLAC/After Effects, coffre de liens de référence, voix-off et PDF Carrousels.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#071426",
-  "theme_color": "#071426",
+  "background_color": "#061020",
+  "theme_color": "#061020",
   "icons": [
     {
       "src": "icon-192.png",
